@@ -1,0 +1,407 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 508 168" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="vv_mesh_figure_1">
+<g id="vv_mesh_patch_1">
+<path d="M 0 168 
+L 508 168 
+L 508 0 
+L 0 0 
+L 0 168 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_mesh_axes_1">
+<g id="vv_mesh_patch_2">
+<path d="M 46 130 
+L 498 130 
+L 498 8 
+L 46 8 
+L 46 130 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_mesh_axis_1">
+<g id="vv_mesh_xtick_1">
+<g id="vv_mesh_line2d_1">
+<path d="M 46 130 
+L 46 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_2">
+<defs>
+<path id="vv_mesh_m365095500e" d="M 0 0 
+L 0 3 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="46" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_1">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="46" y="145.17" transform="rotate(-0 46 145.17)">0</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_2">
+<g id="vv_mesh_line2d_3">
+<path d="M 121.333333 130 
+L 121.333333 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_4">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="121.333333" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_2">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="121.333333" y="145.17" transform="rotate(-0 121.333333 145.17)">10</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_3">
+<g id="vv_mesh_line2d_5">
+<path d="M 196.666667 130 
+L 196.666667 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_6">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="196.666667" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_3">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="196.666667" y="145.17" transform="rotate(-0 196.666667 145.17)">20</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_4">
+<g id="vv_mesh_line2d_7">
+<path d="M 272 130 
+L 272 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_8">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="272" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_4">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="272" y="145.17" transform="rotate(-0 272 145.17)">30</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_5">
+<g id="vv_mesh_line2d_9">
+<path d="M 347.333333 130 
+L 347.333333 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_10">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="347.333333" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_5">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="347.333333" y="145.17" transform="rotate(-0 347.333333 145.17)">40</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_6">
+<g id="vv_mesh_line2d_11">
+<path d="M 422.666667 130 
+L 422.666667 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_12">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="422.666667" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_6">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="422.666667" y="145.17" transform="rotate(-0 422.666667 145.17)">50</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_7">
+<g id="vv_mesh_line2d_13">
+<path d="M 498 130 
+L 498 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_14">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="498" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_7">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="498" y="145.17" transform="rotate(-0 498 145.17)">60</text>
+</g>
+</g>
+<g id="vv_mesh_text_8">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="272" y="160.9" transform="rotate(-0 272 160.9)">flow time  [s]</text>
+</g>
+</g>
+<g id="vv_mesh_axis_2">
+<g id="vv_mesh_ytick_1">
+<g id="vv_mesh_line2d_15">
+<path d="M 46 124.454545 
+L 498 124.454545 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_16">
+<defs>
+<path id="vv_mesh_mf46c31f421" d="M 0 0 
+L -3 0 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="124.454545" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_9">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="128.789545" transform="rotate(-0 39.5 128.789545)">0</text>
+</g>
+</g>
+<g id="vv_mesh_ytick_2">
+<g id="vv_mesh_line2d_17">
+<path d="M 46 102.898819 
+L 498 102.898819 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_18">
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="102.898819" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_10">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="107.233819" transform="rotate(-0 39.5 107.233819)">2</text>
+</g>
+</g>
+<g id="vv_mesh_ytick_3">
+<g id="vv_mesh_line2d_19">
+<path d="M 46 81.343093 
+L 498 81.343093 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_20">
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="81.343093" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_11">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="85.678093" transform="rotate(-0 39.5 85.678093)">4</text>
+</g>
+</g>
+<g id="vv_mesh_ytick_4">
+<g id="vv_mesh_line2d_21">
+<path d="M 46 59.787367 
+L 498 59.787367 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_22">
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="59.787367" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_12">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="64.122367" transform="rotate(-0 39.5 64.122367)">6</text>
+</g>
+</g>
+<g id="vv_mesh_ytick_5">
+<g id="vv_mesh_line2d_23">
+<path d="M 46 38.231641 
+L 498 38.231641 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_24">
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="38.231641" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_13">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="42.566641" transform="rotate(-0 39.5 42.566641)">8</text>
+</g>
+</g>
+<g id="vv_mesh_ytick_6">
+<g id="vv_mesh_line2d_25">
+<path d="M 46 16.675914 
+L 498 16.675914 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_26">
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="16.675914" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_14">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="21.010914" transform="rotate(-0 39.5 21.010914)">10</text>
+</g>
+</g>
+<g id="vv_mesh_text_15">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="22.6" y="69" transform="rotate(-90 22.6 69)">ΔP  [kPa]</text>
+</g>
+</g>
+<g id="vv_mesh_line2d_27">
+<path d="M 46 124.454545 
+L 46.376667 109.881785 
+L 64.833333 113.480658 
+L 76.133333 115.492742 
+L 85.55 116.941152 
+L 94.966667 118.149983 
+L 104.383333 119.114848 
+L 113.8 119.845432 
+L 132.633333 120.945955 
+L 143.933333 121.354202 
+L 155.233333 121.509678 
+L 166.533333 121.417595 
+L 177.833333 121.085171 
+L 187.25 120.632698 
+L 198.55 119.872757 
+L 207.966667 119.026589 
+L 219.266667 117.823335 
+L 230.566667 116.398875 
+L 239.983333 115.015924 
+L 251.283333 113.108691 
+L 260.7 111.304816 
+L 273.883333 108.529938 
+L 287.066667 105.515438 
+L 296.483333 103.165259 
+L 307.783333 100.120438 
+L 319.083333 96.851354 
+L 326.616667 94.499855 
+L 334.15 91.928411 
+L 349.216667 86.435627 
+L 369.933333 78.658411 
+L 381.233333 74.197105 
+L 392.533333 69.507617 
+L 407.6 62.963407 
+L 418.9 57.852995 
+L 428.316667 53.378066 
+L 435.85 49.58278 
+L 445.266667 44.616467 
+L 456.566667 38.405051 
+L 467.866667 31.88708 
+L 481.05 24.019631 
+L 498 13.545455 
+L 498 13.545455 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #5a636c; stroke-width: 1.2"/>
+</g>
+<g id="vv_mesh_line2d_28">
+<path d="M 46 124.454545 
+L 46.376667 109.881887 
+L 64.833333 113.429739 
+L 76.133333 115.392332 
+L 85.55 116.798653 
+L 94.966667 117.966204 
+L 104.383333 118.887909 
+L 113.8 119.575107 
+L 132.633333 120.769525 
+L 142.05 121.126514 
+L 153.35 121.34146 
+L 164.65 121.33308 
+L 175.95 121.101321 
+L 183.483333 120.789286 
+L 194.783333 120.097821 
+L 206.083333 119.151688 
+L 221.15 117.582623 
+L 232.45 116.134861 
+L 243.75 114.457657 
+L 256.933333 112.243045 
+L 266.35 110.415851 
+L 279.533333 107.580187 
+L 292.716667 104.555925 
+L 305.9 101.342847 
+L 320.966667 97.432842 
+L 332.266667 94.264624 
+L 343.566667 90.814212 
+L 356.75 86.52902 
+L 377.466667 79.57617 
+L 388.766667 75.477555 
+L 403.833333 69.787436 
+L 415.133333 65.242886 
+L 424.55 61.177847 
+L 433.966667 56.888129 
+L 445.266667 51.534095 
+L 456.566667 45.915257 
+L 475.4 36.265167 
+L 490.466667 28.212578 
+L 501.766667 22.147073 
+L 501.766667 22.147073 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_29">
+<path d="M 46 124.454545 
+L 46.376667 109.884167 
+L 66.716667 113.74265 
+L 76.133333 115.331539 
+L 85.55 116.709585 
+L 94.966667 117.851629 
+L 104.383333 118.749481 
+L 115.683333 119.560574 
+L 126.983333 120.258783 
+L 140.166667 120.817856 
+L 151.466667 121.058844 
+L 160.883333 121.071152 
+L 172.183333 120.836227 
+L 183.483333 120.365085 
+L 194.783333 119.643738 
+L 206.083333 118.708006 
+L 217.383333 117.54901 
+L 228.683333 116.191468 
+L 238.1 114.856387 
+L 249.4 113.043536 
+L 258.816667 111.289917 
+L 272 108.560154 
+L 283.3 105.977135 
+L 298.366667 102.253301 
+L 309.666667 99.266044 
+L 324.733333 95.056666 
+L 336.033333 91.627559 
+L 347.333333 87.916177 
+L 351.1 86.629778 
+L 351.1 86.629778 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #e9edf0; stroke-width: 1.2; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_patch_3">
+<path d="M 46 130 
+L 46 8 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_mesh_patch_4">
+<path d="M 46 130 
+L 498 130 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_mesh_legend_1">
+<g id="vv_mesh_line2d_30">
+<path d="M 53.65 21.345 
+L 60.45 21.345 
+L 67.25 21.345 
+" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #5a636c; stroke-width: 1.2"/>
+</g>
+<g id="vv_mesh_text_16">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="24.32" transform="rotate(-0 74.05 24.32)">L1 · 59 k cells</text>
+</g>
+<g id="vv_mesh_line2d_31">
+<path d="M 53.65 36.815 
+L 60.45 36.815 
+L 67.25 36.815 
+" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_text_17">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="39.79" transform="rotate(-0 74.05 39.79)">L2 · 113 k cells</text>
+</g>
+<g id="vv_mesh_line2d_32">
+<path d="M 53.65 52.285 
+L 60.45 52.285 
+L 67.25 52.285 
+" style="fill: none; stroke: #e9edf0; stroke-width: 1.2; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_text_18">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="55.26" transform="rotate(-0 74.05 55.26)">L3 · 222 k cells</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="vv_mesh_p7d9a3da595">
+<rect x="46" y="8" width="452" height="122"/>
+</clipPath>
+</defs>
+</svg>

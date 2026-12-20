@@ -1,0 +1,406 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 508 158" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="res_p_figure_1">
+<g id="res_p_patch_1">
+<path d="M 0 158 
+L 508 158 
+L 508 0 
+L 0 0 
+L 0 158 
+z
+" style="fill: none"/>
+</g>
+<g id="res_p_axes_1">
+<g id="res_p_patch_2">
+<path d="M 40 120 
+L 498 120 
+L 498 8 
+L 40 8 
+L 40 120 
+z
+" style="fill: none"/>
+</g>
+<g id="res_p_axis_1">
+<g id="res_p_xtick_1">
+<g id="res_p_line2d_1">
+<path d="M 40 120 
+L 40 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_2">
+<defs>
+<path id="res_p_m5a4b899655" d="M 0 0 
+L 0 3 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="40" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_1">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="40" y="135.17" transform="rotate(-0 40 135.17)">0</text>
+</g>
+</g>
+<g id="res_p_xtick_2">
+<g id="res_p_line2d_3">
+<path d="M 97.25 120 
+L 97.25 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_4">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="97.25" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_2">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="97.25" y="135.17" transform="rotate(-0 97.25 135.17)">50</text>
+</g>
+</g>
+<g id="res_p_xtick_3">
+<g id="res_p_line2d_5">
+<path d="M 154.5 120 
+L 154.5 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_6">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="154.5" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_3">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="154.5" y="135.17" transform="rotate(-0 154.5 135.17)">100</text>
+</g>
+</g>
+<g id="res_p_xtick_4">
+<g id="res_p_line2d_7">
+<path d="M 211.75 120 
+L 211.75 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_8">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="211.75" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_4">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="211.75" y="135.17" transform="rotate(-0 211.75 135.17)">150</text>
+</g>
+</g>
+<g id="res_p_xtick_5">
+<g id="res_p_line2d_9">
+<path d="M 269 120 
+L 269 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_10">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="269" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_5">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="269" y="135.17" transform="rotate(-0 269 135.17)">200</text>
+</g>
+</g>
+<g id="res_p_xtick_6">
+<g id="res_p_line2d_11">
+<path d="M 326.25 120 
+L 326.25 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_12">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="326.25" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_6">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="326.25" y="135.17" transform="rotate(-0 326.25 135.17)">250</text>
+</g>
+</g>
+<g id="res_p_xtick_7">
+<g id="res_p_line2d_13">
+<path d="M 383.5 120 
+L 383.5 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_14">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="383.5" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_7">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="383.5" y="135.17" transform="rotate(-0 383.5 135.17)">300</text>
+</g>
+</g>
+<g id="res_p_xtick_8">
+<g id="res_p_line2d_15">
+<path d="M 440.75 120 
+L 440.75 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_16">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="440.75" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_8">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="440.75" y="135.17" transform="rotate(-0 440.75 135.17)">350</text>
+</g>
+</g>
+<g id="res_p_xtick_9">
+<g id="res_p_line2d_17">
+<path d="M 498 120 
+L 498 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_18">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="498" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_9">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="498" y="135.17" transform="rotate(-0 498 135.17)">400</text>
+</g>
+</g>
+<g id="res_p_text_10">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="269" y="150.9" transform="rotate(-0 269 150.9)">time  [s]</text>
+</g>
+</g>
+<g id="res_p_axis_2">
+<g id="res_p_ytick_1">
+<g id="res_p_line2d_19">
+<path d="M 40 109.16129 
+L 498 109.16129 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_20">
+<defs>
+<path id="res_p_me85a679bdc" d="M 0 0 
+L -3 0 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#res_p_me85a679bdc" x="40" y="109.16129" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_11">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="113.49629" transform="rotate(-0 33.5 113.49629)">6</text>
+</g>
+</g>
+<g id="res_p_ytick_2">
+<g id="res_p_line2d_21">
+<path d="M 40 73.032258 
+L 498 73.032258 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_22">
+<g>
+<use xlink:href="#res_p_me85a679bdc" x="40" y="73.032258" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_12">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="77.367258" transform="rotate(-0 33.5 77.367258)">8</text>
+</g>
+</g>
+<g id="res_p_ytick_3">
+<g id="res_p_line2d_23">
+<path d="M 40 36.903226 
+L 498 36.903226 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_24">
+<g>
+<use xlink:href="#res_p_me85a679bdc" x="40" y="36.903226" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_13">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="41.238226" transform="rotate(-0 33.5 41.238226)">10</text>
+</g>
+</g>
+<g id="res_p_text_14">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="16.6" y="64" transform="rotate(-90 16.6 64)">P  [bar a]</text>
+</g>
+</g>
+<g id="res_p_line2d_25">
+<path d="M 40 116.387097 
+L 40.17175 116.14535 
+L 53.1675 116.325333 
+L 66.335 116.275527 
+L 79.21625 116.007647 
+L 93.815 115.495049 
+L 105.8375 114.875662 
+L 120.7225 113.894479 
+L 133.60375 112.777484 
+L 153.06875 110.90792 
+L 165.95 109.397306 
+L 179.69 107.462811 
+L 202.87625 103.644539 
+L 214.89875 101.508773 
+L 228.63875 98.729076 
+L 242.665 95.752975 
+L 278.7325 87.598551 
+L 297.91125 82.772954 
+L 320.23875 76.914423 
+L 345.1425 70.105219 
+L 368.32875 63.330638 
+L 381.21 59.248426 
+L 400.38875 52.836014 
+L 425.57875 44.061029 
+L 463.36375 29.551067 
+L 479.1075 23.358442 
+L 498.5725 15.772395 
+L 498.5725 15.772395 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #f2f4f5; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_26">
+<path d="M 40 116.387097 
+L 40.17175 116.14535 
+L 56.88875 116.401171 
+L 77.2125 116.468587 
+L 119.86375 116.378392 
+L 139.0425 116.168715 
+L 161.37 115.737323 
+L 180.835 115.091034 
+L 202.87625 114.020385 
+L 213.18125 113.359284 
+L 247.245 110.346609 
+L 256.405 109.239717 
+L 267.56875 107.961328 
+L 275.01125 107.144567 
+L 280.45 106.409342 
+L 287.8925 105.352612 
+L 293.33125 104.799059 
+L 303.63625 103.859948 
+L 312.79625 102.505424 
+L 319.38 101.680786 
+L 328.54 100.697374 
+L 336.84125 99.381767 
+L 342.28 98.690521 
+L 350.58125 97.752614 
+L 357.165 96.654399 
+L 362.60375 95.893299 
+L 370.04625 94.957571 
+L 391.22875 91.71446 
+L 397.8125 90.751098 
+L 406.11375 89.332404 
+L 428.155 85.496931 
+L 436.45625 83.854517 
+L 448.47875 81.921387 
+L 459.6425 79.598996 
+L 469.66125 77.851761 
+L 477.10375 76.225833 
+L 497.4275 72.509123 
+L 498.5725 72.215592 
+L 498.5725 72.215592 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #4fc3f7; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_27">
+<path d="M 40 116.387097 
+L 40.17175 116.14535 
+L 57.7475 116.423229 
+L 74.63625 116.458887 
+L 90.09375 116.287716 
+L 108.7 115.848911 
+L 130.74125 115.082292 
+L 152.21 114.089903 
+L 166.80875 113.178153 
+L 193.71625 111.191596 
+L 206.5975 110.11046 
+L 220.3375 108.717373 
+L 236.08125 106.909465 
+L 293.33125 99.869508 
+L 330.2575 95.071015 
+L 360.88625 90.866951 
+L 399.53 85.418387 
+L 491.13 72.382454 
+L 498.5725 71.263899 
+L 498.5725 71.263899 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #ffb627; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_28">
+<path d="M 40 116.387097 
+L 40.17175 116.14535 
+L 54.3125 116.355968 
+L 68.0525 116.345998 
+L 85.51375 116.086591 
+L 98.395 115.719878 
+L 108.7 115.21064 
+L 123.585 114.254356 
+L 139.0425 112.887245 
+L 153.9275 111.385059 
+L 170.53 109.434925 
+L 179.69 108.068218 
+L 205.73875 103.813728 
+L 218.62 101.394988 
+L 232.36 98.600053 
+L 246.38625 95.66544 
+L 272.14875 89.84536 
+L 282.45375 87.33602 
+L 331.4025 75.102239 
+L 345.1425 71.396498 
+L 358.02375 67.695878 
+L 382.9275 60.025086 
+L 393.2325 56.573119 
+L 409.835 50.834331 
+L 429.3 43.860209 
+L 498.5725 17.719052 
+L 498.5725 17.719052 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #b392f0; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_patch_3">
+<path d="M 40 120 
+L 40 8 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="res_p_patch_4">
+<path d="M 40 120 
+L 498 120 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="res_p_legend_1">
+<g id="res_p_line2d_29">
+<path d="M 47.65 21.345 
+L 53.6 21.345 
+L 59.55 21.345 
+" style="fill: none; stroke: #f2f4f5; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_text_15">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="66.35" y="24.32" transform="rotate(-0 66.35 24.32)">A · Full</text>
+</g>
+<g id="res_p_line2d_30">
+<path d="M 47.65 36.815 
+L 53.6 36.815 
+L 59.55 36.815 
+" style="fill: none; stroke: #4fc3f7; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_text_16">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="66.35" y="39.79" transform="rotate(-0 66.35 39.79)">B · Bottom</text>
+</g>
+<g id="res_p_line2d_31">
+<path d="M 47.65 52.285 
+L 53.6 52.285 
+L 59.55 52.285 
+" style="fill: none; stroke: #ffb627; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_text_17">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="66.35" y="55.26" transform="rotate(-0 66.35 55.26)">C · Heads</text>
+</g>
+<g id="res_p_line2d_32">
+<path d="M 47.65 67.755 
+L 53.6 67.755 
+L 59.55 67.755 
+" style="fill: none; stroke: #b392f0; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_text_18">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="66.35" y="70.73" transform="rotate(-0 66.35 70.73)">D · Bottom+Heads</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="res_p_pe0ab5faa7a">
+<rect x="40" y="8" width="458" height="112"/>
+</clipPath>
+</defs>
+</svg>

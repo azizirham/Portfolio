@@ -1,9 +1,8 @@
 /* ==========================================================================
-   Figure: draws Aziz on the home page like a thermal camera picture:
-   patches of heat inside the body and smooth colours shown through a mesh of
-   dither dots. There is no outline: the edge cools to blue and crumbles into
-   fine dust, dense at the body and thinner further out. One side slowly comes apart into pixels that
-   drift up and away, cool down and fade out.
+   Figure: draws Aziz on the home page in grey dither dots, like the rest of
+   the hero plate. Soft patches of light inside the body, an edge that thins
+   into fine specks, and one light scan line that passes over once when the
+   page opens.
 
    The plain silhouette comes from js/figure-data.js, so the page also
    works when opened as a file. js/plume.js sends a "heat:frame" signal for each
@@ -16,15 +15,17 @@
   if (!canvas || !shape) return;
 
   // ---- Settings you can change ---------------------------------------------
-  var LOOSE = 600;        // how many loose pixels
+  var LOOSE = 0;           // how many loose pixels
   var REACH = 78;         // how far they fly, in dots
   var SPEED = 0.07;       // how fast they fly
-  var PATCHES = 0.8;      // how patchy the heat is (0 = even)
+  var PATCHES = 0.5;      // how patchy the heat is (0 = even)
   var GAPS = 0.34;        // brightness between the dots (0 = black, 1 = no dither)
-  var DUST = 0.36;        // how much dust hangs around the edge (0 = none)
+  var DUST = 0.22;        // how much dust hangs around the edge (0 = none)
   var SPREAD = 2.5;       // how far the dust reaches, in dots
-  var BREAK = 0.54;       // how much of the right side breaks up (0 = none)
-  var RAMP = ["#1c2f7c", "#2459b4", "#2793b4", "#37ab88", "#93b848", "#dcab3a", "#dc702c", "#bf3c22"];
+  var BREAK = 0;          // how much of the right side breaks up (0 = none)
+  var RAMP = ["#2b2833", "#3a3742", "#4c4855", "#5f5a68", "#736e7c", "#8a8593", "#a29dab", "#bdb8c5"];
+  var SCAN = [238, 234, 242]; // the scan line colour
+  var SCAN_TIME = 1.8;         // seconds it takes to pass over
   // --------------------------------------------------------------------------
 
   var ctx = canvas.getContext("2d"), W = canvas.width / 2, H = canvas.height / 2;   // one dot = 2 x 2 pixels, one speck of dust = 1 pixel
@@ -110,7 +111,10 @@
     for (var s = 0; s < 4; s++) dust.push({ x: (left + u) * 2 + (s & 1), y: (top + v) * 2 + (s >> 1), u: u, v: v, gap: gap, chance: random() });
   }
 
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, born = performance.now();
   function paint(time) {
+    var since = (performance.now() - born) / 1000 - 0.4;
+    var scanRow = calm || since < 0 || since > SCAN_TIME ? -1 : Math.round(since / SCAN_TIME * fh);
     var image = ctx.createImageData(W * 2, H * 2), data = image.data, body = new Uint8Array(W * H);
     for (var y = 0; y < fh; y++) {
       for (var x = 0; x < fw; x++) {
@@ -133,6 +137,7 @@
           }
           continue;
         }
+        if (scanRow >= 0 && Math.abs(y - scanRow) < 1) { dot(data, px, py, SCAN, 1, 255); continue; }
         dot(data, px, py, pick(heat, px, py), full > grain ? 1 : GAPS, 255);
       }
     }

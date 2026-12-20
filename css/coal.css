@@ -1,0 +1,118 @@
+/* Pulverized coal combustion detail page (coal-cfd.html).
+   Built on css/lpg.css, so both CFD studies read as one series.
+   Only what this page adds is here. Colours per excess-air ratio are in :root. */
+
+:root {
+  --a10: #FF5A1F;   /* alpha = 1.0, hottest */
+  --a12: #FFB627;   /* alpha = 1.2, the base case */
+  --a14: #4FC3F7;   /* alpha = 1.4, most air */
+  --plate: #ECECEE; /* the light ground of the Fluent contour plates */
+}
+
+.lead__head .award { display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 8px 12px; border: 1px solid var(--line); font: 500 12px/1.2 var(--mono); letter-spacing: .04em; color: var(--a12); }
+.award::before { content: ""; width: 7px; height: 7px; background: var(--a12); transform: rotate(45deg); }
+
+/* ---------- First screen: the three runs as tubes, flow left to right ---------- */
+.bench { position: relative; flex: 1; display: grid; align-content: center; gap: clamp(10px, 1.6vh, 18px); padding: clamp(44px, 6vh, 60px) clamp(14px, 3vw, 40px) clamp(14px, 2vh, 20px); min-height: 0; }
+.bench figure, .bench__scale { display: grid; grid-template-columns: 128px minmax(0, min(780px, 64svh)) 128px; justify-content: center; align-items: center; gap: 24px; }
+.bench .tube { position: relative; width: 100%; aspect-ratio: 4 / 1; border-left: 2px solid var(--c); background: #0A0C0F; }
+.bench .tube img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; transition: opacity .25s var(--ease); }
+.bench img.is-swapping { opacity: 0; }
+.bench figcaption { display: flex; flex-direction: column; gap: 2px; font: 400 12px/1.3 var(--mono); color: var(--t2); }
+.bench figcaption b { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; color: var(--t1); font-size: 13px; }
+.bench figcaption b::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.bench__peak { color: var(--t1); font: 400 13px/1.3 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.bench__note { position: absolute; left: 16px; top: 14px; right: 16px; display: flex; justify-content: space-between; gap: 16px; color: var(--t2); font: 400 11px/1.4 var(--mono); }
+.bench__note span:last-child { text-align: right; }
+.bench__scale { align-items: start; margin-top: 4px; }
+.bench__scale .bar { grid-column: 2; height: 6px; }
+.bench__scale .ticks { grid-column: 2; display: flex; justify-content: space-between; margin-top: 6px; color: var(--t3); font: 400 11px/1 var(--mono); }
+.bench__scale .axis { grid-column: 1; grid-row: 1 / 3; color: var(--t3); font: 400 11px/1.3 var(--mono); }
+
+.fields { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 10px 12px; border-right: 1px solid var(--line); }
+.fields button { min-height: 44px; padding: 0 14px; border: 1px solid transparent; background: none; font: 500 13px/1 var(--mono); color: var(--t2); cursor: pointer; transition: color .2s var(--ease), border-color .2s var(--ease); }
+.fields button:hover { color: var(--t1); border-color: var(--line); }
+.fields button[aria-pressed="true"] { color: var(--t1); border-color: var(--heat); background: rgb(255 255 255 / .03); }
+.trend { align-self: center; padding: 10px 22px; color: var(--t2); font-size: 15px; line-height: 1.5; }
+.trend b { color: var(--t1); font-weight: 500; }
+.rig--coal .rig__bar { grid-template-columns: auto minmax(0, 1fr); }
+
+/* ---------- Geometry and mesh ---------- */
+.inlet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.inlet img { width: 100%; height: auto; border: 1px solid var(--line); }
+.inlet figcaption { display: grid; gap: 14px; color: var(--t2); font-size: 14px; line-height: 1.45; }
+.inlet figcaption span { display: flex; gap: 10px; align-items: baseline; }
+.inlet figcaption span::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--c); transform: translateY(1px); }
+.plates { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 16px; }
+.plates img { width: 100%; height: auto; border: 1px solid var(--line); }
+.plates figcaption { margin-top: 8px; color: var(--t3); font: 400 12px/1.4 var(--mono); }
+.mesh-check { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: center; margin-top: 40px; padding: 24px; border: 1px solid var(--line); background: var(--panel); }
+.mesh-check img { width: 100%; height: auto; background: #fff; }
+.mesh-check p { margin-top: 12px; color: var(--t2); font-size: 15px; line-height: 1.55; }
+
+/* ---------- Tables ---------- */
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl caption { text-align: left; padding-bottom: 12px; }
+.tbl th, .tbl td { padding: 12px 14px 12px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: baseline; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl thead th { color: var(--t2); font: 400 12px/1.3 var(--mono); border-top: 0; }
+.tbl td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tbl .dot::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: var(--c); }
+.tbl-wrap { overflow-x: auto; }
+.tables { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; margin-top: 56px; }
+.tables .note { margin-top: 14px; color: var(--t3); font-size: 13px; line-height: 1.55; }
+
+/* ---------- Results: one row per field ---------- */
+.field-row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line); }
+.field-row:first-of-type { border-top: 0; padding-top: 0; }
+.triplet { display: grid; gap: 8px; }
+.triplet figure { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 14px; }
+.triplet img { width: 100%; height: auto; aspect-ratio: 4 / 1; border-left: 2px solid var(--c); background: #0A0C0F; }
+.triplet figcaption { order: -1; color: var(--t2); font: 500 12px/1.2 var(--mono); }
+.triplet .cbar { margin: 10px 0 0 78px; width: auto; }
+.poster-crop { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.poster-crop figure { background: var(--plate); border-top: 2px solid var(--c); padding: 6px; }
+.poster-crop img { width: 100%; height: auto; }
+.poster-crop figcaption { padding: 6px 2px 0; color: #3A4048; font: 500 11px/1.2 var(--mono); }
+.field-row h3 { margin-bottom: 10px; }
+.field-row .label { margin-bottom: 14px; color: var(--t3); letter-spacing: .04em; text-transform: none; }
+.field-row p:not(.label) { color: var(--t2); font-size: 15px; line-height: 1.6; }
+.field-row p + p { margin-top: 12px; }
+.peaks { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 28px; margin-top: 18px; }
+.peaks div { padding-top: 8px; border-top: 2px solid var(--c); }
+.peaks dt { color: var(--t3); font: 400 11px/1.3 var(--mono); }
+.peaks dd { margin-top: 4px; font: 400 16px/1.3 var(--mono); }
+
+.chart--rel { margin-top: 48px; }
+.chart--rel .k { stroke: var(--line); }
+.chart--rel text { fill: var(--t2); font-family: var(--mono); font-size: 11px; }
+.chart--rel .s { fill: none; stroke-width: 2; }
+.chart--rel circle { stroke: var(--bg); stroke-width: 2; }
+
+@media (max-width: 1180px) {
+  .rig--coal .rig__bar { grid-template-columns: minmax(0, 1fr); }
+  .fields { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 900px) {
+  .plates, .mesh-check, .tables, .field-row { grid-template-columns: minmax(0, 1fr); }
+  .inlet { grid-template-columns: minmax(0, 1fr); }
+  .tables { gap: 40px; }
+}
+@media (max-width: 640px) {
+  .bench { gap: 10px; padding: 12px 10px; }
+  .bench__note { display: none; }
+  .bench figure, .bench__scale { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .bench .tube { grid-column: 1 / -1; grid-row: 2; width: 100%; height: auto; min-height: 0; }
+  .bench__scale .bar, .bench__scale .ticks { grid-column: 1 / -1; }
+  .bench__scale .axis { display: none; }
+  .bench figcaption { flex-direction: row; gap: 10px; }
+  .fields { padding: 8px; }
+  .fields button { flex: 1 1 auto; padding: 0 8px; font-size: 12px; }
+  .trend { padding: 12px; font-size: 14px; }
+  .triplet figure { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; }
+  .triplet .cbar { margin-left: 52px; }
+}
+
+.triplet .cbar .ticks span { white-space: nowrap; }
+.peaks dd { white-space: nowrap; }
+@media (max-width: 1180px) { .peaks { grid-template-columns: 1fr; gap: 8px; } }

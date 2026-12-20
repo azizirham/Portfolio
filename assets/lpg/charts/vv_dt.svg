@@ -1,0 +1,390 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 508 168" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="vv_dt_figure_1">
+<g id="vv_dt_patch_1">
+<path d="M 0 168 
+L 508 168 
+L 508 0 
+L 0 0 
+L 0 168 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_dt_axes_1">
+<g id="vv_dt_patch_2">
+<path d="M 46 130 
+L 498 130 
+L 498 8 
+L 46 8 
+L 46 130 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_dt_axis_1">
+<g id="vv_dt_xtick_1">
+<g id="vv_dt_line2d_1">
+<path d="M 46 130 
+L 46 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_2">
+<defs>
+<path id="vv_dt_m104e4718a7" d="M 0 0 
+L 0 3 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="46" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_1">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="46" y="145.17" transform="rotate(-0 46 145.17)">60</text>
+</g>
+</g>
+<g id="vv_dt_xtick_2">
+<g id="vv_dt_line2d_3">
+<path d="M 136.4 130 
+L 136.4 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_4">
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="136.4" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_2">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="136.4" y="145.17" transform="rotate(-0 136.4 145.17)">62</text>
+</g>
+</g>
+<g id="vv_dt_xtick_3">
+<g id="vv_dt_line2d_5">
+<path d="M 226.8 130 
+L 226.8 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_6">
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="226.8" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_3">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="226.8" y="145.17" transform="rotate(-0 226.8 145.17)">64</text>
+</g>
+</g>
+<g id="vv_dt_xtick_4">
+<g id="vv_dt_line2d_7">
+<path d="M 317.2 130 
+L 317.2 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_8">
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="317.2" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_4">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="317.2" y="145.17" transform="rotate(-0 317.2 145.17)">66</text>
+</g>
+</g>
+<g id="vv_dt_xtick_5">
+<g id="vv_dt_line2d_9">
+<path d="M 407.6 130 
+L 407.6 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_10">
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="407.6" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_5">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="407.6" y="145.17" transform="rotate(-0 407.6 145.17)">68</text>
+</g>
+</g>
+<g id="vv_dt_xtick_6">
+<g id="vv_dt_line2d_11">
+<path d="M 498 130 
+L 498 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_12">
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="498" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_6">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="498" y="145.17" transform="rotate(-0 498 145.17)">70</text>
+</g>
+</g>
+<g id="vv_dt_text_7">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="272" y="160.9" transform="rotate(-0 272 160.9)">flow time  [s]   · restart from a common t = 60 s state</text>
+</g>
+</g>
+<g id="vv_dt_axis_2">
+<g id="vv_dt_ytick_1">
+<g id="vv_dt_line2d_13">
+<path d="M 46 129.852979 
+L 498 129.852979 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_14">
+<defs>
+<path id="vv_dt_m2440f5ff4b" d="M 0 0 
+L -3 0 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_dt_m2440f5ff4b" x="46" y="129.852979" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_8">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="134.187979" transform="rotate(-0 39.5 134.187979)">10</text>
+</g>
+</g>
+<g id="vv_dt_ytick_2">
+<g id="vv_dt_line2d_15">
+<path d="M 46 98.500946 
+L 498 98.500946 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_16">
+<g>
+<use xlink:href="#vv_dt_m2440f5ff4b" x="46" y="98.500946" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_9">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="102.835946" transform="rotate(-0 39.5 102.835946)">12</text>
+</g>
+</g>
+<g id="vv_dt_ytick_3">
+<g id="vv_dt_line2d_17">
+<path d="M 46 67.148913 
+L 498 67.148913 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_18">
+<g>
+<use xlink:href="#vv_dt_m2440f5ff4b" x="46" y="67.148913" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_10">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="71.483913" transform="rotate(-0 39.5 71.483913)">14</text>
+</g>
+</g>
+<g id="vv_dt_ytick_4">
+<g id="vv_dt_line2d_19">
+<path d="M 46 35.796879 
+L 498 35.796879 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_20">
+<g>
+<use xlink:href="#vv_dt_m2440f5ff4b" x="46" y="35.796879" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_11">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="40.131879" transform="rotate(-0 39.5 40.131879)">16</text>
+</g>
+</g>
+<g id="vv_dt_text_12">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="22.6" y="69" transform="rotate(-90 22.6 69)">ΔP  [kPa]</text>
+</g>
+</g>
+<g id="vv_dt_line2d_21">
+<path d="M 68.6 121.539832 
+L 91.2 117.234843 
+L 113.8 111.89691 
+L 136.4 105.801089 
+L 159 99.368579 
+L 181.6 92.713664 
+L 204.2 86.464182 
+L 226.8 80.468068 
+L 249.4 75.002684 
+L 272 69.499016 
+L 294.6 64.239267 
+L 317.2 58.874615 
+L 339.8 53.454677 
+L 362.4 48.224885 
+L 385 42.982239 
+L 407.6 37.569857 
+L 430.2 31.86804 
+L 452.8 25.937446 
+L 475.4 19.902317 
+L 498 13.545455 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #5a636c; stroke-width: 1.2"/>
+</g>
+<g id="vv_dt_line2d_22">
+<path d="M 57.3 123.612279 
+L 68.6 121.921658 
+L 79.9 120.225794 
+L 91.2 118.524824 
+L 102.5 116.816545 
+L 113.8 115.101952 
+L 125.1 113.383633 
+L 136.4 111.665105 
+L 147.7 109.942368 
+L 159 108.218129 
+L 170.3 106.484528 
+L 181.6 104.737835 
+L 192.9 102.978954 
+L 204.2 101.210227 
+L 215.5 99.43776 
+L 226.8 97.659351 
+L 238.1 95.867846 
+L 249.4 94.054759 
+L 260.7 92.226794 
+L 272 90.384365 
+L 283.3 88.526401 
+L 294.6 86.655065 
+L 305.9 84.773836 
+L 317.2 82.882861 
+L 328.5 80.98686 
+L 339.8 79.072845 
+L 351.1 77.142193 
+L 362.4 75.195756 
+L 373.7 73.234962 
+L 385 71.254414 
+L 396.3 69.245662 
+L 407.6 67.206269 
+L 418.9 65.134407 
+L 430.2 63.031366 
+L 441.5 60.895403 
+L 452.8 58.722967 
+L 464.1 56.524927 
+L 475.4 54.295376 
+L 486.7 52.037839 
+L 498 49.754319 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_23">
+<path d="M 51.65 124.454545 
+L 57.3 123.611536 
+L 62.95 122.769174 
+L 68.6 121.924288 
+L 74.25 121.07728 
+L 79.9 120.227611 
+L 85.55 119.375476 
+L 91.2 118.521627 
+L 96.85 117.662997 
+L 102.5 116.802102 
+L 108.15 115.940682 
+L 113.8 115.075234 
+L 119.45 114.20907 
+L 125.1 113.340864 
+L 130.75 112.470649 
+L 136.4 111.601272 
+L 142.05 110.730512 
+L 147.7 109.85847 
+L 153.35 108.984353 
+L 159 108.10905 
+L 164.65 107.231763 
+L 170.3 106.350128 
+L 175.95 105.465712 
+L 181.6 104.577336 
+L 187.25 103.687683 
+L 192.9 102.794801 
+L 198.55 101.899557 
+L 204.2 101.001618 
+L 209.85 100.100577 
+L 215.5 99.195701 
+L 221.15 98.28302 
+L 226.8 97.365843 
+L 232.45 96.44369 
+L 238.1 95.516656 
+L 243.75 94.587505 
+L 249.4 93.658517 
+L 255.05 92.727458 
+L 260.7 91.792405 
+L 266.35 90.854559 
+L 272 89.914693 
+L 277.65 88.973422 
+L 283.3 88.028096 
+L 288.95 87.080026 
+L 294.6 86.127224 
+L 300.25 85.170518 
+L 305.9 84.210956 
+L 311.55 83.246712 
+L 317.2 82.27894 
+L 322.85 81.306403 
+L 328.5 80.331146 
+L 334.15 79.35166 
+L 339.8 78.365609 
+L 345.45 77.372722 
+L 351.1 76.373935 
+L 356.75 75.370606 
+L 362.4 74.363442 
+L 368.05 73.352233 
+L 373.7 72.335809 
+L 379.35 71.314171 
+L 385 70.285472 
+L 390.65 69.24819 
+L 396.3 68.203244 
+L 401.95 67.149692 
+L 407.6 66.089391 
+L 413.25 65.020553 
+L 418.9 63.943564 
+L 424.55 62.857452 
+L 430.2 61.766562 
+L 435.85 60.668706 
+L 441.5 59.56557 
+L 447.15 58.454536 
+L 452.8 57.335228 
+L 458.45 56.213091 
+L 464.1 55.08524 
+L 469.75 53.949867 
+L 475.4 52.809484 
+L 481.05 51.660937 
+L 486.7 50.507356 
+L 492.35 49.34547 
+L 498 48.177544 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #e9edf0; stroke-width: 1.2; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_patch_3">
+<path d="M 46 130 
+L 46 8 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_dt_patch_4">
+<path d="M 46 130 
+L 498 130 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_dt_legend_1">
+<g id="vv_dt_line2d_24">
+<path d="M 53.65 21.345 
+L 60.45 21.345 
+L 67.25 21.345 
+" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #5a636c; stroke-width: 1.2"/>
+</g>
+<g id="vv_dt_text_13">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="24.32" transform="rotate(-0 74.05 24.32)">Δt = 0.10 s</text>
+</g>
+<g id="vv_dt_line2d_25">
+<path d="M 53.65 36.815 
+L 60.45 36.815 
+L 67.25 36.815 
+" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_text_14">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="39.79" transform="rotate(-0 74.05 39.79)">Δt = 0.05 s</text>
+</g>
+<g id="vv_dt_line2d_26">
+<path d="M 53.65 52.285 
+L 60.45 52.285 
+L 67.25 52.285 
+" style="fill: none; stroke: #e9edf0; stroke-width: 1.2; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_text_15">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="55.26" transform="rotate(-0 74.05 55.26)">Δt = 0.025 s</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="vv_dt_p53ffdfd54b">
+<rect x="46" y="8" width="452" height="122"/>
+</clipPath>
+</defs>
+</svg>

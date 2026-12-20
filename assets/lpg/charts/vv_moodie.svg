@@ -1,0 +1,330 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 508 168" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="vv_moodie_figure_1">
+<g id="vv_moodie_patch_1">
+<path d="M 0 168 
+L 508 168 
+L 508 0 
+L 0 0 
+L 0 168 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_moodie_axes_1">
+<g id="vv_moodie_patch_2">
+<path d="M 40 130 
+L 498 130 
+L 498 8 
+L 40 8 
+L 40 130 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_moodie_axis_1">
+<g id="vv_moodie_xtick_1">
+<g id="vv_moodie_line2d_1">
+<path d="M 40 130 
+L 40 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_2">
+<defs>
+<path id="vv_moodie_maa5e5ee4f4" d="M 0 0 
+L 0 3 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="40" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_1">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="40" y="145.17" transform="rotate(-0 40 145.17)">0</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_2">
+<g id="vv_moodie_line2d_3">
+<path d="M 95.853659 130 
+L 95.853659 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_4">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="95.853659" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_2">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="95.853659" y="145.17" transform="rotate(-0 95.853659 145.17)">50</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_3">
+<g id="vv_moodie_line2d_5">
+<path d="M 151.707317 130 
+L 151.707317 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_6">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="151.707317" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_3">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="151.707317" y="145.17" transform="rotate(-0 151.707317 145.17)">100</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_4">
+<g id="vv_moodie_line2d_7">
+<path d="M 207.560976 130 
+L 207.560976 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_8">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="207.560976" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_4">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="207.560976" y="145.17" transform="rotate(-0 207.560976 145.17)">150</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_5">
+<g id="vv_moodie_line2d_9">
+<path d="M 263.414634 130 
+L 263.414634 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_10">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="263.414634" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_5">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="263.414634" y="145.17" transform="rotate(-0 263.414634 145.17)">200</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_6">
+<g id="vv_moodie_line2d_11">
+<path d="M 319.268293 130 
+L 319.268293 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_12">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="319.268293" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_6">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="319.268293" y="145.17" transform="rotate(-0 319.268293 145.17)">250</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_7">
+<g id="vv_moodie_line2d_13">
+<path d="M 375.121951 130 
+L 375.121951 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_14">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="375.121951" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_7">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="375.121951" y="145.17" transform="rotate(-0 375.121951 145.17)">300</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_8">
+<g id="vv_moodie_line2d_15">
+<path d="M 430.97561 130 
+L 430.97561 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_16">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="430.97561" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_8">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="430.97561" y="145.17" transform="rotate(-0 430.97561 145.17)">350</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_9">
+<g id="vv_moodie_line2d_17">
+<path d="M 486.829268 130 
+L 486.829268 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_18">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="486.829268" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_9">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="486.829268" y="145.17" transform="rotate(-0 486.829268 145.17)">400</text>
+</g>
+</g>
+<g id="vv_moodie_text_10">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="269" y="160.9" transform="rotate(-0 269 160.9)">time  [s]</text>
+</g>
+</g>
+<g id="vv_moodie_axis_2">
+<g id="vv_moodie_ytick_1">
+<g id="vv_moodie_line2d_19">
+<path d="M 40 115.647059 
+L 498 115.647059 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_20">
+<defs>
+<path id="vv_moodie_m4a3baff07b" d="M 0 0 
+L -3 0 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_moodie_m4a3baff07b" x="40" y="115.647059" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_11">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="119.982059" transform="rotate(-0 33.5 119.982059)">6</text>
+</g>
+</g>
+<g id="vv_moodie_ytick_2">
+<g id="vv_moodie_line2d_21">
+<path d="M 40 86.941176 
+L 498 86.941176 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_22">
+<g>
+<use xlink:href="#vv_moodie_m4a3baff07b" x="40" y="86.941176" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_12">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="91.276176" transform="rotate(-0 33.5 91.276176)">8</text>
+</g>
+</g>
+<g id="vv_moodie_ytick_3">
+<g id="vv_moodie_line2d_23">
+<path d="M 40 58.235294 
+L 498 58.235294 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_24">
+<g>
+<use xlink:href="#vv_moodie_m4a3baff07b" x="40" y="58.235294" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_13">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="62.570294" transform="rotate(-0 33.5 62.570294)">10</text>
+</g>
+</g>
+<g id="vv_moodie_ytick_4">
+<g id="vv_moodie_line2d_25">
+<path d="M 40 29.529412 
+L 498 29.529412 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_26">
+<g>
+<use xlink:href="#vv_moodie_m4a3baff07b" x="40" y="29.529412" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_14">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="33.864412" transform="rotate(-0 33.5 33.864412)">12</text>
+</g>
+</g>
+<g id="vv_moodie_text_15">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="16.6" y="69" transform="rotate(-90 16.6 69)">P  [bar a]</text>
+</g>
+</g>
+<g id="vv_moodie_line2d_27">
+<path d="M 40 121.388235 
+L 40.167561 121.196158 
+L 53.963415 121.343176 
+L 68.206098 121.270271 
+L 83.565854 120.955831 
+L 99.763415 120.39263 
+L 116.79878 119.527416 
+L 129.645122 118.644461 
+L 151.14878 116.960242 
+L 164.553659 115.650295 
+L 178.237805 114.042473 
+L 205.326829 110.353965 
+L 214.263415 108.983004 
+L 234.929268 105.495883 
+L 266.486585 99.785995 
+L 290.782927 94.85545 
+L 313.403659 90.025703 
+L 338.537805 84.41948 
+L 363.671951 78.382343 
+L 376.518293 75.006433 
+L 406.958537 66.620022 
+L 421.480488 62.304059 
+L 444.10122 55.302083 
+L 478.171951 44.322991 
+L 487.387805 41.44605 
+L 487.387805 41.44605 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_28">
+<defs>
+<path id="vv_moodie_m87635ecd3e" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: #e9edf0; stroke-width: 1.2"/>
+</defs>
+<g clip-path="url(#vv_moodie_p6d9a47d7e1)">
+<use xlink:href="#vv_moodie_m87635ecd3e" x="95.853659" y="119.235294" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="151.707317" y="115.647059" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="207.560976" y="104.164706" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="263.414634" y="85.505882" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="319.268293" y="71.152941" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="375.121951" y="45.317647" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="430.97561" y="26.658824" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="486.829268" y="20.917647" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+</g>
+</g>
+<g id="vv_moodie_patch_3">
+<path d="M 40 130 
+L 40 8 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_moodie_patch_4">
+<path d="M 40 130 
+L 498 130 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_moodie_legend_1">
+<g id="vv_moodie_line2d_29">
+<path d="M 47.65 21.345 
+L 54.45 21.345 
+L 61.25 21.345 
+" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_text_16">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="68.05" y="24.32" transform="rotate(-0 68.05 24.32)">CFD · case A (full engulfment)</text>
+</g>
+<g id="vv_moodie_line2d_30">
+<g>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="54.45" y="36.815" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+</g>
+</g>
+<g id="vv_moodie_text_17">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="68.05" y="39.79" transform="rotate(-0 68.05 39.79)">Moodie et al. 1988 · test (digitised)</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="vv_moodie_p6d9a47d7e1">
+<rect x="40" y="8" width="458" height="122"/>
+</clipPath>
+</defs>
+</svg>

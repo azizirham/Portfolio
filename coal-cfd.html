@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulverized Coal Combustion at Low Load: CFD in Ansys Fluent | Aziz Irham</title>
+<meta name="description" content="A CFD study of a pulverized coal jet at low load in Ansys Fluent: temperature, CO₂, velocity, devolatilization and char burnout at excess-air ratios of 1.0, 1.2 and 1.4. Best Modelling Poster and Presentation.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pulverized Coal Combustion at Low Load: CFD in Ansys Fluent">
+<meta property="og:description" content="Three excess-air ratios, one coal jet: what extra air does to heat, flame position and burnout.">
+<meta property="og:url" content="https://azizirham.github.io/Portfolio/coal-cfd.html">
+<meta property="og:image" content="https://azizirham.github.io/Portfolio/assets/cfd-poster.jpg">
+<meta name="theme-color" content="#0A0C0F">
+<link rel="canonical" href="https://azizirham.github.io/Portfolio/coal-cfd.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/lpg/fonts/Geist-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/lpg.css">
+<link rel="stylesheet" href="css/coal.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { var r = document.documentElement; r.classList.add("entering"); window.entryNet = setTimeout(function () { r.classList.add("entered"); }, 3000); }</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="meta">
+  <div class="wrap">
+    <a class="back" href="index.html#cfd"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Aziz Irham</a>
+    <span class="meta__doc">Steady reacting-flow CFD · coal particles in a turbulent jet · Ansys Fluent 2025 R1</span>
+    <nav class="meta__links" aria-label="Page">
+      <a href="#poster">Poster</a>
+      <a href="mailto:azizirham04@gmail.com">Email</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- FIRST SCREEN: the same field in the three runs, read from the Fluent data -->
+  <section class="lead" aria-labelledby="lead-h">
+    <div class="wrap">
+      <div class="lead__head">
+        <h1 id="lead-h">Three air ratios, one coal flame at low load</h1>
+        <div>
+          <p>Coal power plants now run at low load more often, to make room for renewables. Low load slows devolatilization and dilutes the flame, which can make it unstable. We modelled a pulverized coal jet in Ansys Fluent at excess-air ratios of 1.0, 1.2 and 1.4 to see what extra air does to heat, flame position and burnout.</p>
+          <p class="role">Aziz Irham <span>· with Daffa Ahmad Zuhdi and Dafiq Ruliyono</span></p>
+          <p class="award">Best Modelling Poster and Presentation</p>
+        </div>
+      </div>
+
+      <div class="rig rig--coal">
+        <div class="bench" id="bench" aria-live="polite">
+          <p class="bench__note"><span>Field: <span id="field-name">Static temperature</span></span><span>Mid-plane of the 200 mm tube · coal and air enter on the left</span></p>
+          <figure style="--c: var(--a10)"><figcaption><b>α = 1.0</b>4.17 m/s</figcaption><div class="tube"><img src="assets/coal/fields/temp_10.webp" width="1200" height="300" alt="Static temperature on the mid-plane of the jet at α = 1.0"></div><span class="bench__peak">peak 2235 K</span></figure>
+          <figure style="--c: var(--a12)"><figcaption><b>α = 1.2</b>7.32 m/s · base</figcaption><div class="tube"><img src="assets/coal/fields/temp_12.webp" width="1200" height="300" alt="Static temperature on the mid-plane of the jet at α = 1.2"></div><span class="bench__peak">peak 1932 K</span></figure>
+          <figure style="--c: var(--a14)"><figcaption><b>α = 1.4</b>5.83 m/s</figcaption><div class="tube"><img src="assets/coal/fields/temp_14.webp" width="1200" height="300" alt="Static temperature on the mid-plane of the jet at α = 1.4"></div><span class="bench__peak">peak 1725 K</span></figure>
+          <div class="bench__scale" aria-hidden="true">
+            <span class="axis">one scale for all three</span>
+            <div class="bar" id="bench-bar" style="background: linear-gradient(90deg, #0B1030, #24185A, #5B1A73, #A0255F, #D9433A, #F57A1F, #FDBB3E, #FFF1BF)"></div>
+            <div class="ticks" id="bench-ticks"><span>300 K</span><span>950</span><span>1600</span><span>2250 K</span></div>
+          </div>
+        </div>
+        <div class="rig__bar">
+          <div class="fields" role="group" aria-label="Field shown">
+            <button type="button" data-field="temp" aria-pressed="true">Temperature</button>
+            <button type="button" data-field="co2" aria-pressed="false">CO₂</button>
+            <button type="button" data-field="vel" aria-pressed="false">Velocity</button>
+            <button type="button" data-field="devol" aria-pressed="false">Devolatilization</button>
+            <button type="button" data-field="burn" aria-pressed="false">Burnout</button>
+            <button type="button" data-field="res" aria-pressed="false">Residence time</button>
+          </div>
+          <p class="trend" id="trend">Peak temperature falls <b>2235 → 1725 K</b>, and the flame lifts off further from the inlet as air is added.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEY NUMBERS -->
+  <section class="sec" id="numbers" aria-label="Key numbers" style="padding-top: 56px">
+    <div class="wrap">
+      <div class="kpis">
+        <div><b>3</b><p>Excess-air ratios: 1.0, 1.2 (base) and 1.4</p></div>
+        <div><b>−23<small>%</small></b><p>Peak temperature from α = 1.0 to 1.4, 2235 to 1725 K</p></div>
+        <div><b>−46<small>%</small></b><p>Peak CO₂ mass fraction over the same step, 0.229 to 0.123</p></div>
+        <div><b>98→141<small>mm</small></b><p>Where the jet core first reaches 1000 K, α = 1.0 against 1.2</p></div>
+        <div><b>55–58<small>%</small></b><p>Of the coal burnt as char at every air ratio</p></div>
+        <div><b>617526</b><p>Tetrahedral cells, 122954 nodes, 1 mm element size</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="sec" id="workflow" aria-labelledby="workflow-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="workflow-h">Workflow from burner drawing to compared flames</h2>
+        <p>One geometry and one mesh, solved three times. Only the air ratio and the inlet flows change between runs.</p>
+      </div>
+      <ol class="flow">
+        <li><h3>Geometry</h3><p>A tube Ø50 × 200 mm. Coal and primary air enter through a 6 mm central jet, inside a ring of slow co-flow air.</p></li>
+        <li><h3>Mesh</h3><p>Ansys Meshing, 1 mm tetrahedra: 617526 cells and 122954 nodes.</p></li>
+        <li><h3>Independence</h3><p>Average mass flow levels off at the finest mesh, so the ~120 k-node mesh was kept.</p></li>
+        <li><h3>Inlets</h3><p>Turbulent k and ε at each inlet worked out by hand from velocity, intensity and length scale.</p></li>
+        <li><h3>Physics</h3><p>Standard k-ε, Eddy Dissipation combustion, Discrete Ordinates radiation, coal as tracked particles.</p></li>
+        <li><h3>Vary α</h3><p>Steady runs at α = 1.0, 1.2 and 1.4, changing the coal and primary-air flow.</p></li>
+        <li><h3>Post-process</h3><p>Mid-plane fields from the Fluent data files on shared scales, domain totals, and particles re-tracked in Fluent for residence time.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PROBLEM, GEOMETRY, SET-UP -->
+  <section class="sec" id="physics" aria-labelledby="physics-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="physics-h">Why air ratio matters, and how the model sees it</h2>
+        <p>Air does two jobs in a coal flame. It brings the oxygen the char needs to burn, and it soaks up the heat that drives devolatilization.</p>
+      </div>
+      <div class="split">
+        <div class="prose">
+          <p>At α = 1.0 there is just enough air for complete burning on paper. The flame is hottest, but the particles run short of oxygen. Add air and the oxygen supply improves, but the extra gas has to be heated too, so the flame cools.</p>
+          <p>The model follows the gas as a turbulent reacting flow and the coal as particles moving through it. Each particle heats up, gives off volatiles and burns its char, exchanging mass, heat and momentum with the gas.</p>
+          <div class="eq">
+            <p class="label">Governing ideas</p>
+            <div class="eqrow"><math><mi>α</mi><mo>=</mo><mfrac><msub><mrow><mo stretchy="false">(</mo><msub><mi>m</mi><mi>air</mi></msub><mo>/</mo><msub><mi>m</mi><mi>coal</mi></msub><mo stretchy="false">)</mo></mrow><mi>actual</mi></msub><msub><mrow><mo stretchy="false">(</mo><msub><mi>m</mi><mi>air</mi></msub><mo>/</mo><msub><mi>m</mi><mi>coal</mi></msub><mo stretchy="false">)</mo></mrow><mi>stoich</mi></msub></mfrac></math><span class="tag">excess-air ratio</span></div>
+            <div class="eqrow"><math><msub><mi>Y</mi><mi>d</mi></msub><mo>=</mo><mi>exp</mi><mo>⁡</mo><mrow><mo>[</mo><mo>−</mo><msup><mrow><mo stretchy="false">(</mo><mi>d</mi><mo>/</mo><mover><mi>d</mi><mo>‾</mo></mover><mo stretchy="false">)</mo></mrow><mi>n</mi></msup><mo>]</mo></mrow></math><span class="tag">Rosin–Rammler, 10–150 μm</span></div>
+            <div class="eqrow"><math><mi>k</mi><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><msup><mrow><mo stretchy="false">(</mo><mi>U</mi><mi>I</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>,</mo><mspace width="12px"/><mi>ε</mi><mo>=</mo><mfrac><mrow><msubsup><mi>C</mi><mi>μ</mi><mrow><mn>3</mn><mo>/</mo><mn>4</mn></mrow></msubsup><msup><mi>k</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></mrow><mi>ℓ</mi></mfrac></math><span class="tag">inlet turbulence, C<sub>μ</sub> = 0.09, ℓ = 0.42 mm</span></div>
+            <div class="eqrow"><math><mi>R</mi><mo>∝</mo><mi>ρ</mi><mfrac><mi>ε</mi><mi>k</mi></mfrac><mi>min</mi><mo>⁡</mo><mrow><mo>(</mo><msub><mi>Y</mi><mi>F</mi></msub><mo>,</mo><mfrac><msub><mi>Y</mi><msub><mi mathvariant="normal">O</mi><mn>2</mn></msub></msub><mi>s</mi></mfrac><mo>)</mo></mrow></math><span class="tag">Eddy Dissipation: mixing-limited</span></div>
+          </div>
+        </div>
+        <div>
+          <figure class="inlet">
+            <img src="assets/coal/fields/inlet_mesh.webp" width="1200" height="1200" loading="lazy" alt="The inlet face of the tube seen from below, meshed in triangles: a small central coal jet, a thin pilot ring around it, and the wide co-flow annulus">
+            <figcaption>
+              <span style="--c: #FF5A1F">Coal and primary air, Ø6 mm</span>
+              <span style="--c: #B392F0">Methane pilot ring, off</span>
+              <span style="--c: #4FC3F7">Co-flow air, 0.6 m/s, to Ø50 mm</span>
+            </figcaption>
+          </figure>
+          <div class="mesh-check">
+            <img src="assets/coal/meshchart.webp" width="875" height="492" loading="lazy" alt="Average mass flow against mesh size: it swings at the coarse meshes and levels off at the finest mesh">
+            <div>
+              <h3>Mesh independence</h3>
+              <p>The average mass flow swings on the coarser meshes and reaches a plateau at the finest mesh available, so the solution was taken as mesh-converged at about 120 k nodes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tables">
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <caption><h3>Air-ratio runs</h3></caption>
+            <thead><tr><th scope="col">Case</th><th scope="col">Coal, kg/s</th><th scope="col">Primary air, m/s</th><th scope="col">Peak T, K</th></tr></thead>
+            <tbody>
+              <tr><td class="dot" style="--c: var(--a10)">α = 1.0</td><td>1.28×10⁻⁵</td><td>4.17</td><td>2235</td></tr>
+              <tr><td class="dot" style="--c: var(--a12)">α = 1.2 · base</td><td>1.87×10⁻⁵</td><td>7.32</td><td>1932</td></tr>
+              <tr><td class="dot" style="--c: var(--a14)">α = 1.4</td><td>1.28×10⁻⁵</td><td>5.83</td><td>1725</td></tr>
+            </tbody>
+          </table>
+          <p class="note">α is set by the air-to-coal ratio. The base case also carries 46% more coal, so its primary jet is the fastest.</p>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <caption><h3>Inlet turbulence, sized by hand</h3></caption>
+            <thead><tr><th scope="col">Case, U</th><th scope="col">I = 2%</th><th scope="col">I = 5%</th><th scope="col">I = 8%</th></tr></thead>
+            <tbody>
+              <tr><td class="dot" style="--c: var(--a10)">1.0, 4.17 m/s</td><td>k 0.010 · ε 0.42</td><td>k 0.065 · ε 6.5</td><td>k 0.167 · ε 26.7</td></tr>
+              <tr><td class="dot" style="--c: var(--a12)">1.2, 7.32 m/s</td><td>k 0.032 · ε 2.3</td><td>k 0.201 · ε 35.2</td><td>k 0.514 · ε 144</td></tr>
+              <tr><td class="dot" style="--c: var(--a14)">1.4, 5.83 m/s</td><td>k 0.020 · ε 1.1</td><td>k 0.127 · ε 17.8</td><td>k 0.326 · ε 72.9</td></tr>
+            </tbody>
+          </table>
+          <p class="note">k in m²/s², ε in m²/s³, from the two equations above. Too little intensity mixes slowly and lights late in a short tube; too much risks an unstable flame.</p>
+        </div>
+      </div>
+
+      <h3 class="setup-h">Numerical set-up in Ansys Fluent 2025 R1</h3>
+      <dl class="spec spec--two">
+        <div><dt>Solver</dt><dd>steady</dd></div>
+        <div><dt>Turbulence</dt><dd>standard k-ε</dd></div>
+        <div><dt>Combustion</dt><dd>Eddy Dissipation, volatiles and CO → CO₂</dd></div>
+        <div><dt>Radiation</dt><dd>Discrete Ordinates</dd></div>
+        <div><dt>Coal</dt><dd>bituminous, combusting particles</dd></div>
+        <div><dt>Particle sizes</dt><dd>10–150 μm, Rosin–Rammler</dd></div>
+        <div><dt>Primary air</dt><dd>800 K, 4.17 / 7.32 / 5.83 m/s</dd></div>
+        <div><dt>Co-flow air</dt><dd>800 K, 0.6 m/s</dd></div>
+        <div><dt>Methane pilot</dt><dd>off</dd></div>
+        <div><dt>Wall</dt><dd>800 K</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="sec" id="results" aria-labelledby="res-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="res-h">What extra air does to the flame</h2>
+        <p>Each picture is the jet's mid-plane, read from the Fluent data files, with flow from left to right. Within a field, all three runs share one colour scale.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="triplet">
+          <figure style="--c: var(--a10)"><img src="assets/coal/fields/temp_10.webp" width="1200" height="300" loading="lazy" alt="Temperature at α = 1.0: the flame starts about halfway along and is hottest"><figcaption>α 1.0</figcaption></figure>
+          <figure style="--c: var(--a12)"><img src="assets/coal/fields/temp_12.webp" width="1200" height="300" loading="lazy" alt="Temperature at α = 1.2: the flame starts late, near the outlet"><figcaption>α 1.2</figcaption></figure>
+          <figure style="--c: var(--a14)"><img src="assets/coal/fields/temp_14.webp" width="1200" height="300" loading="lazy" alt="Temperature at α = 1.4: the flame starts later and is coolest"><figcaption>α 1.4</figcaption></figure>
+          <div class="cbar"><div class="bar" style="background: linear-gradient(90deg, #0B1030, #24185A, #5B1A73, #A0255F, #D9433A, #F57A1F, #FDBB3E, #FFF1BF)"></div><div class="ticks"><span style="left: 0%">300 K</span><span style="left: 36%">1000</span><span style="left: 67%">1600</span><span style="left: 100%">2250 K</span></div></div>
+        </div>
+        <div>
+          <h3>Temperature and flame position</h3><p class="label">static temperature, K</p>
+          <p>Extra air cools the flame: the peak falls from 2235 K at α = 1.0 to 1725 K at 1.4. It also moves it. The jet core first reaches 1000 K at 98 mm at α = 1.0, at 125 mm at 1.4, and at 141 mm at the base case, whose faster jet carries the coal furthest before it lights. At α = 1.2 the hottest point sits at 194 mm, at the very end of the 200 mm tube.</p>
+          <dl class="peaks"><div style="--c: var(--a10)"><dt>α 1.0</dt><dd>2235 K · 98 mm</dd></div><div style="--c: var(--a12)"><dt>α 1.2</dt><dd>1932 K · 141 mm</dd></div><div style="--c: var(--a14)"><dt>α 1.4</dt><dd>1725 K · 125 mm</dd></div></dl>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="triplet">
+          <figure style="--c: var(--a10)"><img src="assets/coal/fields/co2_10.webp" width="1200" height="300" loading="lazy" alt="CO₂ at α = 1.0: a strong core behind the flame front"><figcaption>α 1.0</figcaption></figure>
+          <figure style="--c: var(--a12)"><img src="assets/coal/fields/co2_12.webp" width="1200" height="300" loading="lazy" alt="CO₂ at α = 1.2: weaker and only near the outlet"><figcaption>α 1.2</figcaption></figure>
+          <figure style="--c: var(--a14)"><img src="assets/coal/fields/co2_14.webp" width="1200" height="300" loading="lazy" alt="CO₂ at α = 1.4: the weakest"><figcaption>α 1.4</figcaption></figure>
+          <div class="cbar"><div class="bar" style="background: linear-gradient(90deg, #0A0C0F, #0D2630, #11504F, #2E8C78, #6FD3A8, #E6FFF3)"></div><div class="ticks"><span style="left: 0%">0</span><span style="left: 50%">0.10</span><span style="left: 100%">0.20</span></div></div>
+        </div>
+        <div>
+          <h3>Gas-phase CO₂</h3><p class="label">mass fraction</p>
+          <p>Most concentrated at α = 1.0, close to stoichiometric burning, and nearly halved at 1.4, where more inert gas dilutes it. CO₂ only appears behind the flame front, so it follows the same lift-off as the temperature.</p>
+          <dl class="peaks"><div style="--c: var(--a10)"><dt>α 1.0</dt><dd>0.229</dd></div><div style="--c: var(--a12)"><dt>α 1.2</dt><dd>0.151</dd></div><div style="--c: var(--a14)"><dt>α 1.4</dt><dd>0.123</dd></div></dl>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="triplet">
+          <figure style="--c: var(--a10)"><img src="assets/coal/fields/vel_10.webp" width="1200" height="300" loading="lazy" alt="Velocity at α = 1.0: a short, slow jet"><figcaption>α 1.0</figcaption></figure>
+          <figure style="--c: var(--a12)"><img src="assets/coal/fields/vel_12.webp" width="1200" height="300" loading="lazy" alt="Velocity at α = 1.2: the fastest, longest jet"><figcaption>α 1.2</figcaption></figure>
+          <figure style="--c: var(--a14)"><img src="assets/coal/fields/vel_14.webp" width="1200" height="300" loading="lazy" alt="Velocity at α = 1.4: a fast jet"><figcaption>α 1.4</figcaption></figure>
+          <div class="cbar"><div class="bar" style="background: linear-gradient(90deg, #0A0C0F, #0E2A3D, #1B5E85, #4FC3F7, #D8F3FF)"></div><div class="ticks"><span style="left: 0%">0</span><span style="left: 50%">3</span><span style="left: 100%">6 m/s</span></div></div>
+        </div>
+        <div>
+          <h3>Velocity</h3><p class="label">magnitude, m/s</p>
+          <p>More air through the same 6 mm jet means a faster, longer jet. It stretches the cold core where the coal is still heating up, which is why the flame lifts. Turbulent kinetic energy in the jet rises with it, up to 7.5 m²/s² at the base case.</p>
+          <dl class="peaks"><div style="--c: var(--a10)"><dt>α 1.0</dt><dd>5.0 m/s</dd></div><div style="--c: var(--a12)"><dt>α 1.2</dt><dd>8.8 m/s</dd></div><div style="--c: var(--a14)"><dt>α 1.4</dt><dd>7.0 m/s</dd></div></dl>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="triplet">
+          <figure style="--c: var(--a10)"><img src="assets/coal/fields/devol_10.webp" width="1200" height="300" loading="lazy" alt="Devolatilization at α = 1.0: a short band on the axis"><figcaption>α 1.0</figcaption></figure>
+          <figure style="--c: var(--a12)"><img src="assets/coal/fields/devol_12.webp" width="1200" height="300" loading="lazy" alt="Devolatilization at α = 1.2: the longest band"><figcaption>α 1.2</figcaption></figure>
+          <figure style="--c: var(--a14)"><img src="assets/coal/fields/devol_14.webp" width="1200" height="300" loading="lazy" alt="Devolatilization at α = 1.4: a weaker, longer band"><figcaption>α 1.4</figcaption></figure>
+          <div class="cbar"><div class="bar" style="background: linear-gradient(90deg, #0A0C0F, #2A1240, #5B1A73, #B04BC8, #F2B8FF)"></div><div class="ticks"><span style="left: 0%">0</span><span style="left: 100%">3.6×10⁻⁸ kg/s per cell</span></div></div>
+        </div>
+        <div>
+          <h3>Devolatilization</h3><p class="label">particle devolatilization rate, kg/s per cell</p>
+          <p>Every run releases all its volatiles, 26.9% of the coal fed, inside the tube. What changes is where. At α = 1.0 they come off in a short, intense band; with more air the band stretches downstream and, per kilogram of coal, is weakest at 1.4.</p>
+          <dl class="peaks"><div style="--c: var(--a10)"><dt>α 1.0</dt><dd>26.9%</dd></div><div style="--c: var(--a12)"><dt>α 1.2</dt><dd>26.9%</dd></div><div style="--c: var(--a14)"><dt>α 1.4</dt><dd>26.9%</dd></div></dl>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="triplet">
+          <figure style="--c: var(--a10)"><img src="assets/coal/fields/burn_10.webp" width="1200" height="300" loading="lazy" alt="Char burnout at α = 1.0: the zone starts earliest"><figcaption>α 1.0</figcaption></figure>
+          <figure style="--c: var(--a12)"><img src="assets/coal/fields/burn_12.webp" width="1200" height="300" loading="lazy" alt="Char burnout at α = 1.2: the zone sits near the outlet"><figcaption>α 1.2</figcaption></figure>
+          <figure style="--c: var(--a14)"><img src="assets/coal/fields/burn_14.webp" width="1200" height="300" loading="lazy" alt="Char burnout at α = 1.4: a wider zone further along"><figcaption>α 1.4</figcaption></figure>
+          <div class="cbar"><div class="bar" style="background: linear-gradient(90deg, #0A0C0F, #3A1A06, #8A3A0A, #F57A1F, #FFE0A8)"></div><div class="ticks"><span style="left: 0%">0</span><span style="left: 100%">6.0×10⁻⁸ kg/s per cell</span></div></div>
+        </div>
+        <div>
+          <h3>Char burnout</h3><p class="label">particle burnout rate, kg/s per cell</p>
+          <p>Summed over the whole tube, 57.8% of the coal burns as char at α = 1.0, 54.7% at 1.2 and 57.4% at 1.4. Extra air moves the burning zone downstream and spreads it out, but it does not burn more char in a 200 mm tube. The base case burns least because its particles spend the least time in the tube: half of them leave within 46 ms, against 83 ms at α = 1.0.</p>
+          <dl class="peaks"><div style="--c: var(--a10)"><dt>α 1.0</dt><dd>57.8%</dd></div><div style="--c: var(--a12)"><dt>α 1.2</dt><dd>54.7%</dd></div><div style="--c: var(--a14)"><dt>α 1.4</dt><dd>57.4%</dd></div></dl>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="triplet">
+          <figure style="--c: var(--a10)"><img src="assets/coal/fields/res_10.webp" width="1200" height="300" loading="lazy" alt="Particle tracks at α = 1.0, coloured by elapsed time: a slow jet, most particles take about 80 ms"><figcaption>α 1.0</figcaption></figure>
+          <figure style="--c: var(--a12)"><img src="assets/coal/fields/res_12.webp" width="1200" height="300" loading="lazy" alt="Particle tracks at α = 1.2: the fastest jet, a few tracks caught in recirculation"><figcaption>α 1.2</figcaption></figure>
+          <figure style="--c: var(--a14)"><img src="assets/coal/fields/res_14.webp" width="1200" height="300" loading="lazy" alt="Particle tracks at α = 1.4, coloured by elapsed time"><figcaption>α 1.4</figcaption></figure>
+          <div class="cbar"><div class="bar" style="background: linear-gradient(90deg, #1B5E85, #4FC3F7, #6FD3A8, #FDBB3E, #FF5A1F)"></div><div class="ticks"><span style="left: 0%">0 s</span><span style="left: 50%">0.1</span><span style="left: 100%">0.2 s</span></div></div>
+        </div>
+        <div>
+          <h3>Particle residence time</h3><p class="label">elapsed time along each particle track, s</p>
+          <p>We re-tracked the coal in Ansys Fluent from each final solution, 423 particle streams per run, and sampled them on 39 planes and at the outlet. Residence time follows the jet speed: half the particles leave within 83 ms at α = 1.0, 61 ms at 1.4 and only 46 ms at the fast base case. A few streams caught in the recirculation take up to 0.78 s.</p>
+          <dl class="peaks"><div style="--c: var(--a10)"><dt>α 1.0, median</dt><dd>83 ms</dd></div><div style="--c: var(--a12)"><dt>α 1.2, median</dt><dd>46 ms</dd></div><div style="--c: var(--a14)"><dt>α 1.4, median</dt><dd>61 ms</dd></div></dl>
+        </div>
+      </div>
+
+      <figure class="chart chart--rel">
+        <svg viewBox="0 0 520 220" role="img" aria-label="Peak temperature and CO₂ relative to α = 1.0 fall as air rises, CO₂ the most; char burnt stays within a few percent">
+          <g class="k"><line x1="60" y1="20" x2="500" y2="20"/><line x1="60" y1="52" x2="500" y2="52"/><line x1="60" y1="84" x2="500" y2="84"/><line x1="60" y1="116" x2="500" y2="116"/><line x1="60" y1="148" x2="500" y2="148"/><line x1="60" y1="180" x2="500" y2="180"/></g>
+          <g><text x="50" y="24" text-anchor="end">100%</text><text x="50" y="56" text-anchor="end">90%</text><text x="50" y="88" text-anchor="end">80%</text><text x="50" y="120" text-anchor="end">70%</text><text x="50" y="152" text-anchor="end">60%</text><text x="50" y="184" text-anchor="end">50%</text></g>
+          <g><text x="90" y="204" text-anchor="middle">α = 1.0</text><text x="270" y="204" text-anchor="middle">α = 1.2</text><text x="450" y="204" text-anchor="middle">α = 1.4</text></g>
+          <polyline class="s" points="90,20 270,37.3 450,22.2" stroke="#FFB627"/>
+          <polyline class="s" points="90,20 270,63.5 450,93" stroke="#E9EDF0"/>
+          <polyline class="s" points="90,20 270,129.1 450,168.2" stroke="#6FD3A8"/>
+          <g fill="#FFB627"><circle cx="270" cy="37.3" r="4"/><circle cx="450" cy="22.2" r="4"/></g>
+          <g fill="#E9EDF0"><circle cx="270" cy="63.5" r="4"/><circle cx="450" cy="93" r="4"/></g>
+          <g fill="#6FD3A8"><circle cx="270" cy="129.1" r="4"/><circle cx="450" cy="168.2" r="4"/></g>
+          <circle cx="90" cy="20" r="4" fill="#E9EDF0"/>
+        </svg>
+        <h3>Heat falls, burnout holds</h3><p class="label">relative to α = 1.0</p>
+        <p><span style="color: #E9EDF0">Peak temperature</span> drops to <b>77%</b> and <span style="color: #6FD3A8">peak CO₂</span> to <b>54%</b> at α = 1.4, while <span style="color: #FFB627">char burnt</span> stays within <b>6%</b> of α = 1.0 across all three runs.</p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FINDINGS -->
+  <section class="sec" id="findings" aria-labelledby="find-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="find-h">What the model says</h2>
+        <p>In a short low-load burner, extra air cools the flame and pushes it downstream without burning more coal.</p>
+      </div>
+      <ol class="finds">
+        <li><h3>Heat follows stoichiometry</h3><p>Peak temperature falls from <b>2235</b> to <b>1725 K</b> between α = 1.0 and 1.4, and peak CO₂ from <b>0.229</b> to <b>0.123</b>. Surplus air is a heat sink and a diluent.</p></li>
+        <li><h3>Air lifts the flame</h3><p>The jet core reaches 1000 K at <b>98 mm</b> (α = 1.0), <b>125 mm</b> (1.4) and <b>141 mm</b> (1.2). A faster jet keeps cold coal moving longer before it lights; at the base case the hottest point is at the outlet.</p></li>
+        <li><h3>Burnout follows time, not air</h3><p>All volatiles come off in every run, and char burnt stays at <b>57.8</b>, <b>54.7</b> and <b>57.4%</b>. The lowest is the base case, whose particles leave fastest (median <b>46 ms</b>). Extra air changes where the char burns; time in the tube sets how much.</p></li>
+        <li><h3>So what</h3><p>Lift-off, not burnout, is the low-load risk this model shows: a flame that ignites late in a short burner is the one that becomes unstable. The next step is a longer furnace, to see whether the extra air pays off once the flame has room to finish.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- POSTER AND CLOSE -->
+  <section class="sec" id="poster" aria-labelledby="poster-h">
+    <div class="wrap">
+      <div class="close">
+        <button type="button" class="poster" data-view="assets/coal/poster-large.webp" data-title="Pulverized coal combustion CFD poster" aria-label="Enlarge the poster"><img src="assets/cfd-poster.jpg" width="1600" height="1131" loading="lazy" alt="The study's poster: background, geometry and mesh, set-up, and contours of temperature, CO₂, devolatilization, residence time and burnout at three air ratios"></button>
+        <div>
+          <h2 id="poster-h">The study on one poster</h2>
+          <p>Fluid Dynamics course project, Department of Chemical Engineering, Universitas Gadjah Mada, 2025. Awarded Best Modelling Poster and Presentation. The poster is in Indonesian and shows each contour on its own scale; this page re-reads the same Fluent runs on shared scales, adds domain totals and re-tracks the particles.</p>
+          <div class="btns">
+            <a class="btn btn--heat" href="assets/coal/coal-combustion-poster.pdf" download>Download the poster (PDF, 1.9 MB)</a>
+            <a class="btn" href="index.html#cfd">Back to the portfolio</a>
+          </div>
+          <ul class="refs">
+            <li>Li Y. et al. (2025) Combustion characteristics and instability mechanisms of the pulverized coal jet with low loads. Powder Technol. 467, <a href="https://doi.org/10.1016/j.powtec.2025.121552">10.1016/j.powtec.2025.121552</a></li>
+            <li>Weber R., Poyyapakkam M., Scheffknecht G. (2018) Experimental investigation of pulverized coal flame stability in a laboratory-scale burner. Fuel 232, 456–465, <a href="https://doi.org/10.1016/j.fuel.2018.05.168">10.1016/j.fuel.2018.05.168</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 Aziz Irham · Ansys Fluent 2025 R1</span>
+    <nav aria-label="Contact">
+      <a href="index.html">Portfolio</a>
+      <a href="lpg-cfd.html">LPG pool-fire study</a>
+      <a href="about.html">About</a>
+      <a href="mailto:azizirham04@gmail.com">azizirham04@gmail.com</a>
+      <a href="https://www.linkedin.com/in/aziz-irham-48562a24b/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-labelledby="viewer-h">
+  <div class="viewer__bar"><h2 id="viewer-h">Poster</h2><a id="viewer-open" href="assets/coal/poster-large.webp" target="_blank" rel="noopener">Open full image</a><button type="button" class="btn" data-close>Close</button></div>
+  <div class="viewer__body"><img src="assets/coal/poster-large.webp" alt="The study's poster" id="viewer-img" loading="lazy"></div>
+</dialog>
+
+<script src="js/coal.js"></script>
+<script src="js/shuffle.js"></script>
+<script src="js/entry.js"></script>
+</body>
+</html>

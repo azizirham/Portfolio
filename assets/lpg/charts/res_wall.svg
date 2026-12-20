@@ -1,0 +1,408 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 508 158" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="res_wall_figure_1">
+<g id="res_wall_patch_1">
+<path d="M 0 158 
+L 508 158 
+L 508 0 
+L 0 0 
+L 0 158 
+z
+" style="fill: none"/>
+</g>
+<g id="res_wall_axes_1">
+<g id="res_wall_patch_2">
+<path d="M 44 120 
+L 498 120 
+L 498 8 
+L 44 8 
+L 44 120 
+z
+" style="fill: none"/>
+</g>
+<g id="res_wall_axis_1">
+<g id="res_wall_xtick_1">
+<g id="res_wall_line2d_1">
+<path d="M 44 120 
+L 44 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_2">
+<defs>
+<path id="res_wall_mf20d946b96" d="M 0 0 
+L 0 3 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="44" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_1">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="44" y="135.17" transform="rotate(-0 44 135.17)">0</text>
+</g>
+</g>
+<g id="res_wall_xtick_2">
+<g id="res_wall_line2d_3">
+<path d="M 100.75 120 
+L 100.75 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_4">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="100.75" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_2">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="100.75" y="135.17" transform="rotate(-0 100.75 135.17)">50</text>
+</g>
+</g>
+<g id="res_wall_xtick_3">
+<g id="res_wall_line2d_5">
+<path d="M 157.5 120 
+L 157.5 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_6">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="157.5" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_3">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="157.5" y="135.17" transform="rotate(-0 157.5 135.17)">100</text>
+</g>
+</g>
+<g id="res_wall_xtick_4">
+<g id="res_wall_line2d_7">
+<path d="M 214.25 120 
+L 214.25 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_8">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="214.25" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_4">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="214.25" y="135.17" transform="rotate(-0 214.25 135.17)">150</text>
+</g>
+</g>
+<g id="res_wall_xtick_5">
+<g id="res_wall_line2d_9">
+<path d="M 271 120 
+L 271 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_10">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="271" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_5">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="271" y="135.17" transform="rotate(-0 271 135.17)">200</text>
+</g>
+</g>
+<g id="res_wall_xtick_6">
+<g id="res_wall_line2d_11">
+<path d="M 327.75 120 
+L 327.75 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_12">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="327.75" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_6">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="327.75" y="135.17" transform="rotate(-0 327.75 135.17)">250</text>
+</g>
+</g>
+<g id="res_wall_xtick_7">
+<g id="res_wall_line2d_13">
+<path d="M 384.5 120 
+L 384.5 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_14">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="384.5" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_7">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="384.5" y="135.17" transform="rotate(-0 384.5 135.17)">300</text>
+</g>
+</g>
+<g id="res_wall_xtick_8">
+<g id="res_wall_line2d_15">
+<path d="M 441.25 120 
+L 441.25 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_16">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="441.25" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_8">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="441.25" y="135.17" transform="rotate(-0 441.25 135.17)">350</text>
+</g>
+</g>
+<g id="res_wall_xtick_9">
+<g id="res_wall_line2d_17">
+<path d="M 498 120 
+L 498 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_18">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="498" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_9">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="498" y="135.17" transform="rotate(-0 498 135.17)">400</text>
+</g>
+</g>
+<g id="res_wall_text_10">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="271" y="150.9" transform="rotate(-0 271 150.9)">time  [s]</text>
+</g>
+</g>
+<g id="res_wall_axis_2">
+<g id="res_wall_ytick_1">
+<g id="res_wall_line2d_19">
+<path d="M 44 102.024691 
+L 498 102.024691 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_20">
+<defs>
+<path id="res_wall_mcdb63d26db" d="M 0 0 
+L -3 0 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#res_wall_mcdb63d26db" x="44" y="102.024691" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_11">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="37.5" y="106.359691" transform="rotate(-0 37.5 106.359691)">400</text>
+</g>
+</g>
+<g id="res_wall_ytick_2">
+<g id="res_wall_line2d_21">
+<path d="M 44 74.37037 
+L 498 74.37037 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_22">
+<g>
+<use xlink:href="#res_wall_mcdb63d26db" x="44" y="74.37037" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_12">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="37.5" y="78.70537" transform="rotate(-0 37.5 78.70537)">600</text>
+</g>
+</g>
+<g id="res_wall_ytick_3">
+<g id="res_wall_line2d_23">
+<path d="M 44 46.716049 
+L 498 46.716049 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_24">
+<g>
+<use xlink:href="#res_wall_mcdb63d26db" x="44" y="46.716049" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_13">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="37.5" y="51.051049" transform="rotate(-0 37.5 51.051049)">800</text>
+</g>
+</g>
+<g id="res_wall_ytick_4">
+<g id="res_wall_line2d_25">
+<path d="M 44 19.061728 
+L 498 19.061728 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_26">
+<g>
+<use xlink:href="#res_wall_mcdb63d26db" x="44" y="19.061728" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_14">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="37.5" y="23.396728" transform="rotate(-0 37.5 23.396728)">1000</text>
+</g>
+</g>
+<g id="res_wall_text_15">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="10.4" y="64" transform="rotate(-90 10.4 64)">T steel, max  [K]</text>
+</g>
+</g>
+<g id="res_wall_line2d_27">
+<path d="M 44 119.039012 
+L 44.51075 118.580292 
+L 45.135 118.253979 
+L 47.12125 117.573466 
+L 51.66125 116.432666 
+L 84.57625 108.690962 
+L 130.26 98.165826 
+L 211.98 79.47925 
+L 304.19875 58.369211 
+L 436.1425 28.494023 
+L 498.5675 14.414578 
+L 498.5675 14.414578 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #f2f4f5; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_28">
+<path d="M 44 119.039012 
+L 44.51075 118.583463 
+L 45.135 118.260947 
+L 47.12125 117.592678 
+L 51.66125 116.486454 
+L 66.41625 113.212314 
+L 99.33125 106.278756 
+L 128.5575 100.595341 
+L 152.3925 96.752672 
+L 160.62125 95.428687 
+L 174.24125 93.270409 
+L 224.74875 86.197826 
+L 238.36875 84.478938 
+L 247.44875 83.488115 
+L 253.12375 82.824274 
+L 256.8125 82.433284 
+L 265.04125 81.449169 
+L 275.82375 80.471477 
+L 283.20125 79.899559 
+L 290.57875 79.24928 
+L 297.105 78.717619 
+L 310.725 77.875034 
+L 318.95375 77.450331 
+L 326.33125 76.887852 
+L 333.70875 76.546428 
+L 339.95125 76.176088 
+L 345.62625 75.872789 
+L 351.0175 75.770763 
+L 354.70625 75.730704 
+L 364.6375 75.134634 
+L 369.46125 74.81608 
+L 372.015 74.644706 
+L 375.70375 74.547813 
+L 378.54125 74.461776 
+L 384.78375 74.376781 
+L 390.45875 74.111201 
+L 395.85 73.765606 
+L 399.53875 73.4723 
+L 432.45375 71.723897 
+L 434.44 71.766202 
+L 436.99375 71.877734 
+L 443.52 71.833091 
+L 459.12625 71.500287 
+L 462.815 71.655888 
+L 479.2725 71.125321 
+L 493.74375 71.251739 
+L 497.4325 71.258847 
+L 498.5675 71.258139 
+L 498.5675 71.258139 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #4fc3f7; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_29">
+<path d="M 44 119.039012 
+L 44.51075 118.580397 
+L 45.135 118.254198 
+L 47.12125 117.574117 
+L 51.66125 116.436547 
+L 76.3475 110.684418 
+L 107.56 103.63677 
+L 142.1775 96.083407 
+L 174.24125 89.317916 
+L 206.305 82.748941 
+L 240.355 75.986241 
+L 276.95875 68.946888 
+L 316.11625 61.661786 
+L 351.0175 55.3955 
+L 391.31 48.394609 
+L 428.765 42.131233 
+L 468.20625 35.774629 
+L 498.5675 31.046203 
+L 498.5675 31.046203 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #ffb627; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_30">
+<path d="M 44 119.039012 
+L 44.51075 118.580292 
+L 45.135 118.25398 
+L 47.12125 117.573816 
+L 51.66125 116.436547 
+L 76.3475 110.68432 
+L 108.41125 103.444455 
+L 137.6375 97.061122 
+L 168.85 90.446509 
+L 202.61625 83.523752 
+L 234.68 77.169082 
+L 267.595 70.865597 
+L 300.79375 64.737024 
+L 330.87125 59.395496 
+L 362.935 53.910435 
+L 394.99875 48.627589 
+L 425.07625 43.87145 
+L 464.5175 37.927307 
+L 488.3525 34.511842 
+L 498.5675 33.086063 
+L 498.5675 33.086063 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #b392f0; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_patch_3">
+<path d="M 44 120 
+L 44 8 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="res_wall_patch_4">
+<path d="M 44 120 
+L 498 120 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="res_wall_legend_1">
+<g id="res_wall_line2d_31">
+<path d="M 51.65 21.345 
+L 57.6 21.345 
+L 63.55 21.345 
+" style="fill: none; stroke: #f2f4f5; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_text_16">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="70.35" y="24.32" transform="rotate(-0 70.35 24.32)">A · Full</text>
+</g>
+<g id="res_wall_line2d_32">
+<path d="M 51.65 36.815 
+L 57.6 36.815 
+L 63.55 36.815 
+" style="fill: none; stroke: #4fc3f7; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_text_17">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="70.35" y="39.79" transform="rotate(-0 70.35 39.79)">B · Bottom</text>
+</g>
+<g id="res_wall_line2d_33">
+<path d="M 51.65 52.285 
+L 57.6 52.285 
+L 63.55 52.285 
+" style="fill: none; stroke: #ffb627; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_text_18">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="70.35" y="55.26" transform="rotate(-0 70.35 55.26)">C · Heads</text>
+</g>
+<g id="res_wall_line2d_34">
+<path d="M 51.65 67.755 
+L 57.6 67.755 
+L 63.55 67.755 
+" style="fill: none; stroke: #b392f0; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_text_19">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="70.35" y="70.73" transform="rotate(-0 70.35 70.73)">D · Bottom+Heads</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="res_wall_p281ea4d196">
+<rect x="44" y="8" width="454" height="112"/>
+</clipPath>
+</defs>
+</svg>

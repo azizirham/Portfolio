@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Fire: the moving fire behind the contact section of both pages.
+   Haze: the slow dithered band behind the contact section of both pages.
 
-   The colours run from the black of the page to amber. Noise travels upward
-   through them, so the edge flickers like flames and slow warm patches drift
-   through the amber below. The amber tones stay close together to keep the
-   text easy to read.
+   The colours run from the near-black of the page into a deep purple. Noise
+   travels slowly upward through them, so the edge drifts like warm air and
+   soft patches move through the purple below. The purple tones stay close
+   together and dark, so the light text stays easy to read.
 
    Rests when off screen, when "Pause motion" is pressed, and for visitors who
    ask for reduced motion. Without JavaScript the still picture
-   assets/fire.png shows instead.
+   a flat purple shows instead.
    ========================================================================== */
 (function () {
   "use strict";
@@ -19,10 +19,10 @@
   // ---- Settings you can change ---------------------------------------------
   var CELL = 4;           // pixel size on screen
   var FPS = 14;
-  var SPEED = 0.55;       // how fast the fire rises
-  var FLAMES = 290;       // height of the flames in px
-  var WILD = 1.35;        // how uneven the flames are (0 = flat gradient)
-  var RAMP = ["#0b0a09", "#2d0606", "#5c0a07", "#98120a", "#cf2a08", "#ee500c", "#ff7a12", "#ff9a20", "#ffae29", "#ffb936", "#ffc54b"];
+  var SPEED = 0.22;       // how fast the haze rises
+  var FLAMES = 290;       // height of the edge in px
+  var WILD = 1.0;         // how uneven the edge is (0 = flat gradient)
+  var RAMP = ["#0e0c12", "#110e18", "#140f1e", "#171125", "#1b132c", "#1f1533", "#23173a", "#271941", "#2b1b48", "#2f1d4f", "#331f56"];
   // --------------------------------------------------------------------------
 
   var ctx = canvas.getContext("2d"), cols = 0, rows = 0, image = null, time = 20;
@@ -50,7 +50,7 @@
         // Two sizes of noise; the small one rises faster, which makes tongues
         var n = noise(x * 0.05, y * 0.026 + rise) * 0.6 + noise(x * 0.15 + 7, y * 0.042 + rise * 2.1) * 0.4;
         var t = v * 1.15 - 0.2 + (n - 0.5) * WILD * Math.min(1, v * 2.4);
-        var calm = 0.85 + (n - 0.5) * 0.26;                 // the quiet amber further down
+        var calm = 0.85 + (n - 0.5) * 0.26;                 // the quiet purple further down
         var down = v < 0.75 ? 0 : v > 1.15 ? 1 : (v - 0.75) / 0.4;
         t = t * (1 - down) + (calm < 0.7 ? 0.7 : calm) * down;
         if (t > 1) t = 1;

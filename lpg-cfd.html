@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LPG Tank in a Pool Fire: Transient CFD in Ansys Fluent | Aziz Irham</title>
+<meta name="description" content="Aziz Irham's transient CFD study of a 5-tonne propane tank in an 85 kW/m² pool fire: boiling pool, vapour space and steel shell in one Ansys Fluent model, verified, validated against Moodie (1988) and run for four fire exposures.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LPG Tank in a Pool Fire: Transient CFD in Ansys Fluent">
+<meta property="og:description" content="400 seconds of pool fire on a 5-tonne LPG vessel, four fire exposures, verified and validated in Ansys Fluent.">
+<meta property="og:url" content="https://azizirham.github.io/Portfolio/lpg-cfd.html">
+<meta property="og:image" content="https://azizirham.github.io/Portfolio/assets/lpg/hero_baseline.webp">
+<meta name="theme-color" content="#0A0C0F">
+<link rel="canonical" href="https://azizirham.github.io/Portfolio/lpg-cfd.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/lpg/fonts/Geist-Medium.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/lpg.css">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { var r = document.documentElement; r.classList.add("entering"); window.entryNet = setTimeout(function () { r.classList.add("entered"); }, 3000); }</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="meta">
+  <div class="wrap">
+    <a class="back" href="index.html#cfd"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Aziz Irham</a>
+    <span class="meta__doc">Transient CFD · VOF + conjugate heat transfer · Ansys Fluent 2026 R1</span>
+    <nav class="meta__links" aria-label="Page">
+      <a href="#poster">Poster</a>
+      <a href="mailto:azizirham04@gmail.com">Email</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- FIRST SCREEN: the vessel in the fire, driven by the Fluent histories in js/lpg-data.js -->
+  <section class="lead" aria-labelledby="lead-h">
+    <div class="wrap">
+      <div class="lead__head">
+        <h1 id="lead-h">400 seconds of pool fire on a 5&#8209;tonne LPG vessel</h1>
+        <div>
+          <p>A horizontal propane tank, 58% full, sits in an 85 kW/m² fire. Steel wetted by boiling liquid stays cool; steel that only touches vapour does not. One coupled 2D Ansys Fluent model resolves both, then compares four fire exposures to find the dangerous one.</p>
+          <p class="role">Aziz Irham <span>· geometry, meshing, solver set-up, verification, post-processing</span></p>
+        </div>
+      </div>
+
+      <div class="rig" id="rig">
+        <div class="rig__stage">
+          <canvas id="tank" role="img" aria-label="Section drawing of the propane tank: steel coloured by wall temperature, the stratified vapour space, the liquid level and a band on each heated wall: the Fluent temperature field of the chosen case at 400 s. A probe marks the hottest steel; point anywhere on the tank to read its temperature."></canvas>
+          <p class="rig__note"><span class="q"><b aria-hidden="true"></b>Fire on the heated walls, q″ = 85 kW/m²</span><span>Steel colour = wall temperature <i aria-hidden="true"></i> 280 to 1050 K</span></p>
+          <p class="rig__case" aria-live="polite"><span id="case-name">A · Full engulfment</span><b id="case-walls">all four walls in the fire</b><span class="rig__src" id="rig-src">Fluent temperature field at 400 s · point to read it</span></p>
+        </div>
+        <div class="rig__bar">
+          <div class="cases" role="group" aria-label="Fire exposure">
+            <button type="button" data-case="A" aria-pressed="true" style="--c: var(--A)">A<span class="sr"> full engulfment</span></button>
+            <button type="button" data-case="B" aria-pressed="false" style="--c: var(--B)">B<span class="sr"> bottom</span></button>
+            <button type="button" data-case="C" aria-pressed="false" style="--c: var(--C)">C<span class="sr"> heads</span></button>
+            <button type="button" data-case="D" aria-pressed="false" style="--c: var(--D)">D<span class="sr"> bottom and heads</span></button>
+          </div>
+          <div class="time">
+            <div class="track" id="track">
+              <svg viewBox="0 0 400.5 100" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" id="ghost"/><path class="live" id="live"/><line class="head" id="head" y1="-6" y2="106"/></svg>
+              <div class="track__ticks" aria-hidden="true"><span>0 s</span><span>100</span><span>200</span><span>300</span><span>400 s</span></div>
+              <input type="range" id="scrub" min="0" max="400.5" step="0.5" value="0" aria-label="Simulated time in seconds">
+            </div>
+          </div>
+          <dl class="readout">
+            <div><dt>Time</dt><dd><span id="r-t">0</span><small>s</small></dd></div>
+            <div><dt>Vessel pressure</dt><dd><span id="r-p">5.60</span><small>bar a</small></dd></div>
+            <div><dt>Peak steel</dt><dd class="warm"><span id="r-s">277</span><small>K</small></dd></div>
+            <div><dt>Mean fluid</dt><dd><span id="r-f">277</span><small>K</small></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW FIELD -->
+  <section class="sec" id="field" aria-labelledby="field-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="field-h">Flow field of the full engulfment at 400 s</h2>
+        <p>Case A on the 2D mid-plane: 98311 fluid and 14544 steel cells. Fluid temperature inside, steel temperature in the outer band, streamlines sized by speed (maximum 0.56 m/s) and the free surface where the liquid fraction is 0.5.</p>
+      </div>
+      <div class="field">
+        <img src="assets/lpg/hero_baseline.webp" srcset="assets/lpg/hero_baseline-800.webp 800w, assets/lpg/hero_baseline-1400.webp 1400w, assets/lpg/hero_baseline.webp 2400w" sizes="(max-width: 1400px) 92vw, 1320px" width="2400" height="895" loading="lazy" alt="Temperature contour of the vessel at 400 s in case A: a cool blue liquid pool in the lower half, a hot stratified vapour space above it reaching over 700 K under the crown, and the steel shell glowing hottest along the top">
+        <span class="pin" style="left: 30.47%; top: 1.57%;" data-pin="1" aria-hidden="true">1</span>
+        <span class="pin" style="left: 78.32%; top: 23.82%;" data-pin="2" aria-hidden="true">2</span>
+        <span class="pin" style="left: 54.88%; top: 39.01%;" data-pin="3" aria-hidden="true">3</span>
+        <span class="pin" style="left: 18.36%; top: 81.41%;" data-pin="4" aria-hidden="true">4</span>
+        <span class="pin" style="left: 69.53%; top: 98.59%;" data-pin="5" aria-hidden="true">5</span>
+      </div>
+      <div class="legend">
+        <div class="cbar"><p class="label">Fluid temperature, K</p><div class="bar" style="background: var(--fire)"></div>
+          <div class="ticks"><span style="left: 0%">280</span><span style="left: 20%">300</span><span style="left: 40%">320</span><span style="left: 55%">340</span><span style="left: 70%">400</span><span style="left: 85%">600</span><span style="left: 100%">1000</span></div></div>
+        <div class="cbar"><p class="label">Steel temperature, K</p><div class="bar" style="background: var(--metal)"></div>
+          <div class="ticks"><span style="left: 0%">280</span><span style="left: 25%">400</span><span style="left: 50%">600</span><span style="left: 75%">800</span><span style="left: 100%">1050</span></div></div>
+      </div>
+      <ol class="notes">
+        <li data-note="1" tabindex="0"><h3><span>1</span>Vapour-wetted crown, 1034 K</h3><p>Nothing on the inside carries the heat away. The hottest steel in the study, and where a BLEVE starts.</p></li>
+        <li data-note="2" tabindex="0"><h3><span>2</span>Thermal stratification</h3><p>A hot vapour lid forms: 300 K at the surface, above 700 K under the crown.</p></li>
+        <li data-note="3" tabindex="0"><h3><span>3</span>Free surface rises</h3><p>From 0.103 m to 0.21 m above the axis as boiling voids lift the pool.</p></li>
+        <li data-note="4" tabindex="0"><h3><span>4</span>Boiling cells</h3><p>Bottom heating drives buoyant rolls; Lee mass transfer makes vapour at the wall.</p></li>
+        <li data-note="5" tabindex="0"><h3><span>5</span>Liquid-wetted shell, 483 to 640 K</h3><p>Boiling keeps this steel about 400 K cooler than the crown under the same flux.</p></li>
+      </ol>
+      <div class="kpis" id="kpis">
+        <div><b>11.2<small>bar a</small></b><p>Vessel pressure at 400 s in case A, up 99% from 5.6 bar</p></div>
+        <div><b>1034<small>K</small></b><p>Peak steel temperature, at the vapour-wetted crown</p></div>
+        <div><b>112855</b><p>Cells: 98 k fluid and 14.5 k steel, 15 inflation layers</p></div>
+        <div><b>8050</b><p>Time steps of 0.05 s, PISO, 12 iterations each, 400.5 s simulated</p></div>
+        <div><b>&lt; 5<small>%</small></b><p>Change in P and T across 3 mesh levels and 3 time steps</p></div>
+        <div><b>4</b><p>Fire exposures, all at 85 kW/m²</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW -->
+  <section class="sec" id="workflow" aria-labelledby="workflow-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="workflow-h">Workflow from drawing to verified answer</h2>
+        <p>Ansys Workbench, Meshing, Fluent and CFD-Post, in seven steps.</p>
+      </div>
+      <ol class="flow">
+        <li><h3>Geometry</h3><p>Moodie (1988) tank on the 2D mid-plane: shell 4000 × Ø1700 mm, 2:1 heads, 11.85 mm steel.</p></li>
+        <li><h3>Mesh</h3><p>Ansys Meshing, quad-dominant. 15 prism layers, first cell 0.17 mm, growth 1.35.</p></li>
+        <li><h3>Physics</h3><p>Implicit VOF with Lee evaporation and condensation, k-<span class="gk">ω</span> SST, conjugate heat transfer.</p></li>
+        <li><h3>Solve</h3><p>Pressure-based transient, PISO, pressure staggering option. Δt 0.05 s on 4 MPI ranks.</p></li>
+        <li><h3>Verify</h3><p>3 meshes (59, 113 and 222 k cells), 3 time steps (0.1, 0.05 and 0.025 s), Courant audit.</p></li>
+        <li><h3>Validate</h3><p>Vessel pressure against the Moodie et al. (1988) full-scale fire test.</p></li>
+        <li><h3>Post-process</h3><p>Fluent and CFD-Post: contours, streamlines and free surface at 400 s; report-file monitors to charts.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PROBLEM, GEOMETRY, SET-UP -->
+  <section class="sec" id="physics" aria-labelledby="physics-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="physics-h">Why the fire is dangerous, and how the model sees it</h2>
+        <p>A BLEVE needs pressure and weakened steel at the same time. The fire supplies them by two different paths.</p>
+      </div>
+      <div class="split">
+        <div class="prose">
+          <p>Pressure follows the temperature of the liquid surface, P = P<sub>sat</sub>(T<sub>s</sub>). Steel temperature follows what wets the inside: boiling liquid removes h ≈ 10³ to 10⁴ W/m²K, still vapour only about 10 W/m²K.</p>
+          <p>So the model has to carry the boiling pool, the stratified vapour above it and the steel shell in one coupled domain, with mass moving between the phases at the wall.</p>
+          <div class="eq">
+            <p class="label">Governing set</p>
+            <div class="eqrow"><math><mfrac><mrow><mo>∂</mo><mo stretchy="false">(</mo><msub><mi>α</mi><mi>l</mi></msub><msub><mi>ρ</mi><mi>l</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mo>∇</mo><mo>·</mo><mo stretchy="false">(</mo><msub><mi>α</mi><mi>l</mi></msub><msub><mi>ρ</mi><mi>l</mi></msub><mi mathvariant="bold">u</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mover><mi>m</mi><mo>˙</mo></mover></math><span class="tag">liquid VOF</span></div>
+            <div class="eqrow"><math><mover><mi>m</mi><mo>˙</mo></mover><mo>=</mo><mi>r</mi><msub><mi>α</mi><mi>l</mi></msub><msub><mi>ρ</mi><mi>l</mi></msub><mfrac><mrow><mi>T</mi><mo>−</mo><msub><mi>T</mi><mi mathvariant="normal">sat</mi></msub></mrow><mrow><msub><mi>T</mi><mi mathvariant="normal">sat</mi></msub></mrow></mfrac></math><span class="tag">Lee, r = 0.1 s⁻¹</span></div>
+            <div class="eqrow"><math><mfrac><mrow><mo>∂</mo><mo stretchy="false">(</mo><mi>ρ</mi><mi>E</mi><mo stretchy="false">)</mo></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>+</mo><mo>∇</mo><mo>·</mo><mo stretchy="false">[</mo><mi mathvariant="bold">u</mi><mo stretchy="false">(</mo><mi>ρ</mi><mi>E</mi><mo>+</mo><mi>p</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>=</mo><mo>∇</mo><mo>·</mo><mo stretchy="false">(</mo><msub><mi>k</mi><mi mathvariant="normal">eff</mi></msub><mo>∇</mo><mi>T</mi><mo stretchy="false">)</mo><mo>−</mo><mover><mi>m</mi><mo>˙</mo></mover><msub><mi>h</mi><mi mathvariant="normal">lv</mi></msub></math><span class="tag">energy</span></div>
+            <div class="eqrow"><math><msub><mi>ρ</mi><mi>s</mi></msub><msub><mi>c</mi><mi>s</mi></msub><mfrac><mrow><mo>∂</mo><mi>T</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>=</mo><mo>∇</mo><mo>·</mo><mo stretchy="false">(</mo><msub><mi>k</mi><mi>s</mi></msub><mo>∇</mo><mi>T</mi><mo stretchy="false">)</mo></math><span class="tag">steel, q″ = 85 kW/m²</span></div>
+          </div>
+          <dl class="spec geo">
+            <div><dt>Length</dt><dd>4880 mm</dd></div>
+            <div><dt>Shell length</dt><dd>4000 mm</dd></div>
+            <div><dt>Outer diameter</dt><dd>1700 mm</dd></div>
+            <div><dt>Heads</dt><dd>440 mm, 2:1 elliptical</dd></div>
+            <div><dt>Wall</dt><dd>11.85 mm steel</dd></div>
+            <div><dt>Liquid fill</dt><dd>58%</dd></div>
+            <div><dt>Cells</dt><dd>98311 fluid + 14544 steel</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="mesh">
+            <img src="assets/lpg/mesh_full.webp" srcset="assets/lpg/mesh_full-600.webp 600w, assets/lpg/mesh_full.webp 1200w" sizes="(max-width: 900px) 92vw, 640px" width="1200" height="447" loading="lazy" alt="The full 2D mesh of the vessel: quad cells through the fluid with a thin band of steel cells around the shell">
+            <img src="assets/lpg/mesh_zoom.webp" srcset="assets/lpg/mesh_zoom-600.webp 600w, assets/lpg/mesh_zoom.webp 1200w" sizes="(max-width: 900px) 92vw, 640px" width="1200" height="612" loading="lazy" alt="Close-up of the mesh at the head-to-shell junction: the steel shell in orange and 15 prism layers in the fluid next to it">
+          </div>
+
+        </div>
+      </div>
+
+      <h3 class="setup-h">Numerical set-up in Ansys Fluent 2026 R1</h3>
+      <dl class="spec spec--two">
+        <div><dt>Solver</dt><dd>pressure-based, transient, g = −9.81 m/s²</dd></div>
+        <div><dt>Coupling</dt><dd>PISO, pressure staggering option</dd></div>
+        <div><dt>Multiphase</dt><dd>VOF implicit, compressive, implicit body force</dd></div>
+        <div><dt>Turbulence</dt><dd>k-ω SST</dd></div>
+        <div><dt>Phase change</dt><dd>Lee, r = 0.1 s⁻¹ both ways, T<sub>sat</sub>(P) table</dd></div>
+        <div><dt>Vapour</dt><dd>ideal gas, M = 44.1 kg/kmol</dd></div>
+        <div><dt>Liquid</dt><dd>ρ(T) 552 → 400 kg/m³, c<sub>p</sub> 2700 J/kg·K</dd></div>
+        <div><dt>Latent heat</dt><dd>334 kJ/kg via formation-enthalpy offset</dd></div>
+        <div><dt>Steel</dt><dd>ρ 7850, c<sub>p</sub> 480, k 45 W/m·K, coupled</dd></div>
+        <div><dt>Pressure</dt><dd>floating operating pressure, closed vessel</dd></div>
+        <div><dt>Initial state</dt><dd>276.95 K, 5.60 bar a, at rest, 58% liquid</dd></div>
+        <div><dt>Time</dt><dd>Δt 0.05 s, 12 it/step, 8050 steps → 400.5 s</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- VERIFICATION AND VALIDATION -->
+  <section class="sec" id="verification" aria-labelledby="vv-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="vv-h">Is the answer converged, and is it right?</h2>
+        <p>Three meshes and three time steps check that the numbers do not depend on the grid or the step. The Moodie fire test checks them against a real vessel.</p>
+      </div>
+      <div class="charts">
+        <figure class="chart">
+          <h3>Mesh independence</h3><p class="label">ΔP = P − 5.6 bar</p>
+          <!-- chart:vv_mesh (from assets/lpg/charts/vv_mesh.svg) -->
+<svg class="chartsvg draw" role="img" aria-label="Pressure rise against time for the three meshes" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 508 168" xmlns="http://www.w3.org/2000/svg" version="1.1">
+
+<g id="vv_mesh_figure_1">
+<g id="vv_mesh_patch_1">
+<path d="M 0 168 
+L 508 168 
+L 508 0 
+L 0 0 
+L 0 168 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_mesh_axes_1">
+<g id="vv_mesh_patch_2">
+<path d="M 46 130 
+L 498 130 
+L 498 8 
+L 46 8 
+L 46 130 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_mesh_axis_1">
+<g id="vv_mesh_xtick_1">
+<g id="vv_mesh_line2d_1">
+<path d="M 46 130 
+L 46 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_2">
+<defs>
+<path id="vv_mesh_m365095500e" d="M 0 0 
+L 0 3 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="46" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_1">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="46" y="145.17" transform="rotate(-0 46 145.17)">0</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_2">
+<g id="vv_mesh_line2d_3">
+<path d="M 121.333333 130 
+L 121.333333 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_4">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="121.333333" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_2">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="121.333333" y="145.17" transform="rotate(-0 121.333333 145.17)">10</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_3">
+<g id="vv_mesh_line2d_5">
+<path d="M 196.666667 130 
+L 196.666667 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_6">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="196.666667" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_3">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="196.666667" y="145.17" transform="rotate(-0 196.666667 145.17)">20</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_4">
+<g id="vv_mesh_line2d_7">
+<path d="M 272 130 
+L 272 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_8">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="272" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_4">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="272" y="145.17" transform="rotate(-0 272 145.17)">30</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_5">
+<g id="vv_mesh_line2d_9">
+<path d="M 347.333333 130 
+L 347.333333 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_10">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="347.333333" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_5">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="347.333333" y="145.17" transform="rotate(-0 347.333333 145.17)">40</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_6">
+<g id="vv_mesh_line2d_11">
+<path d="M 422.666667 130 
+L 422.666667 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_12">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="422.666667" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_6">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="422.666667" y="145.17" transform="rotate(-0 422.666667 145.17)">50</text>
+</g>
+</g>
+<g id="vv_mesh_xtick_7">
+<g id="vv_mesh_line2d_13">
+<path d="M 498 130 
+L 498 8 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_14">
+<g>
+<use xlink:href="#vv_mesh_m365095500e" x="498" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_7">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="498" y="145.17" transform="rotate(-0 498 145.17)">60</text>
+</g>
+</g>
+<g id="vv_mesh_text_8">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="272" y="160.9" transform="rotate(-0 272 160.9)">flow time  [s]</text>
+</g>
+</g>
+<g id="vv_mesh_axis_2">
+<g id="vv_mesh_ytick_1">
+<g id="vv_mesh_line2d_15">
+<path d="M 46 124.454545 
+L 498 124.454545 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_16">
+<defs>
+<path id="vv_mesh_mf46c31f421" d="M 0 0 
+L -3 0 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="124.454545" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_9">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="128.789545" transform="rotate(-0 39.5 128.789545)">0</text>
+</g>
+</g>
+<g id="vv_mesh_ytick_2">
+<g id="vv_mesh_line2d_17">
+<path d="M 46 102.898819 
+L 498 102.898819 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_18">
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="102.898819" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_10">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="107.233819" transform="rotate(-0 39.5 107.233819)">2</text>
+</g>
+</g>
+<g id="vv_mesh_ytick_3">
+<g id="vv_mesh_line2d_19">
+<path d="M 46 81.343093 
+L 498 81.343093 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_20">
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="81.343093" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_11">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="85.678093" transform="rotate(-0 39.5 85.678093)">4</text>
+</g>
+</g>
+<g id="vv_mesh_ytick_4">
+<g id="vv_mesh_line2d_21">
+<path d="M 46 59.787367 
+L 498 59.787367 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_22">
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="59.787367" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_12">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="64.122367" transform="rotate(-0 39.5 64.122367)">6</text>
+</g>
+</g>
+<g id="vv_mesh_ytick_5">
+<g id="vv_mesh_line2d_23">
+<path d="M 46 38.231641 
+L 498 38.231641 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_24">
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="38.231641" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_13">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="42.566641" transform="rotate(-0 39.5 42.566641)">8</text>
+</g>
+</g>
+<g id="vv_mesh_ytick_6">
+<g id="vv_mesh_line2d_25">
+<path d="M 46 16.675914 
+L 498 16.675914 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_26">
+<g>
+<use xlink:href="#vv_mesh_mf46c31f421" x="46" y="16.675914" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_mesh_text_14">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="21.010914" transform="rotate(-0 39.5 21.010914)">10</text>
+</g>
+</g>
+<g id="vv_mesh_text_15">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="22.6" y="69" transform="rotate(-90 22.6 69)">ΔP  [kPa]</text>
+</g>
+</g>
+<g id="vv_mesh_line2d_27">
+<path d="M 46 124.454545 
+L 46.376667 109.881785 
+L 64.833333 113.480658 
+L 76.133333 115.492742 
+L 85.55 116.941152 
+L 94.966667 118.149983 
+L 104.383333 119.114848 
+L 113.8 119.845432 
+L 132.633333 120.945955 
+L 143.933333 121.354202 
+L 155.233333 121.509678 
+L 166.533333 121.417595 
+L 177.833333 121.085171 
+L 187.25 120.632698 
+L 198.55 119.872757 
+L 207.966667 119.026589 
+L 219.266667 117.823335 
+L 230.566667 116.398875 
+L 239.983333 115.015924 
+L 251.283333 113.108691 
+L 260.7 111.304816 
+L 273.883333 108.529938 
+L 287.066667 105.515438 
+L 296.483333 103.165259 
+L 307.783333 100.120438 
+L 319.083333 96.851354 
+L 326.616667 94.499855 
+L 334.15 91.928411 
+L 349.216667 86.435627 
+L 369.933333 78.658411 
+L 381.233333 74.197105 
+L 392.533333 69.507617 
+L 407.6 62.963407 
+L 418.9 57.852995 
+L 428.316667 53.378066 
+L 435.85 49.58278 
+L 445.266667 44.616467 
+L 456.566667 38.405051 
+L 467.866667 31.88708 
+L 481.05 24.019631 
+L 498 13.545455 
+L 498 13.545455 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #5a636c; stroke-width: 1.2"/>
+</g>
+<g id="vv_mesh_line2d_28">
+<path d="M 46 124.454545 
+L 46.376667 109.881887 
+L 64.833333 113.429739 
+L 76.133333 115.392332 
+L 85.55 116.798653 
+L 94.966667 117.966204 
+L 104.383333 118.887909 
+L 113.8 119.575107 
+L 132.633333 120.769525 
+L 142.05 121.126514 
+L 153.35 121.34146 
+L 164.65 121.33308 
+L 175.95 121.101321 
+L 183.483333 120.789286 
+L 194.783333 120.097821 
+L 206.083333 119.151688 
+L 221.15 117.582623 
+L 232.45 116.134861 
+L 243.75 114.457657 
+L 256.933333 112.243045 
+L 266.35 110.415851 
+L 279.533333 107.580187 
+L 292.716667 104.555925 
+L 305.9 101.342847 
+L 320.966667 97.432842 
+L 332.266667 94.264624 
+L 343.566667 90.814212 
+L 356.75 86.52902 
+L 377.466667 79.57617 
+L 388.766667 75.477555 
+L 403.833333 69.787436 
+L 415.133333 65.242886 
+L 424.55 61.177847 
+L 433.966667 56.888129 
+L 445.266667 51.534095 
+L 456.566667 45.915257 
+L 475.4 36.265167 
+L 490.466667 28.212578 
+L 501.766667 22.147073 
+L 501.766667 22.147073 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_line2d_29">
+<path d="M 46 124.454545 
+L 46.376667 109.884167 
+L 66.716667 113.74265 
+L 76.133333 115.331539 
+L 85.55 116.709585 
+L 94.966667 117.851629 
+L 104.383333 118.749481 
+L 115.683333 119.560574 
+L 126.983333 120.258783 
+L 140.166667 120.817856 
+L 151.466667 121.058844 
+L 160.883333 121.071152 
+L 172.183333 120.836227 
+L 183.483333 120.365085 
+L 194.783333 119.643738 
+L 206.083333 118.708006 
+L 217.383333 117.54901 
+L 228.683333 116.191468 
+L 238.1 114.856387 
+L 249.4 113.043536 
+L 258.816667 111.289917 
+L 272 108.560154 
+L 283.3 105.977135 
+L 298.366667 102.253301 
+L 309.666667 99.266044 
+L 324.733333 95.056666 
+L 336.033333 91.627559 
+L 347.333333 87.916177 
+L 351.1 86.629778 
+L 351.1 86.629778 
+" clip-path="url(#vv_mesh_p7d9a3da595)" style="fill: none; stroke: #e9edf0; stroke-width: 1.2; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_patch_3">
+<path d="M 46 130 
+L 46 8 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_mesh_patch_4">
+<path d="M 46 130 
+L 498 130 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_mesh_legend_1">
+<g id="vv_mesh_line2d_30">
+<path d="M 53.65 21.345 
+L 60.45 21.345 
+L 67.25 21.345 
+" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #5a636c; stroke-width: 1.2"/>
+</g>
+<g id="vv_mesh_text_16">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="24.32" transform="rotate(-0 74.05 24.32)">L1 · 59 k cells</text>
+</g>
+<g id="vv_mesh_line2d_31">
+<path d="M 53.65 36.815 
+L 60.45 36.815 
+L 67.25 36.815 
+" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_text_17">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="39.79" transform="rotate(-0 74.05 39.79)">L2 · 113 k cells</text>
+</g>
+<g id="vv_mesh_line2d_32">
+<path d="M 53.65 52.285 
+L 60.45 52.285 
+L 67.25 52.285 
+" style="fill: none; stroke: #e9edf0; stroke-width: 1.2; stroke-linecap: round"/>
+</g>
+<g id="vv_mesh_text_18">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="55.26" transform="rotate(-0 74.05 55.26)">L3 · 222 k cells</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="vv_mesh_p7d9a3da595">
+<rect x="46" y="8" width="452" height="122"/>
+</clipPath>
+</defs>
+</svg>
+<!-- /chart -->
+          <p><b>L2 adopted</b>, criterion ≤ 5%. At 40 s, L2 against L3: ΔP −4.6%, T<sub>fluid</sub> −3.1%, T<sub>wall</sub> ≤ 0.3%. L1 is off by −6.7% in T<sub>fluid</sub>.</p>
+        </figure>
+        <figure class="chart">
+          <h3>Time-step independence</h3><p class="label">restart from t = 60 s</p>
+          <!-- chart:vv_dt (from assets/lpg/charts/vv_dt.svg) -->
+<svg class="chartsvg draw" role="img" aria-label="Pressure rise against time for the three time steps" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 508 168" xmlns="http://www.w3.org/2000/svg" version="1.1">
+
+<g id="vv_dt_figure_1">
+<g id="vv_dt_patch_1">
+<path d="M 0 168 
+L 508 168 
+L 508 0 
+L 0 0 
+L 0 168 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_dt_axes_1">
+<g id="vv_dt_patch_2">
+<path d="M 46 130 
+L 498 130 
+L 498 8 
+L 46 8 
+L 46 130 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_dt_axis_1">
+<g id="vv_dt_xtick_1">
+<g id="vv_dt_line2d_1">
+<path d="M 46 130 
+L 46 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_2">
+<defs>
+<path id="vv_dt_m104e4718a7" d="M 0 0 
+L 0 3 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="46" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_1">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="46" y="145.17" transform="rotate(-0 46 145.17)">60</text>
+</g>
+</g>
+<g id="vv_dt_xtick_2">
+<g id="vv_dt_line2d_3">
+<path d="M 136.4 130 
+L 136.4 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_4">
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="136.4" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_2">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="136.4" y="145.17" transform="rotate(-0 136.4 145.17)">62</text>
+</g>
+</g>
+<g id="vv_dt_xtick_3">
+<g id="vv_dt_line2d_5">
+<path d="M 226.8 130 
+L 226.8 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_6">
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="226.8" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_3">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="226.8" y="145.17" transform="rotate(-0 226.8 145.17)">64</text>
+</g>
+</g>
+<g id="vv_dt_xtick_4">
+<g id="vv_dt_line2d_7">
+<path d="M 317.2 130 
+L 317.2 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_8">
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="317.2" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_4">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="317.2" y="145.17" transform="rotate(-0 317.2 145.17)">66</text>
+</g>
+</g>
+<g id="vv_dt_xtick_5">
+<g id="vv_dt_line2d_9">
+<path d="M 407.6 130 
+L 407.6 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_10">
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="407.6" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_5">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="407.6" y="145.17" transform="rotate(-0 407.6 145.17)">68</text>
+</g>
+</g>
+<g id="vv_dt_xtick_6">
+<g id="vv_dt_line2d_11">
+<path d="M 498 130 
+L 498 8 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_12">
+<g>
+<use xlink:href="#vv_dt_m104e4718a7" x="498" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_6">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="498" y="145.17" transform="rotate(-0 498 145.17)">70</text>
+</g>
+</g>
+<g id="vv_dt_text_7">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="272" y="160.9" transform="rotate(-0 272 160.9)">flow time  [s]   · restart from a common t = 60 s state</text>
+</g>
+</g>
+<g id="vv_dt_axis_2">
+<g id="vv_dt_ytick_1">
+<g id="vv_dt_line2d_13">
+<path d="M 46 129.852979 
+L 498 129.852979 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_14">
+<defs>
+<path id="vv_dt_m2440f5ff4b" d="M 0 0 
+L -3 0 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_dt_m2440f5ff4b" x="46" y="129.852979" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_8">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="134.187979" transform="rotate(-0 39.5 134.187979)">10</text>
+</g>
+</g>
+<g id="vv_dt_ytick_2">
+<g id="vv_dt_line2d_15">
+<path d="M 46 98.500946 
+L 498 98.500946 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_16">
+<g>
+<use xlink:href="#vv_dt_m2440f5ff4b" x="46" y="98.500946" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_9">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="102.835946" transform="rotate(-0 39.5 102.835946)">12</text>
+</g>
+</g>
+<g id="vv_dt_ytick_3">
+<g id="vv_dt_line2d_17">
+<path d="M 46 67.148913 
+L 498 67.148913 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_18">
+<g>
+<use xlink:href="#vv_dt_m2440f5ff4b" x="46" y="67.148913" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_10">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="71.483913" transform="rotate(-0 39.5 71.483913)">14</text>
+</g>
+</g>
+<g id="vv_dt_ytick_4">
+<g id="vv_dt_line2d_19">
+<path d="M 46 35.796879 
+L 498 35.796879 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_20">
+<g>
+<use xlink:href="#vv_dt_m2440f5ff4b" x="46" y="35.796879" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_dt_text_11">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="39.5" y="40.131879" transform="rotate(-0 39.5 40.131879)">16</text>
+</g>
+</g>
+<g id="vv_dt_text_12">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="22.6" y="69" transform="rotate(-90 22.6 69)">ΔP  [kPa]</text>
+</g>
+</g>
+<g id="vv_dt_line2d_21">
+<path d="M 68.6 121.539832 
+L 91.2 117.234843 
+L 113.8 111.89691 
+L 136.4 105.801089 
+L 159 99.368579 
+L 181.6 92.713664 
+L 204.2 86.464182 
+L 226.8 80.468068 
+L 249.4 75.002684 
+L 272 69.499016 
+L 294.6 64.239267 
+L 317.2 58.874615 
+L 339.8 53.454677 
+L 362.4 48.224885 
+L 385 42.982239 
+L 407.6 37.569857 
+L 430.2 31.86804 
+L 452.8 25.937446 
+L 475.4 19.902317 
+L 498 13.545455 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #5a636c; stroke-width: 1.2"/>
+</g>
+<g id="vv_dt_line2d_22">
+<path d="M 57.3 123.612279 
+L 68.6 121.921658 
+L 79.9 120.225794 
+L 91.2 118.524824 
+L 102.5 116.816545 
+L 113.8 115.101952 
+L 125.1 113.383633 
+L 136.4 111.665105 
+L 147.7 109.942368 
+L 159 108.218129 
+L 170.3 106.484528 
+L 181.6 104.737835 
+L 192.9 102.978954 
+L 204.2 101.210227 
+L 215.5 99.43776 
+L 226.8 97.659351 
+L 238.1 95.867846 
+L 249.4 94.054759 
+L 260.7 92.226794 
+L 272 90.384365 
+L 283.3 88.526401 
+L 294.6 86.655065 
+L 305.9 84.773836 
+L 317.2 82.882861 
+L 328.5 80.98686 
+L 339.8 79.072845 
+L 351.1 77.142193 
+L 362.4 75.195756 
+L 373.7 73.234962 
+L 385 71.254414 
+L 396.3 69.245662 
+L 407.6 67.206269 
+L 418.9 65.134407 
+L 430.2 63.031366 
+L 441.5 60.895403 
+L 452.8 58.722967 
+L 464.1 56.524927 
+L 475.4 54.295376 
+L 486.7 52.037839 
+L 498 49.754319 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_line2d_23">
+<path d="M 51.65 124.454545 
+L 57.3 123.611536 
+L 62.95 122.769174 
+L 68.6 121.924288 
+L 74.25 121.07728 
+L 79.9 120.227611 
+L 85.55 119.375476 
+L 91.2 118.521627 
+L 96.85 117.662997 
+L 102.5 116.802102 
+L 108.15 115.940682 
+L 113.8 115.075234 
+L 119.45 114.20907 
+L 125.1 113.340864 
+L 130.75 112.470649 
+L 136.4 111.601272 
+L 142.05 110.730512 
+L 147.7 109.85847 
+L 153.35 108.984353 
+L 159 108.10905 
+L 164.65 107.231763 
+L 170.3 106.350128 
+L 175.95 105.465712 
+L 181.6 104.577336 
+L 187.25 103.687683 
+L 192.9 102.794801 
+L 198.55 101.899557 
+L 204.2 101.001618 
+L 209.85 100.100577 
+L 215.5 99.195701 
+L 221.15 98.28302 
+L 226.8 97.365843 
+L 232.45 96.44369 
+L 238.1 95.516656 
+L 243.75 94.587505 
+L 249.4 93.658517 
+L 255.05 92.727458 
+L 260.7 91.792405 
+L 266.35 90.854559 
+L 272 89.914693 
+L 277.65 88.973422 
+L 283.3 88.028096 
+L 288.95 87.080026 
+L 294.6 86.127224 
+L 300.25 85.170518 
+L 305.9 84.210956 
+L 311.55 83.246712 
+L 317.2 82.27894 
+L 322.85 81.306403 
+L 328.5 80.331146 
+L 334.15 79.35166 
+L 339.8 78.365609 
+L 345.45 77.372722 
+L 351.1 76.373935 
+L 356.75 75.370606 
+L 362.4 74.363442 
+L 368.05 73.352233 
+L 373.7 72.335809 
+L 379.35 71.314171 
+L 385 70.285472 
+L 390.65 69.24819 
+L 396.3 68.203244 
+L 401.95 67.149692 
+L 407.6 66.089391 
+L 413.25 65.020553 
+L 418.9 63.943564 
+L 424.55 62.857452 
+L 430.2 61.766562 
+L 435.85 60.668706 
+L 441.5 59.56557 
+L 447.15 58.454536 
+L 452.8 57.335228 
+L 458.45 56.213091 
+L 464.1 55.08524 
+L 469.75 53.949867 
+L 475.4 52.809484 
+L 481.05 51.660937 
+L 486.7 50.507356 
+L 492.35 49.34547 
+L 498 48.177544 
+" clip-path="url(#vv_dt_p53ffdfd54b)" style="fill: none; stroke: #e9edf0; stroke-width: 1.2; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_patch_3">
+<path d="M 46 130 
+L 46 8 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_dt_patch_4">
+<path d="M 46 130 
+L 498 130 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_dt_legend_1">
+<g id="vv_dt_line2d_24">
+<path d="M 53.65 21.345 
+L 60.45 21.345 
+L 67.25 21.345 
+" style="fill: none; stroke-dasharray: 2.4,2.4; stroke-dashoffset: 0; stroke: #5a636c; stroke-width: 1.2"/>
+</g>
+<g id="vv_dt_text_13">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="24.32" transform="rotate(-0 74.05 24.32)">Δt = 0.10 s</text>
+</g>
+<g id="vv_dt_line2d_25">
+<path d="M 53.65 36.815 
+L 60.45 36.815 
+L 67.25 36.815 
+" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_text_14">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="39.79" transform="rotate(-0 74.05 39.79)">Δt = 0.05 s</text>
+</g>
+<g id="vv_dt_line2d_26">
+<path d="M 53.65 52.285 
+L 60.45 52.285 
+L 67.25 52.285 
+" style="fill: none; stroke: #e9edf0; stroke-width: 1.2; stroke-linecap: round"/>
+</g>
+<g id="vv_dt_text_15">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="74.05" y="55.26" transform="rotate(-0 74.05 55.26)">Δt = 0.025 s</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="vv_dt_p53ffdfd54b">
+<rect x="46" y="8" width="452" height="122"/>
+</clipPath>
+</defs>
+</svg>
+<!-- /chart -->
+          <p><b>Δt = 0.05 s adopted.</b> At 70 s, against 0.025 s: ΔP −0.7%, T<sub>fluid</sub> −0.6%. 0.10 s overshoots by 14.5%. Maximum CFL 3.7.</p>
+        </figure>
+        <figure class="chart">
+          <h3>Validation against the Moodie fire test</h3><p class="label">case A</p>
+          <!-- chart:vv_moodie (from assets/lpg/charts/vv_moodie.svg) -->
+<svg class="chartsvg draw" role="img" aria-label="Vessel pressure against time, CFD case A and the Moodie test" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 508 168" xmlns="http://www.w3.org/2000/svg" version="1.1">
+
+<g id="vv_moodie_figure_1">
+<g id="vv_moodie_patch_1">
+<path d="M 0 168 
+L 508 168 
+L 508 0 
+L 0 0 
+L 0 168 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_moodie_axes_1">
+<g id="vv_moodie_patch_2">
+<path d="M 40 130 
+L 498 130 
+L 498 8 
+L 40 8 
+L 40 130 
+z
+" style="fill: none"/>
+</g>
+<g id="vv_moodie_axis_1">
+<g id="vv_moodie_xtick_1">
+<g id="vv_moodie_line2d_1">
+<path d="M 40 130 
+L 40 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_2">
+<defs>
+<path id="vv_moodie_maa5e5ee4f4" d="M 0 0 
+L 0 3 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="40" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_1">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="40" y="145.17" transform="rotate(-0 40 145.17)">0</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_2">
+<g id="vv_moodie_line2d_3">
+<path d="M 95.853659 130 
+L 95.853659 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_4">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="95.853659" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_2">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="95.853659" y="145.17" transform="rotate(-0 95.853659 145.17)">50</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_3">
+<g id="vv_moodie_line2d_5">
+<path d="M 151.707317 130 
+L 151.707317 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_6">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="151.707317" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_3">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="151.707317" y="145.17" transform="rotate(-0 151.707317 145.17)">100</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_4">
+<g id="vv_moodie_line2d_7">
+<path d="M 207.560976 130 
+L 207.560976 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_8">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="207.560976" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_4">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="207.560976" y="145.17" transform="rotate(-0 207.560976 145.17)">150</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_5">
+<g id="vv_moodie_line2d_9">
+<path d="M 263.414634 130 
+L 263.414634 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_10">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="263.414634" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_5">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="263.414634" y="145.17" transform="rotate(-0 263.414634 145.17)">200</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_6">
+<g id="vv_moodie_line2d_11">
+<path d="M 319.268293 130 
+L 319.268293 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_12">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="319.268293" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_6">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="319.268293" y="145.17" transform="rotate(-0 319.268293 145.17)">250</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_7">
+<g id="vv_moodie_line2d_13">
+<path d="M 375.121951 130 
+L 375.121951 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_14">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="375.121951" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_7">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="375.121951" y="145.17" transform="rotate(-0 375.121951 145.17)">300</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_8">
+<g id="vv_moodie_line2d_15">
+<path d="M 430.97561 130 
+L 430.97561 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_16">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="430.97561" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_8">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="430.97561" y="145.17" transform="rotate(-0 430.97561 145.17)">350</text>
+</g>
+</g>
+<g id="vv_moodie_xtick_9">
+<g id="vv_moodie_line2d_17">
+<path d="M 486.829268 130 
+L 486.829268 8 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_18">
+<g>
+<use xlink:href="#vv_moodie_maa5e5ee4f4" x="486.829268" y="130" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_9">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="486.829268" y="145.17" transform="rotate(-0 486.829268 145.17)">400</text>
+</g>
+</g>
+<g id="vv_moodie_text_10">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="269" y="160.9" transform="rotate(-0 269 160.9)">time  [s]</text>
+</g>
+</g>
+<g id="vv_moodie_axis_2">
+<g id="vv_moodie_ytick_1">
+<g id="vv_moodie_line2d_19">
+<path d="M 40 115.647059 
+L 498 115.647059 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_20">
+<defs>
+<path id="vv_moodie_m4a3baff07b" d="M 0 0 
+L -3 0 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#vv_moodie_m4a3baff07b" x="40" y="115.647059" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_11">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="119.982059" transform="rotate(-0 33.5 119.982059)">6</text>
+</g>
+</g>
+<g id="vv_moodie_ytick_2">
+<g id="vv_moodie_line2d_21">
+<path d="M 40 86.941176 
+L 498 86.941176 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_22">
+<g>
+<use xlink:href="#vv_moodie_m4a3baff07b" x="40" y="86.941176" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_12">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="91.276176" transform="rotate(-0 33.5 91.276176)">8</text>
+</g>
+</g>
+<g id="vv_moodie_ytick_3">
+<g id="vv_moodie_line2d_23">
+<path d="M 40 58.235294 
+L 498 58.235294 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_24">
+<g>
+<use xlink:href="#vv_moodie_m4a3baff07b" x="40" y="58.235294" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_13">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="62.570294" transform="rotate(-0 33.5 62.570294)">10</text>
+</g>
+</g>
+<g id="vv_moodie_ytick_4">
+<g id="vv_moodie_line2d_25">
+<path d="M 40 29.529412 
+L 498 29.529412 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_26">
+<g>
+<use xlink:href="#vv_moodie_m4a3baff07b" x="40" y="29.529412" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="vv_moodie_text_14">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="33.864412" transform="rotate(-0 33.5 33.864412)">12</text>
+</g>
+</g>
+<g id="vv_moodie_text_15">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="16.6" y="69" transform="rotate(-90 16.6 69)">P  [bar a]</text>
+</g>
+</g>
+<g id="vv_moodie_line2d_27">
+<path d="M 40 121.388235 
+L 40.167561 121.196158 
+L 53.963415 121.343176 
+L 68.206098 121.270271 
+L 83.565854 120.955831 
+L 99.763415 120.39263 
+L 116.79878 119.527416 
+L 129.645122 118.644461 
+L 151.14878 116.960242 
+L 164.553659 115.650295 
+L 178.237805 114.042473 
+L 205.326829 110.353965 
+L 214.263415 108.983004 
+L 234.929268 105.495883 
+L 266.486585 99.785995 
+L 290.782927 94.85545 
+L 313.403659 90.025703 
+L 338.537805 84.41948 
+L 363.671951 78.382343 
+L 376.518293 75.006433 
+L 406.958537 66.620022 
+L 421.480488 62.304059 
+L 444.10122 55.302083 
+L 478.171951 44.322991 
+L 487.387805 41.44605 
+L 487.387805 41.44605 
+" clip-path="url(#vv_moodie_p6d9a47d7e1)" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_line2d_28">
+<defs>
+<path id="vv_moodie_m87635ecd3e" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: #e9edf0; stroke-width: 1.2"/>
+</defs>
+<g clip-path="url(#vv_moodie_p6d9a47d7e1)">
+<use xlink:href="#vv_moodie_m87635ecd3e" x="95.853659" y="119.235294" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="151.707317" y="115.647059" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="207.560976" y="104.164706" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="263.414634" y="85.505882" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="319.268293" y="71.152941" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="375.121951" y="45.317647" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="430.97561" y="26.658824" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="486.829268" y="20.917647" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+</g>
+</g>
+<g id="vv_moodie_patch_3">
+<path d="M 40 130 
+L 40 8 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_moodie_patch_4">
+<path d="M 40 130 
+L 498 130 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="vv_moodie_legend_1">
+<g id="vv_moodie_line2d_29">
+<path d="M 47.65 21.345 
+L 54.45 21.345 
+L 61.25 21.345 
+" style="fill: none; stroke: #ff5a1f; stroke-width: 2; stroke-linecap: round"/>
+</g>
+<g id="vv_moodie_text_16">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="68.05" y="24.32" transform="rotate(-0 68.05 24.32)">CFD · case A (full engulfment)</text>
+</g>
+<g id="vv_moodie_line2d_30">
+<g>
+<use xlink:href="#vv_moodie_m87635ecd3e" x="54.45" y="36.815" style="fill: #0a0c0f; stroke: #e9edf0; stroke-width: 1.2"/>
+</g>
+</g>
+<g id="vv_moodie_text_17">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="68.05" y="39.79" transform="rotate(-0 68.05 39.79)">Moodie et al. 1988 · test (digitised)</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="vv_moodie_p6d9a47d7e1">
+<rect x="40" y="8" width="458" height="122"/>
+</clipPath>
+</defs>
+</svg>
+<!-- /chart -->
+          <p><b>Within 2% to 100 s</b>, then 6 to 19% low. Likely causes: a 2D slice, uniform flux against a real flame, no radiation, and test points digitised from the paper.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUR EXPOSURES -->
+  <section class="sec" id="exposures" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="exp-h">Four fire exposures, same 85 kW/m²</h2>
+        <p>The fields at t = 400 s, on the same colour scales as the flow field above. Only the heated walls change.</p>
+      </div>
+      <div class="exposures">
+        <article class="exposure" style="--c: var(--A)">
+          <header><h3>A · Full engulfment</h3><span class="data">4 walls</span></header>
+          <img src="assets/lpg/case_baseline.webp" srcset="assets/lpg/case_baseline-700.webp 700w, assets/lpg/case_baseline.webp 1400w" sizes="(max-width: 900px) 92vw, 650px" width="1400" height="522" loading="lazy" alt="Case A at 400 s: the whole shell is hot, hottest along the vapour-wetted crown">
+          <dl><div><dt>Pressure</dt><dd>11.17 bar</dd></div><div><dt>Peak steel</dt><dd>1034 K</dd></div><div><dt>Free surface</dt><dd>0.21 m</dd></div></dl>
+        </article>
+        <article class="exposure" style="--c: var(--B)">
+          <header><h3>B · Bottom</h3><span class="data">liquid side</span></header>
+          <img src="assets/lpg/case_bawah.webp" srcset="assets/lpg/case_bawah-700.webp 700w, assets/lpg/case_bawah.webp 1400w" sizes="(max-width: 900px) 92vw, 650px" width="1400" height="522" loading="lazy" alt="Case B at 400 s: only the bottom is heated, the steel stays cool under the boiling pool">
+          <dl><div><dt>Pressure</dt><dd>8.05 bar</dd></div><div><dt>Peak steel</dt><dd>623 K</dd></div><div><dt>Free surface</dt><dd>0.26 m</dd></div></dl>
+        </article>
+        <article class="exposure" style="--c: var(--C)">
+          <header><h3>C · Heads</h3><span class="data">both ends</span></header>
+          <img src="assets/lpg/case_samping.webp" srcset="assets/lpg/case_samping-700.webp 700w, assets/lpg/case_samping.webp 1400w" sizes="(max-width: 900px) 92vw, 650px" width="1400" height="522" loading="lazy" alt="Case C at 400 s: both heads heated, their dry upper parts run hot">
+          <dl><div><dt>Pressure</dt><dd>8.10 bar</dd></div><div><dt>Peak steel</dt><dd>913 K</dd></div><div><dt>Free surface</dt><dd>0.14 m</dd></div></dl>
+        </article>
+        <article class="exposure" style="--c: var(--D)">
+          <header><h3>D · Bottom and heads</h3><span class="data">3 walls</span></header>
+          <img src="assets/lpg/case_bawah_samping.webp" srcset="assets/lpg/case_bawah_samping-700.webp 700w, assets/lpg/case_bawah_samping.webp 1400w" sizes="(max-width: 900px) 92vw, 650px" width="1400" height="522" loading="lazy" alt="Case D at 400 s: bottom and both heads heated, the unheated crown stays cooler than in case A">
+          <dl><div><dt>Pressure</dt><dd>11.06 bar</dd></div><div><dt>Peak steel</dt><dd>899 K</dd></div><div><dt>Free surface</dt><dd>0.22 m</dd></div></dl>
+        </article>
+      </div>
+      <div class="charts results">
+        <figure class="chart">
+          <h3>Vessel pressure</h3><p class="label">volume-averaged</p>
+          <!-- chart:res_p (from assets/lpg/charts/res_p.svg) -->
+<svg class="chartsvg draw" role="img" aria-label="Vessel pressure against time for cases A to D" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 508 158" xmlns="http://www.w3.org/2000/svg" version="1.1">
+
+<g id="res_p_figure_1">
+<g id="res_p_patch_1">
+<path d="M 0 158 
+L 508 158 
+L 508 0 
+L 0 0 
+L 0 158 
+z
+" style="fill: none"/>
+</g>
+<g id="res_p_axes_1">
+<g id="res_p_patch_2">
+<path d="M 40 120 
+L 498 120 
+L 498 8 
+L 40 8 
+L 40 120 
+z
+" style="fill: none"/>
+</g>
+<g id="res_p_axis_1">
+<g id="res_p_xtick_1">
+<g id="res_p_line2d_1">
+<path d="M 40 120 
+L 40 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_2">
+<defs>
+<path id="res_p_m5a4b899655" d="M 0 0 
+L 0 3 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="40" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_1">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="40" y="135.17" transform="rotate(-0 40 135.17)">0</text>
+</g>
+</g>
+<g id="res_p_xtick_2">
+<g id="res_p_line2d_3">
+<path d="M 97.25 120 
+L 97.25 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_4">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="97.25" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_2">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="97.25" y="135.17" transform="rotate(-0 97.25 135.17)">50</text>
+</g>
+</g>
+<g id="res_p_xtick_3">
+<g id="res_p_line2d_5">
+<path d="M 154.5 120 
+L 154.5 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_6">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="154.5" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_3">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="154.5" y="135.17" transform="rotate(-0 154.5 135.17)">100</text>
+</g>
+</g>
+<g id="res_p_xtick_4">
+<g id="res_p_line2d_7">
+<path d="M 211.75 120 
+L 211.75 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_8">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="211.75" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_4">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="211.75" y="135.17" transform="rotate(-0 211.75 135.17)">150</text>
+</g>
+</g>
+<g id="res_p_xtick_5">
+<g id="res_p_line2d_9">
+<path d="M 269 120 
+L 269 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_10">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="269" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_5">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="269" y="135.17" transform="rotate(-0 269 135.17)">200</text>
+</g>
+</g>
+<g id="res_p_xtick_6">
+<g id="res_p_line2d_11">
+<path d="M 326.25 120 
+L 326.25 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_12">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="326.25" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_6">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="326.25" y="135.17" transform="rotate(-0 326.25 135.17)">250</text>
+</g>
+</g>
+<g id="res_p_xtick_7">
+<g id="res_p_line2d_13">
+<path d="M 383.5 120 
+L 383.5 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_14">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="383.5" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_7">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="383.5" y="135.17" transform="rotate(-0 383.5 135.17)">300</text>
+</g>
+</g>
+<g id="res_p_xtick_8">
+<g id="res_p_line2d_15">
+<path d="M 440.75 120 
+L 440.75 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_16">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="440.75" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_8">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="440.75" y="135.17" transform="rotate(-0 440.75 135.17)">350</text>
+</g>
+</g>
+<g id="res_p_xtick_9">
+<g id="res_p_line2d_17">
+<path d="M 498 120 
+L 498 8 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_18">
+<g>
+<use xlink:href="#res_p_m5a4b899655" x="498" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_9">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="498" y="135.17" transform="rotate(-0 498 135.17)">400</text>
+</g>
+</g>
+<g id="res_p_text_10">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="269" y="150.9" transform="rotate(-0 269 150.9)">time  [s]</text>
+</g>
+</g>
+<g id="res_p_axis_2">
+<g id="res_p_ytick_1">
+<g id="res_p_line2d_19">
+<path d="M 40 109.16129 
+L 498 109.16129 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_20">
+<defs>
+<path id="res_p_me85a679bdc" d="M 0 0 
+L -3 0 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#res_p_me85a679bdc" x="40" y="109.16129" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_11">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="113.49629" transform="rotate(-0 33.5 113.49629)">6</text>
+</g>
+</g>
+<g id="res_p_ytick_2">
+<g id="res_p_line2d_21">
+<path d="M 40 73.032258 
+L 498 73.032258 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_22">
+<g>
+<use xlink:href="#res_p_me85a679bdc" x="40" y="73.032258" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_12">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="77.367258" transform="rotate(-0 33.5 77.367258)">8</text>
+</g>
+</g>
+<g id="res_p_ytick_3">
+<g id="res_p_line2d_23">
+<path d="M 40 36.903226 
+L 498 36.903226 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_24">
+<g>
+<use xlink:href="#res_p_me85a679bdc" x="40" y="36.903226" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_p_text_13">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="33.5" y="41.238226" transform="rotate(-0 33.5 41.238226)">10</text>
+</g>
+</g>
+<g id="res_p_text_14">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="16.6" y="64" transform="rotate(-90 16.6 64)">P  [bar a]</text>
+</g>
+</g>
+<g id="res_p_line2d_25">
+<path d="M 40 116.387097 
+L 40.17175 116.14535 
+L 53.1675 116.325333 
+L 66.335 116.275527 
+L 79.21625 116.007647 
+L 93.815 115.495049 
+L 105.8375 114.875662 
+L 120.7225 113.894479 
+L 133.60375 112.777484 
+L 153.06875 110.90792 
+L 165.95 109.397306 
+L 179.69 107.462811 
+L 202.87625 103.644539 
+L 214.89875 101.508773 
+L 228.63875 98.729076 
+L 242.665 95.752975 
+L 278.7325 87.598551 
+L 297.91125 82.772954 
+L 320.23875 76.914423 
+L 345.1425 70.105219 
+L 368.32875 63.330638 
+L 381.21 59.248426 
+L 400.38875 52.836014 
+L 425.57875 44.061029 
+L 463.36375 29.551067 
+L 479.1075 23.358442 
+L 498.5725 15.772395 
+L 498.5725 15.772395 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #f2f4f5; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_26">
+<path d="M 40 116.387097 
+L 40.17175 116.14535 
+L 56.88875 116.401171 
+L 77.2125 116.468587 
+L 119.86375 116.378392 
+L 139.0425 116.168715 
+L 161.37 115.737323 
+L 180.835 115.091034 
+L 202.87625 114.020385 
+L 213.18125 113.359284 
+L 247.245 110.346609 
+L 256.405 109.239717 
+L 267.56875 107.961328 
+L 275.01125 107.144567 
+L 280.45 106.409342 
+L 287.8925 105.352612 
+L 293.33125 104.799059 
+L 303.63625 103.859948 
+L 312.79625 102.505424 
+L 319.38 101.680786 
+L 328.54 100.697374 
+L 336.84125 99.381767 
+L 342.28 98.690521 
+L 350.58125 97.752614 
+L 357.165 96.654399 
+L 362.60375 95.893299 
+L 370.04625 94.957571 
+L 391.22875 91.71446 
+L 397.8125 90.751098 
+L 406.11375 89.332404 
+L 428.155 85.496931 
+L 436.45625 83.854517 
+L 448.47875 81.921387 
+L 459.6425 79.598996 
+L 469.66125 77.851761 
+L 477.10375 76.225833 
+L 497.4275 72.509123 
+L 498.5725 72.215592 
+L 498.5725 72.215592 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #4fc3f7; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_27">
+<path d="M 40 116.387097 
+L 40.17175 116.14535 
+L 57.7475 116.423229 
+L 74.63625 116.458887 
+L 90.09375 116.287716 
+L 108.7 115.848911 
+L 130.74125 115.082292 
+L 152.21 114.089903 
+L 166.80875 113.178153 
+L 193.71625 111.191596 
+L 206.5975 110.11046 
+L 220.3375 108.717373 
+L 236.08125 106.909465 
+L 293.33125 99.869508 
+L 330.2575 95.071015 
+L 360.88625 90.866951 
+L 399.53 85.418387 
+L 491.13 72.382454 
+L 498.5725 71.263899 
+L 498.5725 71.263899 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #ffb627; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_line2d_28">
+<path d="M 40 116.387097 
+L 40.17175 116.14535 
+L 54.3125 116.355968 
+L 68.0525 116.345998 
+L 85.51375 116.086591 
+L 98.395 115.719878 
+L 108.7 115.21064 
+L 123.585 114.254356 
+L 139.0425 112.887245 
+L 153.9275 111.385059 
+L 170.53 109.434925 
+L 179.69 108.068218 
+L 205.73875 103.813728 
+L 218.62 101.394988 
+L 232.36 98.600053 
+L 246.38625 95.66544 
+L 272.14875 89.84536 
+L 282.45375 87.33602 
+L 331.4025 75.102239 
+L 345.1425 71.396498 
+L 358.02375 67.695878 
+L 382.9275 60.025086 
+L 393.2325 56.573119 
+L 409.835 50.834331 
+L 429.3 43.860209 
+L 498.5725 17.719052 
+L 498.5725 17.719052 
+" clip-path="url(#res_p_pe0ab5faa7a)" style="fill: none; stroke: #b392f0; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_patch_3">
+<path d="M 40 120 
+L 40 8 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="res_p_patch_4">
+<path d="M 40 120 
+L 498 120 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="res_p_legend_1">
+<g id="res_p_line2d_29">
+<path d="M 47.65 21.345 
+L 53.6 21.345 
+L 59.55 21.345 
+" style="fill: none; stroke: #f2f4f5; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_text_15">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="66.35" y="24.32" transform="rotate(-0 66.35 24.32)">A · Full</text>
+</g>
+<g id="res_p_line2d_30">
+<path d="M 47.65 36.815 
+L 53.6 36.815 
+L 59.55 36.815 
+" style="fill: none; stroke: #4fc3f7; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_text_16">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="66.35" y="39.79" transform="rotate(-0 66.35 39.79)">B · Bottom</text>
+</g>
+<g id="res_p_line2d_31">
+<path d="M 47.65 52.285 
+L 53.6 52.285 
+L 59.55 52.285 
+" style="fill: none; stroke: #ffb627; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_text_17">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="66.35" y="55.26" transform="rotate(-0 66.35 55.26)">C · Heads</text>
+</g>
+<g id="res_p_line2d_32">
+<path d="M 47.65 67.755 
+L 53.6 67.755 
+L 59.55 67.755 
+" style="fill: none; stroke: #b392f0; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_p_text_18">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="66.35" y="70.73" transform="rotate(-0 66.35 70.73)">D · Bottom+Heads</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="res_p_pe0ab5faa7a">
+<rect x="40" y="8" width="458" height="112"/>
+</clipPath>
+</defs>
+</svg>
+<!-- /chart -->
+        </figure>
+        <figure class="chart">
+          <h3>Peak steel temperature</h3><p class="label">maximum over the shell</p>
+          <!-- chart:res_wall (from assets/lpg/charts/res_wall.svg) -->
+<svg class="chartsvg draw" role="img" aria-label="Peak steel temperature against time for cases A to D" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 508 158" xmlns="http://www.w3.org/2000/svg" version="1.1">
+
+<g id="res_wall_figure_1">
+<g id="res_wall_patch_1">
+<path d="M 0 158 
+L 508 158 
+L 508 0 
+L 0 0 
+L 0 158 
+z
+" style="fill: none"/>
+</g>
+<g id="res_wall_axes_1">
+<g id="res_wall_patch_2">
+<path d="M 44 120 
+L 498 120 
+L 498 8 
+L 44 8 
+L 44 120 
+z
+" style="fill: none"/>
+</g>
+<g id="res_wall_axis_1">
+<g id="res_wall_xtick_1">
+<g id="res_wall_line2d_1">
+<path d="M 44 120 
+L 44 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_2">
+<defs>
+<path id="res_wall_mf20d946b96" d="M 0 0 
+L 0 3 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="44" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_1">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="44" y="135.17" transform="rotate(-0 44 135.17)">0</text>
+</g>
+</g>
+<g id="res_wall_xtick_2">
+<g id="res_wall_line2d_3">
+<path d="M 100.75 120 
+L 100.75 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_4">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="100.75" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_2">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="100.75" y="135.17" transform="rotate(-0 100.75 135.17)">50</text>
+</g>
+</g>
+<g id="res_wall_xtick_3">
+<g id="res_wall_line2d_5">
+<path d="M 157.5 120 
+L 157.5 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_6">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="157.5" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_3">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="157.5" y="135.17" transform="rotate(-0 157.5 135.17)">100</text>
+</g>
+</g>
+<g id="res_wall_xtick_4">
+<g id="res_wall_line2d_7">
+<path d="M 214.25 120 
+L 214.25 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_8">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="214.25" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_4">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="214.25" y="135.17" transform="rotate(-0 214.25 135.17)">150</text>
+</g>
+</g>
+<g id="res_wall_xtick_5">
+<g id="res_wall_line2d_9">
+<path d="M 271 120 
+L 271 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_10">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="271" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_5">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="271" y="135.17" transform="rotate(-0 271 135.17)">200</text>
+</g>
+</g>
+<g id="res_wall_xtick_6">
+<g id="res_wall_line2d_11">
+<path d="M 327.75 120 
+L 327.75 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_12">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="327.75" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_6">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="327.75" y="135.17" transform="rotate(-0 327.75 135.17)">250</text>
+</g>
+</g>
+<g id="res_wall_xtick_7">
+<g id="res_wall_line2d_13">
+<path d="M 384.5 120 
+L 384.5 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_14">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="384.5" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_7">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="384.5" y="135.17" transform="rotate(-0 384.5 135.17)">300</text>
+</g>
+</g>
+<g id="res_wall_xtick_8">
+<g id="res_wall_line2d_15">
+<path d="M 441.25 120 
+L 441.25 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_16">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="441.25" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_8">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="441.25" y="135.17" transform="rotate(-0 441.25 135.17)">350</text>
+</g>
+</g>
+<g id="res_wall_xtick_9">
+<g id="res_wall_line2d_17">
+<path d="M 498 120 
+L 498 8 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_18">
+<g>
+<use xlink:href="#res_wall_mf20d946b96" x="498" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_9">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="498" y="135.17" transform="rotate(-0 498 135.17)">400</text>
+</g>
+</g>
+<g id="res_wall_text_10">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="271" y="150.9" transform="rotate(-0 271 150.9)">time  [s]</text>
+</g>
+</g>
+<g id="res_wall_axis_2">
+<g id="res_wall_ytick_1">
+<g id="res_wall_line2d_19">
+<path d="M 44 102.024691 
+L 498 102.024691 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_20">
+<defs>
+<path id="res_wall_mcdb63d26db" d="M 0 0 
+L -3 0 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#res_wall_mcdb63d26db" x="44" y="102.024691" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_11">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="37.5" y="106.359691" transform="rotate(-0 37.5 106.359691)">400</text>
+</g>
+</g>
+<g id="res_wall_ytick_2">
+<g id="res_wall_line2d_21">
+<path d="M 44 74.37037 
+L 498 74.37037 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_22">
+<g>
+<use xlink:href="#res_wall_mcdb63d26db" x="44" y="74.37037" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_12">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="37.5" y="78.70537" transform="rotate(-0 37.5 78.70537)">600</text>
+</g>
+</g>
+<g id="res_wall_ytick_3">
+<g id="res_wall_line2d_23">
+<path d="M 44 46.716049 
+L 498 46.716049 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_24">
+<g>
+<use xlink:href="#res_wall_mcdb63d26db" x="44" y="46.716049" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_13">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="37.5" y="51.051049" transform="rotate(-0 37.5 51.051049)">800</text>
+</g>
+</g>
+<g id="res_wall_ytick_4">
+<g id="res_wall_line2d_25">
+<path d="M 44 19.061728 
+L 498 19.061728 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_26">
+<g>
+<use xlink:href="#res_wall_mcdb63d26db" x="44" y="19.061728" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_wall_text_14">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="37.5" y="23.396728" transform="rotate(-0 37.5 23.396728)">1000</text>
+</g>
+</g>
+<g id="res_wall_text_15">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="10.4" y="64" transform="rotate(-90 10.4 64)">T steel, max  [K]</text>
+</g>
+</g>
+<g id="res_wall_line2d_27">
+<path d="M 44 119.039012 
+L 44.51075 118.580292 
+L 45.135 118.253979 
+L 47.12125 117.573466 
+L 51.66125 116.432666 
+L 84.57625 108.690962 
+L 130.26 98.165826 
+L 211.98 79.47925 
+L 304.19875 58.369211 
+L 436.1425 28.494023 
+L 498.5675 14.414578 
+L 498.5675 14.414578 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #f2f4f5; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_28">
+<path d="M 44 119.039012 
+L 44.51075 118.583463 
+L 45.135 118.260947 
+L 47.12125 117.592678 
+L 51.66125 116.486454 
+L 66.41625 113.212314 
+L 99.33125 106.278756 
+L 128.5575 100.595341 
+L 152.3925 96.752672 
+L 160.62125 95.428687 
+L 174.24125 93.270409 
+L 224.74875 86.197826 
+L 238.36875 84.478938 
+L 247.44875 83.488115 
+L 253.12375 82.824274 
+L 256.8125 82.433284 
+L 265.04125 81.449169 
+L 275.82375 80.471477 
+L 283.20125 79.899559 
+L 290.57875 79.24928 
+L 297.105 78.717619 
+L 310.725 77.875034 
+L 318.95375 77.450331 
+L 326.33125 76.887852 
+L 333.70875 76.546428 
+L 339.95125 76.176088 
+L 345.62625 75.872789 
+L 351.0175 75.770763 
+L 354.70625 75.730704 
+L 364.6375 75.134634 
+L 369.46125 74.81608 
+L 372.015 74.644706 
+L 375.70375 74.547813 
+L 378.54125 74.461776 
+L 384.78375 74.376781 
+L 390.45875 74.111201 
+L 395.85 73.765606 
+L 399.53875 73.4723 
+L 432.45375 71.723897 
+L 434.44 71.766202 
+L 436.99375 71.877734 
+L 443.52 71.833091 
+L 459.12625 71.500287 
+L 462.815 71.655888 
+L 479.2725 71.125321 
+L 493.74375 71.251739 
+L 497.4325 71.258847 
+L 498.5675 71.258139 
+L 498.5675 71.258139 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #4fc3f7; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_29">
+<path d="M 44 119.039012 
+L 44.51075 118.580397 
+L 45.135 118.254198 
+L 47.12125 117.574117 
+L 51.66125 116.436547 
+L 76.3475 110.684418 
+L 107.56 103.63677 
+L 142.1775 96.083407 
+L 174.24125 89.317916 
+L 206.305 82.748941 
+L 240.355 75.986241 
+L 276.95875 68.946888 
+L 316.11625 61.661786 
+L 351.0175 55.3955 
+L 391.31 48.394609 
+L 428.765 42.131233 
+L 468.20625 35.774629 
+L 498.5675 31.046203 
+L 498.5675 31.046203 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #ffb627; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_line2d_30">
+<path d="M 44 119.039012 
+L 44.51075 118.580292 
+L 45.135 118.25398 
+L 47.12125 117.573816 
+L 51.66125 116.436547 
+L 76.3475 110.68432 
+L 108.41125 103.444455 
+L 137.6375 97.061122 
+L 168.85 90.446509 
+L 202.61625 83.523752 
+L 234.68 77.169082 
+L 267.595 70.865597 
+L 300.79375 64.737024 
+L 330.87125 59.395496 
+L 362.935 53.910435 
+L 394.99875 48.627589 
+L 425.07625 43.87145 
+L 464.5175 37.927307 
+L 488.3525 34.511842 
+L 498.5675 33.086063 
+L 498.5675 33.086063 
+" clip-path="url(#res_wall_p281ea4d196)" style="fill: none; stroke: #b392f0; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_patch_3">
+<path d="M 44 120 
+L 44 8 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="res_wall_patch_4">
+<path d="M 44 120 
+L 498 120 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="res_wall_legend_1">
+<g id="res_wall_line2d_31">
+<path d="M 51.65 21.345 
+L 57.6 21.345 
+L 63.55 21.345 
+" style="fill: none; stroke: #f2f4f5; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_text_16">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="70.35" y="24.32" transform="rotate(-0 70.35 24.32)">A · Full</text>
+</g>
+<g id="res_wall_line2d_32">
+<path d="M 51.65 36.815 
+L 57.6 36.815 
+L 63.55 36.815 
+" style="fill: none; stroke: #4fc3f7; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_text_17">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="70.35" y="39.79" transform="rotate(-0 70.35 39.79)">B · Bottom</text>
+</g>
+<g id="res_wall_line2d_33">
+<path d="M 51.65 52.285 
+L 57.6 52.285 
+L 63.55 52.285 
+" style="fill: none; stroke: #ffb627; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_text_18">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="70.35" y="55.26" transform="rotate(-0 70.35 55.26)">C · Heads</text>
+</g>
+<g id="res_wall_line2d_34">
+<path d="M 51.65 67.755 
+L 57.6 67.755 
+L 63.55 67.755 
+" style="fill: none; stroke: #b392f0; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_wall_text_19">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="70.35" y="70.73" transform="rotate(-0 70.35 70.73)">D · Bottom+Heads</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="res_wall_p281ea4d196">
+<rect x="44" y="8" width="454" height="112"/>
+</clipPath>
+</defs>
+</svg>
+<!-- /chart -->
+        </figure>
+        <figure class="chart">
+          <h3>Temperature profile at mid-length</h3><p class="label">from the bottom to the crown at 400 s</p>
+          <!-- chart:res_profile (from assets/lpg/charts/res_profile.svg) -->
+<svg class="chartsvg draw" role="img" aria-label="Temperature against height at mid-length for cases A to D" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 508 158" xmlns="http://www.w3.org/2000/svg" version="1.1">
+
+<g id="res_profile_figure_1">
+<g id="res_profile_patch_1">
+<path d="M 0 158 
+L 508 158 
+L 508 0 
+L 0 0 
+L 0 158 
+z
+" style="fill: none"/>
+</g>
+<g id="res_profile_axes_1">
+<g id="res_profile_patch_2">
+<path d="M 44 120 
+L 498 120 
+L 498 8 
+L 44 8 
+L 44 120 
+z
+" style="fill: none"/>
+</g>
+<g id="res_profile_axis_1">
+<g id="res_profile_xtick_1">
+<g id="res_profile_line2d_1">
+<path d="M 51.442623 120 
+L 51.442623 8 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_2">
+<defs>
+<path id="res_profile_m8083b9752c" d="M 0 0 
+L 0 3 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#res_profile_m8083b9752c" x="51.442623" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_profile_text_1">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="51.442623" y="135.17" transform="rotate(-0 51.442623 135.17)">280</text>
+</g>
+</g>
+<g id="res_profile_xtick_2">
+<g id="res_profile_line2d_3">
+<path d="M 125.868852 120 
+L 125.868852 8 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_4">
+<g>
+<use xlink:href="#res_profile_m8083b9752c" x="125.868852" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_profile_text_2">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="125.868852" y="135.17" transform="rotate(-0 125.868852 135.17)">300</text>
+</g>
+</g>
+<g id="res_profile_xtick_3">
+<g id="res_profile_line2d_5">
+<path d="M 200.295082 120 
+L 200.295082 8 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_6">
+<g>
+<use xlink:href="#res_profile_m8083b9752c" x="200.295082" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_profile_text_3">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="200.295082" y="135.17" transform="rotate(-0 200.295082 135.17)">320</text>
+</g>
+</g>
+<g id="res_profile_xtick_4">
+<g id="res_profile_line2d_7">
+<path d="M 274.721311 120 
+L 274.721311 8 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_8">
+<g>
+<use xlink:href="#res_profile_m8083b9752c" x="274.721311" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_profile_text_4">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="274.721311" y="135.17" transform="rotate(-0 274.721311 135.17)">340</text>
+</g>
+</g>
+<g id="res_profile_xtick_5">
+<g id="res_profile_line2d_9">
+<path d="M 349.147541 120 
+L 349.147541 8 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_10">
+<g>
+<use xlink:href="#res_profile_m8083b9752c" x="349.147541" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_profile_text_5">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="349.147541" y="135.17" transform="rotate(-0 349.147541 135.17)">360</text>
+</g>
+</g>
+<g id="res_profile_xtick_6">
+<g id="res_profile_line2d_11">
+<path d="M 423.57377 120 
+L 423.57377 8 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_12">
+<g>
+<use xlink:href="#res_profile_m8083b9752c" x="423.57377" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_profile_text_6">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="423.57377" y="135.17" transform="rotate(-0 423.57377 135.17)">380</text>
+</g>
+</g>
+<g id="res_profile_xtick_7">
+<g id="res_profile_line2d_13">
+<path d="M 498 120 
+L 498 8 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_14">
+<g>
+<use xlink:href="#res_profile_m8083b9752c" x="498" y="120" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_profile_text_7">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="498" y="135.17" transform="rotate(-0 498 135.17)">400</text>
+</g>
+</g>
+<g id="res_profile_text_8">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="271" y="150.9" transform="rotate(-0 271 150.9)">T  [K]  at mid-length (x = 0)</text>
+</g>
+</g>
+<g id="res_profile_axis_2">
+<g id="res_profile_ytick_1">
+<g id="res_profile_line2d_15">
+<path d="M 44 96.941176 
+L 498 96.941176 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_16">
+<defs>
+<path id="res_profile_m1ada08c298" d="M 0 0 
+L -3 0 
+" style="stroke: #5a636c; stroke-width: 0.8"/>
+</defs>
+<g>
+<use xlink:href="#res_profile_m1ada08c298" x="44" y="96.941176" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_profile_text_9">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="37.5" y="101.276176" transform="rotate(-0 37.5 101.276176)">−0.5</text>
+</g>
+</g>
+<g id="res_profile_ytick_2">
+<g id="res_profile_line2d_17">
+<path d="M 44 64 
+L 498 64 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_18">
+<g>
+<use xlink:href="#res_profile_m1ada08c298" x="44" y="64" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_profile_text_10">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="37.5" y="68.335" transform="rotate(-0 37.5 68.335)">0.0</text>
+</g>
+</g>
+<g id="res_profile_ytick_3">
+<g id="res_profile_line2d_19">
+<path d="M 44 31.058824 
+L 498 31.058824 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #171b20; stroke-width: 0.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_20">
+<g>
+<use xlink:href="#res_profile_m1ada08c298" x="44" y="31.058824" style="fill: #5a636c; stroke: #5a636c; stroke-width: 0.8"/>
+</g>
+</g>
+<g id="res_profile_text_11">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: end; fill: #8c96a0" x="37.5" y="35.393824" transform="rotate(-0 37.5 35.393824)">0.5</text>
+</g>
+</g>
+<g id="res_profile_text_12">
+<text style="font-size: 9px; font-family: 'JetBrains Mono'; text-anchor: middle; fill: #8c96a0" x="10.4" y="64" transform="rotate(-90 10.4 64)">height y  [m]</text>
+</g>
+</g>
+<g id="res_profile_line2d_21">
+<path d="M 270.92464 119.116486 
+L 122.512086 117.774578 
+L 119.032214 116.148724 
+L 118.531195 114.305209 
+L 118.099595 112.414851 
+L 116.216678 110.746807 
+L 113.792029 109.158957 
+L 111.556162 107.575528 
+L 109.952982 105.993846 
+L 108.734783 104.412959 
+L 107.604792 102.831672 
+L 106.611945 101.249579 
+L 105.621394 99.669896 
+L 104.632126 98.089447 
+L 103.709119 96.513581 
+L 102.725992 94.939285 
+L 101.84864 93.363072 
+L 101.016171 91.783497 
+L 100.171823 90.202681 
+L 99.366228 88.62189 
+L 98.664031 87.042815 
+L 97.912669 85.383692 
+L 96.975894 83.443264 
+L 96.044969 81.505701 
+L 95.30608 79.925484 
+L 94.581925 78.34447 
+L 93.908192 76.762569 
+L 93.365111 75.181765 
+L 92.92813 73.601862 
+L 92.602645 72.020442 
+L 92.387341 70.438333 
+L 92.267003 68.857084 
+L 92.224043 67.285874 
+L 92.242346 65.749809 
+L 92.314167 64.0137 
+L 92.44229 62.355726 
+L 92.594283 60.814353 
+L 92.772467 59.242056 
+L 92.984327 57.661565 
+L 93.230537 56.081442 
+L 93.51284 54.500888 
+L 93.833095 52.923901 
+L 94.209114 51.342466 
+L 96.532855 49.554937 
+L 107.53432 47.647337 
+L 121.030011 45.807818 
+L 132.846021 44.229194 
+L 145.213979 42.647006 
+L 157.873772 41.063946 
+L 170.619047 39.481334 
+L 183.408228 37.899616 
+L 196.310529 36.320628 
+L 209.500781 34.740439 
+L 223.223079 33.157451 
+L 237.850201 31.57849 
+L 254.050339 30.000241 
+L 272.186176 28.419239 
+L 293.390242 26.837952 
+L 314.705156 25.256214 
+L 338.137553 23.671908 
+L 364.229203 22.081078 
+L 393.410161 20.350531 
+L 429.315879 18.578032 
+L 490.938477 16.881796 
+L 509 16.376654 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #f2f4f5; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_22">
+<path d="M 259.413863 119.116486 
+L 107.35169 117.774578 
+L 104.050475 116.148724 
+L 101.860515 114.305209 
+L 100.029113 112.414851 
+L 99.272158 110.746807 
+L 98.823216 109.158957 
+L 98.727394 107.575528 
+L 98.914347 105.993846 
+L 99.305224 104.412959 
+L 99.777836 102.831672 
+L 100.189469 101.249579 
+L 100.443956 99.669896 
+L 100.470964 98.089447 
+L 100.27156 96.513581 
+L 99.906489 94.939285 
+L 99.430973 93.363072 
+L 98.913255 91.783497 
+L 98.455182 90.202681 
+L 98.119894 88.62189 
+L 97.881374 87.042815 
+L 97.650039 85.383692 
+L 97.410264 83.443264 
+L 97.079808 81.505701 
+L 96.73097 79.925484 
+L 96.309714 78.34447 
+L 95.839623 76.762569 
+L 95.35755 75.181765 
+L 94.915555 73.601862 
+L 94.507679 72.020442 
+L 94.086212 70.438333 
+L 93.685597 68.857084 
+L 93.345656 67.285874 
+L 93.029604 65.749809 
+L 92.783041 64.0137 
+L 92.599372 62.355726 
+L 92.45146 60.814353 
+L 92.320401 59.242056 
+L 92.194717 57.661565 
+L 92.082708 56.081442 
+L 91.996566 54.500888 
+L 91.92902 52.923901 
+L 91.875912 51.342466 
+L 91.837892 49.554937 
+L 91.812915 47.647337 
+L 91.820167 45.807818 
+L 91.8669 44.229194 
+L 91.911933 42.647006 
+L 91.948063 41.063946 
+L 91.975463 39.481334 
+L 91.996865 37.899616 
+L 92.01389 36.320628 
+L 92.025024 34.740439 
+L 92.030007 33.157451 
+L 92.028407 31.57849 
+L 92.020496 30.000241 
+L 92.006598 28.419239 
+L 91.985918 26.837952 
+L 91.957847 25.256214 
+L 91.919395 23.671908 
+L 91.862573 22.081078 
+L 91.782992 20.350531 
+L 91.684407 18.578032 
+L 91.55833 16.881796 
+L 91.404058 15.352959 
+L 91.145917 13.685856 
+L 90.673044 11.909972 
+L 89.683466 10.334457 
+L 70.33417 8.887215 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #4fc3f7; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_23">
+<path d="M 57.531307 119.116486 
+L 61.008748 117.774578 
+L 61.225054 116.148724 
+L 61.437812 114.305209 
+L 61.623613 112.414851 
+L 61.753642 110.746807 
+L 61.862495 109.158957 
+L 61.955825 107.575528 
+L 62.039906 105.993846 
+L 62.115237 104.412959 
+L 62.180645 102.831672 
+L 62.235194 101.249579 
+L 62.277391 99.669896 
+L 62.303035 98.089447 
+L 62.305134 96.513581 
+L 62.275111 94.939285 
+L 62.204054 93.363072 
+L 62.083137 91.783497 
+L 61.930413 90.202681 
+L 61.805115 88.62189 
+L 61.699728 87.042815 
+L 61.592487 85.383692 
+L 61.488867 83.443264 
+L 61.40045 81.505701 
+L 61.349943 79.925484 
+L 61.317896 78.34447 
+L 61.305719 76.762569 
+L 61.313489 75.181765 
+L 61.341359 73.601862 
+L 61.389487 72.020442 
+L 61.456389 70.438333 
+L 61.541371 68.857084 
+L 61.643045 67.285874 
+L 61.758425 65.749809 
+L 61.911294 64.0137 
+L 62.072397 62.355726 
+L 62.240717 60.814353 
+L 62.420343 59.242056 
+L 62.612141 57.661565 
+L 62.830194 56.081442 
+L 63.299003 54.500888 
+L 69.266799 52.923901 
+L 84.504429 51.342466 
+L 94.717268 49.554937 
+L 105.565151 47.647337 
+L 116.796415 45.807818 
+L 126.771121 44.229194 
+L 136.897451 42.647006 
+L 146.965875 41.063946 
+L 156.932522 39.481334 
+L 167.063743 37.899616 
+L 178.198095 36.320628 
+L 192.141188 34.740439 
+L 211.405828 33.157451 
+L 235.552016 31.57849 
+L 258.352375 30.000241 
+L 273.56795 28.419239 
+L 280.028029 26.837952 
+L 281.929641 25.256214 
+L 282.796713 23.671908 
+L 283.611955 22.081078 
+L 284.247569 20.350531 
+L 285.665993 18.578032 
+L 285.474943 16.881796 
+L 284.366703 15.352959 
+L 285.687865 13.685856 
+L 282.662578 11.909972 
+L 272.606557 10.334457 
+L 148.70003 8.887215 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #ffb627; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_line2d_24">
+<path d="M 282.953691 119.116486 
+L 127.739593 117.774578 
+L 122.399054 116.148724 
+L 121.212003 114.305209 
+L 121.715983 112.414851 
+L 123.32638 110.746807 
+L 122.577965 109.158957 
+L 118.116027 107.575528 
+L 113.368262 105.993846 
+L 110.076188 104.412959 
+L 108.122443 102.831672 
+L 106.51461 101.249579 
+L 104.908328 99.669896 
+L 103.09429 98.089447 
+L 101.150045 96.513581 
+L 99.273684 94.939285 
+L 97.737036 93.363072 
+L 96.588011 91.783497 
+L 95.698857 90.202681 
+L 94.953918 88.62189 
+L 94.327316 87.042815 
+L 93.637383 85.383692 
+L 92.876031 83.443264 
+L 92.193413 81.505701 
+L 91.755892 79.925484 
+L 91.389833 78.34447 
+L 91.057148 76.762569 
+L 90.762748 75.181765 
+L 90.5051 73.601862 
+L 90.279306 72.020442 
+L 90.067361 70.438333 
+L 89.869437 68.857084 
+L 89.754924 67.285874 
+L 89.681422 65.749809 
+L 89.644953 64.0137 
+L 89.65092 62.355726 
+L 89.706651 60.814353 
+L 89.806665 59.242056 
+L 89.950707 57.661565 
+L 90.136844 56.081442 
+L 90.369612 54.500888 
+L 90.723269 52.923901 
+L 91.089705 51.342466 
+L 91.682552 49.554937 
+L 96.520654 47.647337 
+L 107.748077 45.807818 
+L 117.689629 44.229194 
+L 127.262354 42.647006 
+L 136.567332 41.063946 
+L 145.859055 39.481334 
+L 155.306499 37.899616 
+L 165.068757 36.320628 
+L 175.543972 34.740439 
+L 187.386126 33.157451 
+L 201.863202 31.57849 
+L 220.038874 30.000241 
+L 239.592132 28.419239 
+L 255.695692 26.837952 
+L 265.792095 25.256214 
+L 270.942947 23.671908 
+L 273.344573 22.081078 
+L 274.673545 20.350531 
+L 275.018512 18.578032 
+L 276.275672 16.881796 
+L 278.16134 15.352959 
+L 276.434664 13.685856 
+L 274.377498 11.909972 
+L 270.872798 10.334457 
+L 170.436461 8.887215 
+" clip-path="url(#res_profile_p49f685b1ba)" style="fill: none; stroke: #b392f0; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_patch_3">
+<path d="M 44 120 
+L 44 8 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="res_profile_patch_4">
+<path d="M 44 120 
+L 498 120 
+" style="fill: none; stroke: #1f252c; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="res_profile_line2d_25">
+<path d="M 49.581967 50.126779 
+" style="fill: none; stroke: #f2f4f5; stroke-width: 1.5; stroke-linecap: round"/>
+<defs>
+<path id="res_profile_md4173893a1" d="M 3 0 
+L -3 -3 
+L -3 3 
+z
+" style="stroke: #f2f4f5; stroke-linejoin: miter"/>
+</defs>
+<g>
+<use xlink:href="#res_profile_md4173893a1" x="49.581967" y="50.126779" style="fill: #f2f4f5; stroke: #f2f4f5; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="res_profile_line2d_26">
+<path d="M 49.581967 46.964145 
+" style="fill: none; stroke: #4fc3f7; stroke-width: 1.5; stroke-linecap: round"/>
+<defs>
+<path id="res_profile_mb2a971b4f4" d="M 3 0 
+L -3 -3 
+L -3 3 
+z
+" style="stroke: #4fc3f7; stroke-linejoin: miter"/>
+</defs>
+<g>
+<use xlink:href="#res_profile_mb2a971b4f4" x="49.581967" y="46.964145" style="fill: #4fc3f7; stroke: #4fc3f7; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="res_profile_line2d_27">
+<path d="M 49.581967 54.870546 
+" style="fill: none; stroke: #ffb627; stroke-width: 1.5; stroke-linecap: round"/>
+<defs>
+<path id="res_profile_m5c4c51ac4b" d="M 3 0 
+L -3 -3 
+L -3 3 
+z
+" style="stroke: #ffb627; stroke-linejoin: miter"/>
+</defs>
+<g>
+<use xlink:href="#res_profile_m5c4c51ac4b" x="49.581967" y="54.870546" style="fill: #ffb627; stroke: #ffb627; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="res_profile_line2d_28">
+<path d="M 49.581967 49.335439 
+" style="fill: none; stroke: #b392f0; stroke-width: 1.5; stroke-linecap: round"/>
+<defs>
+<path id="res_profile_m6f5bf5d57c" d="M 3 0 
+L -3 -3 
+L -3 3 
+z
+" style="stroke: #b392f0; stroke-linejoin: miter"/>
+</defs>
+<g>
+<use xlink:href="#res_profile_m6f5bf5d57c" x="49.581967" y="49.335439" style="fill: #b392f0; stroke: #b392f0; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="res_profile_line2d_29">
+<path d="M 49.581967 57.214118 
+" style="fill: none; stroke: #1f77b4; stroke-width: 1.5; stroke-linecap: round"/>
+<defs>
+<path id="res_profile_m67d74c9c2b" d="M 3 0 
+L -3 -3 
+L -3 3 
+z
+" style="stroke: #8c96a0; stroke-linejoin: miter"/>
+</defs>
+<g>
+<use xlink:href="#res_profile_m67d74c9c2b" x="49.581967" y="57.214118" style="fill-opacity: 0; stroke: #8c96a0; stroke-linejoin: miter"/>
+</g>
+</g>
+<g id="res_profile_legend_1">
+<g id="res_profile_line2d_30">
+<path d="M 390.05 60.415 
+L 396 60.415 
+L 401.95 60.415 
+" style="fill: none; stroke: #f2f4f5; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_text_13">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="408.75" y="63.39" transform="rotate(-0 408.75 63.39)">A · Full</text>
+</g>
+<g id="res_profile_line2d_31">
+<path d="M 390.05 75.885 
+L 396 75.885 
+L 401.95 75.885 
+" style="fill: none; stroke: #4fc3f7; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_text_14">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="408.75" y="78.86" transform="rotate(-0 408.75 78.86)">B · Bottom</text>
+</g>
+<g id="res_profile_line2d_32">
+<path d="M 390.05 91.355 
+L 396 91.355 
+L 401.95 91.355 
+" style="fill: none; stroke: #ffb627; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_text_15">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="408.75" y="94.33" transform="rotate(-0 408.75 94.33)">C · Heads</text>
+</g>
+<g id="res_profile_line2d_33">
+<path d="M 390.05 106.825 
+L 396 106.825 
+L 401.95 106.825 
+" style="fill: none; stroke: #b392f0; stroke-width: 1.8; stroke-linecap: round"/>
+</g>
+<g id="res_profile_text_16">
+<text style="font-size: 8.5px; font-family: 'JetBrains Mono'; text-anchor: start; fill: #e9edf0" x="408.75" y="109.8" transform="rotate(-0 408.75 109.8)">D · Bottom+Heads</text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="res_profile_p49f685b1ba">
+<rect x="44" y="8" width="454" height="112"/>
+</clipPath>
+</defs>
+</svg>
+<!-- /chart -->
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINDINGS -->
+  <section class="sec" id="findings" aria-labelledby="find-h">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="find-h">What the model says</h2>
+        <p>Pressure is set by the liquid. Failure is set by the dry steel. They are not the same wall.</p>
+      </div>
+      <ol class="finds">
+        <li><h3>Pressure follows the liquid</h3><p>B and C end within 0.7% (<b>8.05</b> against <b>8.10 bar</b>) though they heat different walls; D is within 1% of A (<b>11.06</b> against <b>11.17 bar</b>). Heating the vapour-space crown adds almost no pressure.</p></li>
+        <li><h3>Wall temperature follows wetting</h3><p>Peak steel: B <b>623 K</b> (cooled by boiling), D <b>899 K</b>, C <b>913 K</b>, A <b>1034 K</b> at the crown. Above about 870 K (600 °C) carbon steel keeps less than half its yield strength (EN 1993-1-2).</p></li>
+        <li><h3>Bottom fires lift the pool</h3><p>Boiling voids raise the free surface from <b>0.103 m</b> to <b>0.21 to 0.26 m</b>; heating the heads alone reaches 0.14 m by thermal expansion. A taller wetted band protects more of the shell.</p></li>
+        <li><h3>So what, and what next</h3><p>Protect the vapour-space shell first: it sets failure, not pressure. Next: 3D, wall radiation, relief-valve venting, stress-based time to failure, and tighter VOF mass conservation (drift −0.3 to −1.6%).</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- POSTER AND CLOSE -->
+  <section class="sec" id="poster" aria-labelledby="poster-h">
+    <div class="wrap">
+      <div class="close">
+        <button type="button" class="poster" data-view="assets/lpg/poster-large.webp" data-title="LPG pool-fire CFD, A1 poster" aria-label="Enlarge the A1 poster"><img src="assets/lpg/poster.webp" width="1100" height="1557" loading="lazy" alt="The A1 poster of the study: flow field, workflow, physics, verification, the four fire exposures and the findings on one dark sheet"></button>
+        <div>
+          <h2 id="poster-h">The whole study on one A1 sheet</h2>
+          <p>Fluid Dynamics course project, Team 10, Department of Chemical Engineering, Universitas Gadjah Mada, 2026. Everything on this page comes from the poster and its Fluent runs.</p>
+          <div class="btns">
+            <a class="btn btn--heat" href="assets/lpg/LPG_poolfire_CFD_A1.pdf" download>Download the poster (PDF, 8.7 MB)</a>
+            <a class="btn" href="index.html#cfd">Back to the portfolio</a>
+          </div>
+          <ul class="refs">
+            <li>Moodie K. et al. (1988) J. Hazard. Mater. 20, 55–71</li>
+            <li>Lee W.H. (1980) Multiphase Transport, Hemisphere</li>
+            <li>Menter F.R. (1994) AIAA J. 32, 1598–1605</li>
+            <li>EN 1993-1-2 (2005)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 Aziz Irham · Ansys Fluent 2026 R1</span>
+    <nav aria-label="Contact">
+      <a href="index.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="mailto:azizirham04@gmail.com">azizirham04@gmail.com</a>
+      <a href="https://www.linkedin.com/in/aziz-irham-48562a24b/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-labelledby="viewer-h">
+  <div class="viewer__bar"><h2 id="viewer-h">Poster</h2><a id="viewer-open" href="assets/lpg/poster-large.webp" target="_blank" rel="noopener">Open full image</a><button type="button" class="btn" data-close>Close</button></div>
+  <div class="viewer__body"><img src="assets/lpg/poster-large.webp" alt="The A1 poster of the study" id="viewer-img" loading="lazy"></div>
+</dialog>
+
+<script src="js/lpg-data.js"></script>
+<script src="js/lpg-probe.js"></script>
+<script src="js/lpg.js"></script>
+<script src="js/shuffle.js"></script>
+<script src="js/entry.js"></script>
+</body>
+</html>
