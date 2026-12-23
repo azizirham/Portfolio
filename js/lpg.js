@@ -1,5 +1,5 @@
 /* LPG pool-fire CFD page: the vessel drawing, the time slider, the flow-field notes,
-   readable chart text and the poster viewer. Nothing moves on its own.
+   readable chart text and the poster viewer. Nothing moves until the visitor asks.
    The drawing is driven by the Fluent histories in js/lpg-data.js (window.LPG_DATA). */
 (() => {
   'use strict';
@@ -76,6 +76,35 @@
     drawTrack(); updateReadout(); draw();
   }));
   scrub.addEventListener('input', () => { t = +scrub.value; updateReadout(); draw(); });
+
+  /* ---------- Play: runs the clock over the Fluent histories; the drawing stays at 400 s ---------- */
+  const PLAY_SECONDS = 8;   // how long the 400 s take on screen
+  const play = $('#play');
+  let playing = false, run = 0;   // run: only the newest start may move the clock
+  const setPlaying = on => {
+    playing = !!on; run++;
+    play.classList.toggle('is-playing', !!on);
+    play.textContent = on ? 'Pause' : 'Play';
+    play.setAttribute('aria-label', on ? 'Pause the history' : 'Play the 400 second history');
+  };
+  play.hidden = false;
+  document.documentElement.classList.add('has-play');
+  play.addEventListener('click', () => {
+    if (playing) { setPlaying(false); return; }
+    if (t >= END) t = 0;
+    setPlaying(true);
+    let last = performance.now();
+    const mine = run;
+    const step = now => {
+      if (!playing || mine !== run) return;
+      t = Math.min(END, t + Math.min(100, Math.max(0, now - last)) / 1000 * END / PLAY_SECONDS); last = now;
+      updateReadout();
+      if (t >= END) setPlaying(false); else requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+  addEventListener('pageshow', () => updateReadout());   // browsers put back an old slider value on Back
+  ['pointerdown', 'keydown', 'input'].forEach(n => scrub.addEventListener(n, e => { if (playing && e.key !== 'Tab') setPlaying(false); }));
 
   /* ---------- The vessel, drawn like a section view ---------- */
   const cv = $('#tank'), ctx = cv.getContext('2d');
@@ -236,12 +265,16 @@
   resize(); drawTrack(); updateReadout(); draw();
   document.fonts && document.fonts.ready.then(draw);
 
-  /* ---------- Flow-field notes light their pin ---------- */
+  /* ---------- Flow-field notes and pins light each other; pressing a pin goes to its note ---------- */
   document.querySelectorAll('.notes li').forEach(li => {
     const pin = $(`.pin[data-pin="${li.dataset.note}"]`);
-    const on = v => () => pin && pin.classList.toggle('on', v);
-    li.addEventListener('mouseenter', on(true)); li.addEventListener('mouseleave', on(false));
-    li.addEventListener('focus', on(true)); li.addEventListener('blur', on(false));
+    if (!pin) return;
+    const on = v => () => { pin.classList.toggle('on', v); li.classList.toggle('on', v); };
+    [li, pin].forEach(el => {
+      el.addEventListener('mouseenter', on(true)); el.addEventListener('mouseleave', on(false));
+      el.addEventListener('focus', on(true)); el.addEventListener('blur', on(false));
+    });
+    pin.addEventListener('click', () => { li.focus({ preventScroll: true }); li.scrollIntoView({ block: 'nearest' }); });
   });
 
   /* ---------- Chart text at a readable size: the charts scale with their box, so the font size is set back ---------- */

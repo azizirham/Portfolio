@@ -19,14 +19,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wght@300..400&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/scroll.css">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { var r = document.documentElement; r.classList.add("entering"); window.entryNet = setTimeout(function () { r.classList.add("entered"); }, 3000); }</script>
+<link rel="stylesheet" href="css/coal-scene.css">
+<link rel="stylesheet" href="css/explore.css">
+<link rel="stylesheet" href="css/study.css">
+<noscript><style>.nav__toggle, .pause { display: none !important; } @media (max-width: 700px) { .nav { position: absolute; } .nav .nav__bar { flex-wrap: wrap; } .nav .nav__links { display: flex; position: static; flex-flow: row wrap; gap: 0 18px; padding: 0; background: none; } .nav .nav__links a { font-size: 13px; } .hero .hero__text { padding-top: 170px; } }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="nav__bar">
-    <span class="nav__glass" aria-hidden="true"></span>
+    <span class="nav__glass" aria-hidden="true"><span class="nav__progress"></span></span>
     <a class="nav__logo" href="#main">Aziz Irham</a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <nav class="nav__links" id="nav-links" aria-label="Main">
@@ -35,6 +40,7 @@
       <a href="#research">Research</a>
       <a href="about.html">About</a>
       <a class="nav__cta" href="mailto:azizirham04@gmail.com">Email Aziz</a>
+      <span class="nav__mark" aria-hidden="true"></span>
     </nav>
   </div>
 </header>
@@ -85,15 +91,26 @@
         <p>Awarded Best Modelling Poster and Presentation. Coal boilers running at low load face unstable flames, slower devolatilization and thermal dilution. With Daffa Ahmad Zuhdi and Dafiq Ruliyono, we modelled a three-inlet coal jet in Ansys Fluent at three excess-air ratios (&alpha;&nbsp;=&nbsp;1.0, 1.2 and 1.4).</p>
       </div>
       <button type="button" class="plate plate--poster" data-view="assets/cfd-poster.jpg" data-title="CFD Poster: Pulverized Coal Injection" aria-label="Enlarge the CFD poster"><img src="assets/cfd-poster.jpg" width="1600" height="1131" loading="lazy" alt="CFD poster with the burner geometry, mesh, operating conditions and contours of temperature, CO2, devolatilization, residence time and burnout at three excess-air ratios"></button>
-      <div class="analyses">
+      <p class="poster-note">The poster is shown as presented in 2025. Residence time and burnout were later re-analysed from the same runs, and the text here uses those results.</p>
+      <div class="analyses coal-scene" id="coal-scene">
         <h3>Five Contour Analyses</h3>
-        <ul class="rows five">
-          <li id="temperature"><h4>Static Temperature</h4><p>Highest at &alpha; = 1.0, where there is little excess air to dilute the heat. Moderate and stable at 1.2, then a clear drop at 1.4.</p><span>Hottest at &alpha; = 1.0</span></li>
-          <li id="co2"><h4>Gas-Phase CO&#8322;</h4><p>Most concentrated at &alpha; = 1.0, close to stoichiometric burning. It thins out as excess air rises to 1.2 and 1.4.</p><span>Peak at &alpha; = 1.0</span></li>
-          <li id="devolatilization"><h4>Devolatilization</h4><p>Fast and intense in a narrow zone at &alpha; = 1.0. Cooler gas at 1.2 and 1.4 slows it and spreads it out.</p><span>Fastest at &alpha; = 1.0</span></li>
-          <li id="residence"><h4>Particle Residence Time</h4><p>More air strengthens turbulence and recirculation, so particles take a more winding path and stay longer.</p><span>Longest at &alpha; = 1.4</span></li>
-          <li id="burnout"><h4>Particle Burnout Fraction</h4><p>Limited by oxygen at &alpha; = 1.0, better balanced at 1.2, and highest at 1.4, where surplus oxygen extends the oxidation zone.</p><span>Highest at &alpha; = 1.4</span></li>
-        </ul>
+        <script>document.getElementById("coal-scene").classList.add("is-live");</script>
+        <div class="coal-scene__in">
+          <div class="coal-stage" role="group" aria-label="Mid-plane fields of the three final Fluent runs">
+            <p class="coal-stage__name"><b data-coal-name>Static temperature</b><span>Mid-plane, final runs</span></p>
+            <button type="button" class="coal-tube" disabled data-air="10" aria-pressed="false" style="--c: var(--a10)"><b>&alpha; = 1.0</b><span class="coal-tube__air">4.17 m/s</span><span class="coal-tube__peak"><i>peak </i>2235 K</span><span class="coal-tube__view"><img src="assets/coal/fields/temp_10.webp" width="1200" height="300" loading="lazy" alt=""></span></button>
+            <button type="button" class="coal-tube" disabled data-air="12" aria-pressed="false" style="--c: var(--a12)"><b>&alpha; = 1.2</b><span class="coal-tube__air">7.32 m/s</span><span class="coal-tube__peak"><i>peak </i>1932 K</span><span class="coal-tube__view"><img src="assets/coal/fields/temp_12.webp" width="1200" height="300" loading="lazy" alt=""></span></button>
+            <button type="button" class="coal-tube" disabled data-air="14" aria-pressed="false" style="--c: var(--a14)"><b>&alpha; = 1.4</b><span class="coal-tube__air">5.83 m/s</span><span class="coal-tube__peak"><i>peak </i>1725 K</span><span class="coal-tube__view"><img src="assets/coal/fields/temp_14.webp" width="1200" height="300" loading="lazy" alt=""></span></button>
+            <div class="coal-scale" aria-hidden="true"><div class="coal-scale__bar" style="background: linear-gradient(90deg, #0B1030, #24185A, #5B1A73, #A0255F, #D9433A, #F57A1F, #FDBB3E, #FFF1BF)"></div><div class="coal-scale__ticks"><span>300 K</span><span>950</span><span>1600</span><span>2250 K</span></div></div>
+          </div>
+          <ul class="coal-steps">
+            <li id="temperature" data-coal="temp"><h4><button type="button">Static Temperature</button></h4><p>Highest at &alpha; = 1.0, where there is little excess air to dilute the heat. Moderate and stable at 1.2, then a clear drop at 1.4.</p><span>Hottest at &alpha; = 1.0</span></li>
+            <li id="co2" data-coal="co2"><h4><button type="button">Gas-Phase CO<sub>2</sub></button></h4><p>Most concentrated at &alpha; = 1.0, close to stoichiometric burning. It thins out as excess air rises to 1.2 and 1.4.</p><span>Peak at &alpha; = 1.0</span><noscript><img src="assets/coal/fields/co2_10.webp" width="1200" height="300" loading="lazy" alt="Gas-Phase CO&#8322; at &alpha; = 1.0"><img src="assets/coal/fields/co2_12.webp" width="1200" height="300" loading="lazy" alt="Gas-Phase CO&#8322; at &alpha; = 1.2"><img src="assets/coal/fields/co2_14.webp" width="1200" height="300" loading="lazy" alt="Gas-Phase CO&#8322; at &alpha; = 1.4"></noscript></li>
+            <li id="devolatilization" data-coal="devol"><h4><button type="button">Devolatilization</button></h4><p>Fast and intense in a narrow zone at &alpha; = 1.0. Cooler gas at 1.2 and 1.4 slows it and spreads it out.</p><span>Fastest at &alpha; = 1.0</span><noscript><img src="assets/coal/fields/devol_10.webp" width="1200" height="300" loading="lazy" alt="Devolatilization at &alpha; = 1.0"><img src="assets/coal/fields/devol_12.webp" width="1200" height="300" loading="lazy" alt="Devolatilization at &alpha; = 1.2"><img src="assets/coal/fields/devol_14.webp" width="1200" height="300" loading="lazy" alt="Devolatilization at &alpha; = 1.4"></noscript></li>
+            <li id="residence" data-coal="res"><h4><button type="button">Particle Residence Time</button></h4><p>Follows the jet speed. Half the particles leave within 83&nbsp;ms at &alpha; = 1.0, 46&nbsp;ms at 1.2 and 61&nbsp;ms at 1.4.</p><span>Longest at &alpha; = 1.0</span><noscript><img src="assets/coal/fields/res_10.webp" width="1200" height="300" loading="lazy" alt="Particle Residence Time at &alpha; = 1.0"><img src="assets/coal/fields/res_12.webp" width="1200" height="300" loading="lazy" alt="Particle Residence Time at &alpha; = 1.2"><img src="assets/coal/fields/res_14.webp" width="1200" height="300" loading="lazy" alt="Particle Residence Time at &alpha; = 1.4"></noscript></li>
+            <li id="burnout" data-coal="burn"><h4><button type="button">Particle Burnout Fraction</button></h4><p>Barely changes with air: 57.8%, 54.7% and 57.4% of the coal burnt as char at &alpha; = 1.0, 1.2 and 1.4. Extra air moves where it burns, not how much.</p><span>55&ndash;58% in every run</span><noscript><img src="assets/coal/fields/burn_10.webp" width="1200" height="300" loading="lazy" alt="Particle Burnout Fraction at &alpha; = 1.0"><img src="assets/coal/fields/burn_12.webp" width="1200" height="300" loading="lazy" alt="Particle Burnout Fraction at &alpha; = 1.2"><img src="assets/coal/fields/burn_14.webp" width="1200" height="300" loading="lazy" alt="Particle Burnout Fraction at &alpha; = 1.4"></noscript></li>
+          </ul>
+        </div>
       </div>
       <div class="setup">
         <h3>Simulation Setup</h3>
@@ -122,7 +139,10 @@
         <h2 id="lpg-h">CFD Study of an LPG Tank in a Pool Fire</h2>
         <p>A 5-tonne propane tank, 58% full, in an 85 kW/m&sup2; fire for 400 seconds. We built one coupled Ansys Fluent model of the boiling pool, the vapour space and the steel shell, verified it on three meshes and three time steps, checked it against the Moodie (1988) fire test, and compared four fire exposures.</p>
       </div>
-      <a class="plate plate--lpg" href="lpg-cfd.html" aria-label="Open the full LPG pool-fire study"><img src="assets/lpg/hero_baseline.webp" srcset="assets/lpg/hero_baseline-800.webp 800w, assets/lpg/hero_baseline-1400.webp 1400w, assets/lpg/hero_baseline.webp 2400w" sizes="(max-width: 1400px) 92vw, 1320px" width="2400" height="895" loading="lazy" alt="Temperature contour of the tank at 400 s: a cool liquid pool below and a hot stratified vapour space under the crown"></a>
+      <div class="lpg-scene" data-lpg-scene><script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches && innerHeight >= 600) document.currentScript.parentNode.classList.add("is-pinned");</script><div class="lpg-stage">
+        <a class="plate plate--lpg" href="lpg-cfd.html" aria-label="Open the full LPG pool-fire study"><img src="assets/lpg/hero_baseline.webp" srcset="assets/lpg/hero_baseline-800.webp 800w, assets/lpg/hero_baseline-1400.webp 1400w, assets/lpg/hero_baseline.webp 2400w" sizes="(max-width: 1400px) 92vw, 1320px" width="2400" height="895" loading="lazy" alt="Temperature contour of the tank at 400 s: a cool liquid pool below and a hot stratified vapour space under the crown"></a>
+        <p class="lpg-field">Temperature field at 400 s</p>
+      </div></div>
       <dl class="spec lpg-facts">
         <div><dt>Vessel pressure, 0 to 400 s</dt><dd>5.6 &rarr; 11.2 bar</dd></div>
         <div><dt>Peak steel, at the dry crown</dt><dd>1034 K</dd></div>
@@ -137,7 +157,7 @@
     <div class="wrap">
       <div class="head">
         <h2 id="sim-h">Energy Conservation in Residue Catalytic Cracking</h2>
-        <p>With Risqia Malika, Miftaqus Sa&rsquo;adah and Rahayu Murti Ayuningtyas, we built an Aspen HYSYS heat balance of an FCC reactor and T-100 fractionator and set it against published RCC data. Wang et al. (2009) report that lower coke alone avoids more than 16,000 tonnes of CO&#8322; a year in an industrial RCC.</p>
+        <p>With Risqia Malika, Miftaqus Sa&rsquo;adah and Rahayu Murti Ayuningtyas, we built an Aspen HYSYS heat balance of an FCC reactor and T-100 fractionator and set it against published RCC data. Wang et al. (2009) report that lower coke alone avoids more than 16,000 tonnes of CO<sub>2</sub> a year in an industrial RCC.</p>
       </div>
       <button type="button" class="plate plate--poster" data-view="assets/hysys-poster.png" data-title="Energy Conservation Analysis in Residue Catalytic Cracking" aria-label="Enlarge the HYSYS poster"><img src="assets/hysys-poster.png" width="2400" height="1350" loading="lazy" alt="Energy conservation poster with the HYSYS flowsheet, heat balance and comparison with published RCC data"></button>
       <div class="balance">
@@ -211,7 +231,7 @@
 
 <!-- Full-size poster viewer -->
 <dialog id="viewer" aria-labelledby="viewer-h">
-  <div class="viewer__bar"><h2 id="viewer-h">Poster</h2><a href="assets/cfd-poster.jpg" target="_blank" rel="noopener">Open full image</a><button type="button" class="btn btn--main">Close</button></div>
+  <div class="viewer__bar"><h2 id="viewer-h">Poster</h2><a href="assets/cfd-poster.jpg" target="_blank" rel="noopener">Open full image</a><div class="viewer__zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button><button type="button" data-zoom="fit" title="Show the whole poster" aria-label="Reset zoom">100%</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div><button type="button" class="btn btn--main" data-close>Close</button></div>
   <div class="viewer__body"><img alt=""></div>
 </dialog>
 
@@ -221,7 +241,13 @@
 <script src="js/fire.js"></script>
 <script src="js/glass.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/scroll.js"></script>
+<script src="js/slider.js"></script>
+<script src="js/lpg-data.js" defer></script>
+<script src="js/lpg-scene.js" defer></script>
+<script src="js/explore.js"></script>
 <script src="js/shuffle.js"></script>
+<script src="js/coal-scene.js"></script>
 <script src="js/entry.js"></script>
 <script src="js/site.js"></script>
 </body>

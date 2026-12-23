@@ -1,0 +1,103 @@
+/* Styles for the LPG fire run (js/lpg-scene.js), the heat-balance comparison and
+   row responses (js/explore.js), and the poster viewer (js/site.js). */
+
+/* ---------- LPG fire run ---------- */
+.lpg-scene { grid-column: 1 / -1; min-width: 0; }
+.lpg-field { margin-top: 10px; color: var(--muted); font: 400 12px/1.5 var(--mono); }
+.plate--lpg { position: relative; }
+/* The picture waits behind two dark veils, which draw back when the run reaches 400 s */
+.plate--lpg .veil { position: absolute; left: 0; right: 0; background: rgb(14 12 18 / .42); pointer-events: none; }
+
+.lpg-scene.is-pinned { --top: 72px; height: calc(100svh - var(--top) + var(--travel, 115svh)); }
+.lpg-scene.is-pinned .lpg-stage { position: sticky; top: var(--top); height: calc(100svh - var(--top)); display: flex; flex-direction: column; justify-content: center; }
+
+.run { margin-top: clamp(14px, 2.6svh, 28px); }
+.run__charts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.run__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: var(--muted); font-size: 15px; }
+.run__head b { color: var(--ink); font: 400 clamp(17px, 1.7vw, 22px)/1.4 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.run__head small { margin-left: .4em; font-size: 12px; color: var(--muted); }
+.run__plot { position: relative; height: clamp(64px, 14svh, 132px); margin-top: 8px; border-bottom: 1px solid var(--line); }
+.run__plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.run__plot path { fill: none; stroke: var(--c); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.run__plot .rest path { stroke: var(--line); stroke-width: 1.5; }
+.run__dot { position: absolute; left: 0; top: 0; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: var(--c); will-change: transform; }
+.run__ends { display: flex; justify-content: space-between; margin-top: 5px; font: 400 11px/1.4 var(--mono); color: var(--muted); }
+.run__time { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); align-items: center; gap: 0 20px; margin-top: 12px; }
+.run__time label { font: 400 13px/1.4 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+.run__time input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: ew-resize; touch-action: pan-y; }
+.run__time input::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--accent) var(--at, 100%), var(--line) 0); }
+.run__time input::-moz-range-track { height: 2px; background: linear-gradient(90deg, var(--accent) var(--at, 100%), var(--line) 0); }
+.run__time input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 24px; margin-top: -11px; border: 0; border-radius: 0; background: var(--ink); }
+.run__time input::-moz-range-thumb { width: 12px; height: 24px; border: 0; border-radius: 0; background: var(--ink); }
+
+/* ---------- Heat balance: one row drawn at a time ---------- */
+.row-pick { display: flex; align-items: center; width: 100%; min-height: 44px; margin: -10px 0; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.balance tbody tr { cursor: pointer; transition: background-color .25s var(--ease); }
+.balance tbody th { transition: color .25s var(--ease); }
+.balance tbody tr.is-on { background-color: rgb(238 234 242 / .045); }
+.balance tbody tr.is-on th { color: var(--ink); }
+.balance-view { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.balance-view__title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; }
+.balance-view__title b { font-weight: 500; }
+.balance-view__title span { color: var(--muted); }
+.lane { margin-top: 14px; }
+.lane p { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
+.lane p span:last-child { font: 400 12px/1.8 var(--mono); color: var(--ink); }
+.lane--ours p span:last-child { color: var(--warm); }
+.lane__track { position: relative; height: 10px; margin-top: 5px; overflow: hidden; background: rgb(238 234 242 / .06); }
+.lane__bar { position: absolute; inset: 0; background: var(--ink); transition: clip-path .55s var(--ease); }
+.lane--ours .lane__bar { background: var(--accent); }
+.lane__bar.is-open { background: linear-gradient(90deg, var(--ink) calc(var(--from) + (100% - var(--from)) * .35), transparent); }
+.balance-view__hint { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.balance > .balance-view { margin: 0 0 24px; padding: 0 0 20px; border-top: 0; }   /* small screens: above the table, so a tap shows at once */
+.balance-view__scale { display: flex; justify-content: space-between; margin-top: 6px; font: 400 11px/1.5 var(--mono); color: var(--muted); }
+@media (min-width: 1001px) {
+  .has-balance-view .balance { grid-column: 1; grid-row: 3 / span 2; }
+  .has-balance-view .plate--sheet { grid-column: 2; grid-row: 3; }
+  .has-balance-view .balance-view { grid-column: 2; grid-row: 4; align-self: start; }
+}
+
+/* ---------- Skill, plant and research rows ---------- */
+:is(#about, #research) .rows li { position: relative; }
+:is(#about, #research) .rows li::before { content: ""; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease); }
+:is(#about, #research) .rows li > * { transition: transform .4s var(--ease), color .3s var(--ease); }
+@media (hover: hover) {
+  :is(#about, #research) .rows li:hover::before { transform: none; }
+  :is(#about, #research) .rows li:hover > :is(h3, h4, p) { transform: translateX(6px); }
+  :is(#about, #research) .rows li:hover > p { color: var(--ink); }
+}
+
+/* ---------- Poster viewer ---------- */
+#viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; overflow: hidden; background: none; }
+#viewer[open] { display: flex; flex-direction: column; }
+#viewer::backdrop { background: #09080c; transition: opacity .3s var(--ease); }
+#viewer.is-closing::backdrop { opacity: 0; }
+@starting-style { #viewer[open]::backdrop { opacity: 0; } }
+#viewer .viewer__bar { position: relative; z-index: 1; flex: none; background: var(--bg); border-bottom: 1px solid var(--line); transition: opacity .2s var(--ease); }
+#viewer.is-closing .viewer__bar { opacity: 0; }
+.viewer__zoom { display: flex; align-items: center; }
+.viewer__zoom button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); background: none; font: 400 14px/1 var(--mono); cursor: pointer; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.viewer__zoom button + button { margin-left: -1px; }
+.viewer__zoom button:not([aria-disabled="true"]):hover { background: var(--ink); color: var(--bg); }
+.viewer__zoom button[aria-disabled="true"] { color: var(--muted); opacity: .55; cursor: default; }
+.viewer__zoom [data-zoom="fit"] { min-width: 72px; font-variant-numeric: tabular-nums; }
+#viewer .viewer__body { position: relative; flex: 1; min-height: 0; max-height: none; overflow: hidden; touch-action: none; cursor: zoom-in; }
+#viewer .viewer__body.is-zoomed { cursor: grab; }
+#viewer .viewer__body.is-dragging { cursor: grabbing; }
+#viewer .viewer__body img { position: absolute; left: 0; top: 0; width: auto; height: auto; max-width: none; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
+
+@media (max-width: 700px) {
+  .run__charts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .run__plot { height: clamp(56px, 11svh, 110px); }
+  .run__time { grid-template-columns: minmax(0, 1fr); margin-top: 14px; }
+  #viewer .viewer__bar { gap: 8px 12px; padding: 10px 12px; }
+  #viewer .viewer__bar h2 { flex-basis: 100%; font-size: 14px; }
+  #viewer .viewer__bar a { display: none; }
+  #viewer .viewer__zoom { flex: 1; }
+  #viewer .btn { min-height: 44px; padding-inline: 16px; }
+}
+
+/* Reference links are easier to hit with a finger */
+@media (pointer: coarse) { .sources a { display: inline-block; padding: 12px 0; } }
+/* "Pause motion" also stills the reveals */
+.is-paused :is([data-fade], .rise > span) { transition: none !important; }

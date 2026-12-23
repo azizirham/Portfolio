@@ -14,6 +14,7 @@ h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; }
+sub { position: relative; top: .28em; font-size: .62em; line-height: 0; vertical-align: baseline; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; left: 16px; top: -60px; z-index: 60; padding: 12px 18px; background: var(--ink); color: var(--bg); }
 .skip:focus { top: 12px; }
@@ -69,12 +70,14 @@ thead th { font-weight: 500; }
 }
 
 /* ---------- Look: near-black with a purple cast, grey dither, one warm orange ---------- */
+/* Martian Mono has no Greek letters: alpha comes from this one */
+@font-face { font-family: "Portfolio Greek"; src: url("../assets/lpg/fonts/JetBrainsMono-Regular.woff") format("woff"); unicode-range: U+370-3FF; size-adjust: 108%; font-display: swap; }
 :root {
   --bg: #0e0c12; --ink: #eeeaf2; --muted: #a59fb0; --line: #2c2836;
   --accent: #ff7a12; --accent-ink: #0e0c12; --warm: #ff9a45; --plum: #2b1b48; --radius: 0;
   --display: "Instrument Serif", Georgia, serif;
   --text: "Instrument Sans", system-ui, sans-serif;
-  --mono: "Martian Mono", ui-monospace, monospace;
+  --mono: "Martian Mono", "Portfolio Greek", ui-monospace, monospace;
 }
 /* The header follows the scroll. js/glass.js adds .is-stuck once the page moves,
    which fades in the glass pill, and bends the light behind it. */

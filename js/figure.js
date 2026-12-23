@@ -26,10 +26,14 @@
   var RAMP = ["#2b2833", "#3a3742", "#4c4855", "#5f5a68", "#736e7c", "#8a8593", "#a29dab", "#bdb8c5"];
   var SCAN = [238, 234, 242]; // the scan line colour
   var SCAN_TIME = 1.8;         // seconds it takes to pass over
+  var CARRY = 150;             // how far the wind carries him as you scroll away, in dots
   // --------------------------------------------------------------------------
 
+  var SIZE = canvas.width / 2, AHEAD = CARRY + 40, ABOVE = 50;   // extra room for the dust, in dots
+  canvas.width = (SIZE + AHEAD) * 2; canvas.height = (SIZE + ABOVE) * 2;
+  canvas.style.cssText = "position:absolute;inset:auto auto 0 0;max-width:none;width:" + (SIZE + AHEAD) / SIZE * 100 + "%;height:" + (SIZE + ABOVE) / SIZE * 100 + "%";
   var ctx = canvas.getContext("2d"), W = canvas.width / 2, H = canvas.height / 2;   // one dot = 2 x 2 pixels, one speck of dust = 1 pixel
-  var fw = shape.width, fh = shape.height, left = Math.round(W * 0.36 - fw / 2), top = H - fh;
+  var fw = shape.width, fh = shape.height, left = Math.round(SIZE * 0.36 - fw / 2), top = H - fh;
   var raw = window.atob(shape.data);
   var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(function (n) { return (n + 0.5) / 16; });
   // Blend the ramp into many small steps, so colours flow into each other.
@@ -115,6 +119,7 @@
   function paint(time) {
     var since = (performance.now() - born) / 1000 - 0.4;
     var scanRow = calm || since < 0 || since > SCAN_TIME ? -1 : Math.round(since / SCAN_TIME * fh);
+    var blown = window.heroBlown || 0;                      // 0 whole, 1 blown away (js/flow.js)
     var image = ctx.createImageData(W * 2, H * 2), data = image.data, body = new Uint8Array(W * H);
     for (var y = 0; y < fh; y++) {
       for (var x = 0; x < fw; x++) {
@@ -123,6 +128,19 @@
         var edge = (x / fw - 0.5) * 2;                      // 0 in the middle, 1 at the right edge
         var n = noise(x * 0.12 + 5, y * 0.09 + time * 0.22);
         if (y > fh * 0.17 && y < fh * 0.93 && edge > 0 && n + edge * BREAK + (grain - 0.5) * 0.16 > 1.02) continue;
+        if (blown > 0) {                                     // downstream side and loose patches go first
+          var chance = table[(x * 53 + y * 131) & 4095];
+          var hangOn = (1 - x / fw) * 0.34 + noise(x * 0.16 + 9, y * 0.12 + 4) * 0.34 + chance * 0.12;
+          var gone = (blown - hangOn * 0.8) / 0.36;
+          if (gone >= 1) continue;
+          if (gone > 0) {
+            var away = gone * (0.35 + 0.65 * gone) * CARRY * (0.25 + chance * 0.75);
+            var wave = (noise(x * 0.1 + away * 0.05, y * 0.11 + time * 0.4) - 0.5) * 44 * gone - 7 * gone * gone;
+            var fx2 = Math.round((px + away) * 2), fy2 = Math.round((py + wave) * 2), bits = gone < 0.25 ? 3 : gone < 0.55 ? 2 : 1;
+            for (var f = 0; f < bits; f++) speck(data, fx2 + (f & 1), fy2 + (f >> 1), pick(0.8 - gone * 0.4, px, py), 1, 255 * (1 - gone * gone));
+            continue;
+          }
+        }
         body[py * W + px] = 1;
 
         var big = noise(x * 0.13 + 20, y * 0.1 - time * 0.1), fine = noise(x * 0.34 + 3, y * 0.3 + time * 0.12);
@@ -145,7 +163,7 @@
       var g = dust[m], drift = noise(g.u * 0.22 + 40, g.v * 0.22 + time * 0.35);
       if (g.chance > DUST * Math.exp(-(g.gap - 1) / SPREAD) * (0.35 + drift * 1.1)) continue;
       var cool = 0.36 - g.gap * 0.03 - Math.max(0, g.v / fh - 0.5) * 0.3 + (drift - 0.5) * 0.3;
-      speck(data, g.x, g.y, pick(cool, g.x, g.y), 1, 255 * (1 - g.gap / (OUT + 3)));
+      speck(data, g.x, g.y, pick(cool, g.x, g.y), 1, 255 * (1 - g.gap / (OUT + 3)) * Math.max(0, 1 - blown * 2.5));
     }
     for (var i = 0; i < loose.length; i++) {
       var o = loose[i], life = (o.start + time * SPEED * o.rate) % 1;

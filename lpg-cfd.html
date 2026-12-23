@@ -15,6 +15,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/lpg/fonts/Geist-Medium.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="css/lpg.css">
+<link rel="stylesheet" href="css/study.css">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { var r = document.documentElement; r.classList.add("entering"); window.entryNet = setTimeout(function () { r.classList.add("entered"); }, 3000); }</script>
 </head>
 <body>
@@ -58,6 +59,7 @@
             <button type="button" data-case="D" aria-pressed="false" style="--c: var(--D)">D<span class="sr"> bottom and heads</span></button>
           </div>
           <div class="time">
+            <button type="button" class="play" id="play" aria-label="Play the 400 second history" hidden>Play</button>
             <div class="track" id="track">
               <svg viewBox="0 0 400.5 100" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" id="ghost"/><path class="live" id="live"/><line class="head" id="head" y1="-6" y2="106"/></svg>
               <div class="track__ticks" aria-hidden="true"><span>0 s</span><span>100</span><span>200</span><span>300</span><span>400 s</span></div>
@@ -76,7 +78,7 @@
   </section>
 
   <!-- FLOW FIELD -->
-  <section class="sec" id="field" aria-labelledby="field-h">
+  <section class="sec" id="field" data-toc="Flow field" aria-labelledby="field-h">
     <div class="wrap">
       <div class="sec__head">
         <h2 id="field-h">Flow field of the full engulfment at 400 s</h2>
@@ -84,11 +86,11 @@
       </div>
       <div class="field">
         <img src="assets/lpg/hero_baseline.webp" srcset="assets/lpg/hero_baseline-800.webp 800w, assets/lpg/hero_baseline-1400.webp 1400w, assets/lpg/hero_baseline.webp 2400w" sizes="(max-width: 1400px) 92vw, 1320px" width="2400" height="895" loading="lazy" alt="Temperature contour of the vessel at 400 s in case A: a cool blue liquid pool in the lower half, a hot stratified vapour space above it reaching over 700 K under the crown, and the steel shell glowing hottest along the top">
-        <span class="pin" style="left: 30.47%; top: 1.57%;" data-pin="1" aria-hidden="true">1</span>
-        <span class="pin" style="left: 78.32%; top: 23.82%;" data-pin="2" aria-hidden="true">2</span>
-        <span class="pin" style="left: 54.88%; top: 39.01%;" data-pin="3" aria-hidden="true">3</span>
-        <span class="pin" style="left: 18.36%; top: 81.41%;" data-pin="4" aria-hidden="true">4</span>
-        <span class="pin" style="left: 69.53%; top: 98.59%;" data-pin="5" aria-hidden="true">5</span>
+        <button type="button" class="pin" style="left: 30.47%; top: 1.57%;" data-pin="1" aria-label="Note 1: Vapour-wetted crown, 1034 K">1</button>
+        <button type="button" class="pin" style="left: 78.32%; top: 23.82%;" data-pin="2" aria-label="Note 2: Thermal stratification">2</button>
+        <button type="button" class="pin" style="left: 54.88%; top: 39.01%;" data-pin="3" aria-label="Note 3: Free surface rises">3</button>
+        <button type="button" class="pin" style="left: 18.36%; top: 81.41%;" data-pin="4" aria-label="Note 4: Boiling cells">4</button>
+        <button type="button" class="pin" style="left: 69.53%; top: 98.59%;" data-pin="5" aria-label="Note 5: Liquid-wetted shell, 483 to 640 K">5</button>
       </div>
       <div class="legend">
         <div class="cbar"><p class="label">Fluid temperature, K</p><div class="bar" style="background: var(--fire)"></div>
@@ -115,7 +117,7 @@
   </section>
 
   <!-- WORKFLOW -->
-  <section class="sec" id="workflow" aria-labelledby="workflow-h">
+  <section class="sec" id="workflow" data-toc="Workflow" aria-labelledby="workflow-h">
     <div class="wrap">
       <div class="sec__head">
         <h2 id="workflow-h">Workflow from drawing to verified answer</h2>
@@ -134,7 +136,7 @@
   </section>
 
   <!-- PROBLEM, GEOMETRY, SET-UP -->
-  <section class="sec" id="physics" aria-labelledby="physics-h">
+  <section class="sec" id="physics" data-toc="Model" aria-labelledby="physics-h">
     <div class="wrap">
       <div class="sec__head">
         <h2 id="physics-h">Why the fire is dangerous, and how the model sees it</h2>
@@ -189,7 +191,7 @@
   </section>
 
   <!-- VERIFICATION AND VALIDATION -->
-  <section class="sec" id="verification" aria-labelledby="vv-h">
+  <section class="sec" id="verification" data-toc="Verification" aria-labelledby="vv-h">
     <div class="wrap">
       <div class="sec__head">
         <h2 id="vv-h">Is the answer converged, and is it right?</h2>
@@ -1340,7 +1342,7 @@ L 61.25 21.345
   </section>
 
   <!-- FOUR EXPOSURES -->
-  <section class="sec" id="exposures" aria-labelledby="exp-h">
+  <section class="sec" id="exposures" data-toc="Fire cases" aria-labelledby="exp-h">
     <div class="wrap">
       <div class="sec__head">
         <h2 id="exp-h">Four fire exposures, same 85 kW/m²</h2>
@@ -2801,7 +2803,7 @@ L 401.95 106.825
   </section>
 
   <!-- FINDINGS -->
-  <section class="sec" id="findings" aria-labelledby="find-h">
+  <section class="sec" id="findings" data-toc="Findings" aria-labelledby="find-h">
     <div class="wrap">
       <div class="sec__head">
         <h2 id="find-h">What the model says</h2>
@@ -2817,7 +2819,7 @@ L 401.95 106.825
   </section>
 
   <!-- POSTER AND CLOSE -->
-  <section class="sec" id="poster" aria-labelledby="poster-h">
+  <section class="sec" id="poster" data-toc="Poster" aria-labelledby="poster-h">
     <div class="wrap">
       <div class="close">
         <button type="button" class="poster" data-view="assets/lpg/poster-large.webp" data-title="LPG pool-fire CFD, A1 poster" aria-label="Enlarge the A1 poster"><img src="assets/lpg/poster.webp" width="1100" height="1557" loading="lazy" alt="The A1 poster of the study: flow field, workflow, physics, verification, the four fire exposures and the findings on one dark sheet"></button>
@@ -2857,9 +2859,11 @@ L 401.95 106.825
   <div class="viewer__body"><img src="assets/lpg/poster-large.webp" alt="The A1 poster of the study" id="viewer-img" loading="lazy"></div>
 </dialog>
 
+<script src="js/slider.js"></script>
 <script src="js/lpg-data.js"></script>
 <script src="js/lpg-probe.js"></script>
 <script src="js/lpg.js"></script>
+<script src="js/study.js"></script>
 <script src="js/shuffle.js"></script>
 <script src="js/entry.js"></script>
 </body>

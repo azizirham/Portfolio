@@ -1,0 +1,126 @@
+/* Motion and reading aids for the two study pages (coal-cfd.html, lpg-cfd.html)
+   and the leadership track on about.html. Behaviour lives in js/study.js.
+   Without JavaScript, or with reduced motion, everything here rests in its
+   finished state: all content shows and nothing moves. */
+
+/* ---------- Page to page: a short quiet fade ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation-duration: .16s; animation-timing-function: ease-out; }
+  ::view-transition-new(root) { animation-duration: .28s; animation-timing-function: ease-out; }
+}
+
+/* ---------- Scroll reveals, same feel as the home page ---------- */
+.study-motion [data-reveal] { opacity: 0; transform: translateY(16px); }
+.study-motion [data-reveal].is-in { opacity: 1; transform: none; transition: opacity .8s cubic-bezier(.2, .8, .2, 1), transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: calc(var(--i, 0) * 70ms); }
+.study-motion .lift { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.study-motion .lift > span { display: block; transform: translateY(110%); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+.study-motion .is-in > .lift > span { transform: none; }
+/* chart lines uncover from left to right; the line itself is never altered */
+.study-motion .draw [data-line] { clip-path: inset(-20px 100% -20px -6px); }
+.study-motion .draw.is-drawn [data-line] { clip-path: inset(-20px -6px -20px -6px); transition: clip-path 1.5s cubic-bezier(.45, 0, .25, 1); transition-delay: calc(var(--i, 0) * 140ms); }
+@media print { .study-motion [data-reveal], .study-motion .lift > span { opacity: 1; transform: none; } .study-motion .draw [data-line] { clip-path: none; } }
+
+/* ---------- Contents in the top bar ---------- */
+.meta .wrap { position: relative; }
+.meta__line { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--heat); transform: scaleX(0); transform-origin: 0 50%; }
+.meta__doc { transition: opacity .3s var(--ease); }
+.toc__btn { display: none; }
+.toc__list { position: absolute; left: 50%; top: 50%; display: flex; gap: 26px; transform: translate(-50%, -50%); opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s .3s; }
+.is-reading .toc__list { opacity: 1; visibility: visible; transition: opacity .3s var(--ease); }
+.is-reading .meta__doc { opacity: 0; }
+.toc__list a { position: relative; color: var(--t2); letter-spacing: .02em; text-transform: none; white-space: nowrap; }
+.toc__list a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .35s var(--ease); }
+.toc__list a[aria-current] { color: var(--t1); }
+.toc__list a[aria-current]::after { transform: none; background: var(--heat); }
+.toc__list .toc__poster { display: none; }
+
+@media (max-width: 1100px) {
+  .has-toc .meta__doc { display: none; }
+  .has-toc .meta__links a[href="#poster"] { display: none; }
+  .toc__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-left: auto; padding: 0; border: 0; background: none; font: 500 12px/1 var(--mono); color: var(--t1); cursor: pointer; }
+  .toc__btn b { color: var(--heat); }
+  .toc__btn::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid var(--t2); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .25s var(--ease); }
+  .toc__btn[aria-expanded="true"]::after { transform: translateY(3px) rotate(225deg); }
+  .toc__list, .is-reading .toc__list { left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); top: 100%; flex-direction: column; gap: 0; max-height: calc(100svh - 53px); overflow-y: auto; padding: 6px var(--gutter) 14px; background: var(--bg); border-bottom: 1px solid var(--line); transform: none; opacity: 0; visibility: hidden; transition: none; }
+  .toc.is-open .toc__list { opacity: 1; visibility: visible; }
+  .toc__list a { min-height: 48px; font-size: 14px; border-top: 1px solid var(--line); }
+  .toc__list a:first-child { border-top: 0; }
+  .toc__list a::after { display: none; }
+  .toc__list a[aria-current] { color: var(--heat); }
+  .toc__list .toc__poster { display: inline-flex; }
+}
+
+/* ---------- Workflow steps light in turn ---------- */
+.study-motion .flow li::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px; background: var(--heat); transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--ease); }
+.study-motion .flow h3 { color: var(--t2); transition: color .5s var(--ease); }
+.study-motion .flow li.is-lit::before { transform: none; }
+.study-motion .flow li.is-lit h3 { color: var(--t1); }
+
+/* ---------- Coal results: pick one air ratio ---------- */
+.ratio { position: sticky; top: 52px; z-index: 5; display: flex; align-items: center; gap: 4px; margin: -24px 0 32px; padding: 6px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.ratio[hidden], .compare[hidden] { display: none; }
+.ratio p { margin-right: 12px; color: var(--t2); font: 400 12px/1.3 var(--mono); }
+.ratio button { min-height: 44px; padding: 0 14px; border: 1px solid transparent; background: none; font: 500 13px/1 var(--mono); color: var(--t2); cursor: pointer; transition: color .2s var(--ease), border-color .2s var(--ease); }
+.ratio button::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--c); }
+.ratio button:hover { color: var(--t1); border-color: var(--line); }
+.ratio button[aria-pressed="true"] { color: var(--t1); border-color: var(--c); }
+[data-a] { transition: opacity .25s var(--ease); }
+[data-hot="10"] [data-a]:not([data-a="10"]), [data-hot="12"] [data-a]:not([data-a="12"]), [data-hot="14"] [data-a]:not([data-a="14"]) { opacity: .72; }
+[data-hot="10"] :is(svg [data-a], figure[data-a] img):not([data-a="10"], [data-a="10"] *), [data-hot="12"] :is(svg [data-a], figure[data-a] img):not([data-a="12"], [data-a="12"] *), [data-hot="14"] :is(svg [data-a], figure[data-a] img):not([data-a="14"], [data-a="14"] *) { opacity: .4; }   /* pictures dim more than words */
+.ratio:not([hidden]) + .field-row { border-top: 0; padding-top: 0; }
+#compare { scroll-margin-top: 130px; }
+
+/* ---------- Coal results: drag between two flames ---------- */
+.compare { padding: 0 0 40px; }
+.compare__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; margin-bottom: 14px; }
+.compare__head p { color: var(--t2); font-size: 15px; }
+.compare__view { --x: 50%; position: relative; aspect-ratio: 4 / 1; background: #0A0C0F; overflow: hidden; }
+.compare__view img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.compare__view img + img { clip-path: inset(0 0 0 var(--x)); }
+.compare__bar { position: absolute; inset: 0; transform: translateX(var(--x)); pointer-events: none; }
+.compare__bar::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: var(--t1); }
+.compare__bar::after { content: "\2194"; position: absolute; left: -20px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border: 1px solid var(--t1); border-radius: 50%; background: var(--bg); color: var(--t1); font: 400 18px/37px var(--mono); text-align: center; }
+.compare__view input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.compare__view:has(input:focus-visible) { outline: 2px solid var(--liq); outline-offset: 3px; }
+.compare__tags { display: flex; justify-content: space-between; margin-top: 10px; color: var(--t1); font: 500 12px/1.4 var(--mono); }
+.compare__tags span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--c); }
+
+/* ---------- LPG: play the 400 s history, pins and notes ---------- */
+.has-play .time { grid-template-columns: auto minmax(0, 1fr); gap: 18px; }
+.play { display: inline-flex; align-items: center; gap: 10px; width: 92px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); background: none; font: 500 13px/1 var(--mono); color: var(--t1); cursor: pointer; transition: border-color .2s var(--ease); }
+.play:hover { border-color: var(--t1); }
+.play::before { content: ""; flex: none; width: 10px; height: 12px; background: var(--heat); clip-path: polygon(0 0, 100% 50%, 100% 50%, 0 100%); }
+.play.is-playing::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%); }
+#scrub { touch-action: pan-y; }
+button.pin { padding: 0; cursor: pointer; }
+button.pin::after { content: ""; position: absolute; inset: -8px; }
+.notes li.on { border-top-color: var(--heat); }
+
+/* ---------- About: the leadership track ---------- */
+.track-list { position: relative; padding-left: 44px; }
+.track-list::before, .track-list::after { content: ""; position: absolute; left: 4px; top: 34px; bottom: 0; width: 1px; background: var(--line); }
+.track-list::after { background: var(--accent); transform: scaleY(var(--fill, 1)); transform-origin: 50% 0; }
+.track-list li { position: relative; }
+.track-list li::before { content: ""; position: absolute; z-index: 1; left: -44px; top: 29px; width: 9px; height: 9px; background: var(--accent); box-shadow: 0 0 0 5px var(--bg); transition: background-color .4s var(--ease); }
+.track-list.is-live li:not(.is-past)::before { background: var(--muted); }
+
+@media (max-width: 640px) {
+  .ratio p { margin-right: 4px; }
+  .ratio button { flex: 1; padding: 0 6px; }
+  .has-play .time { gap: 12px; }
+  .play { width: 44px; justify-content: center; font-size: 0; gap: 0; }
+  .compare__bar::after { left: -16px; width: 32px; height: 32px; margin-top: -16px; font-size: 15px; line-height: 29px; }
+  button.pin::after { inset: -11px; }
+  /* the drawing is the 400 s result even while the clock runs */
+  .has-play .rig__stage::before { content: "Picture: 400 s"; position: absolute; z-index: 1; left: 10px; bottom: 8px; color: var(--t2); font: 400 11px/1.4 var(--mono); }
+  .track-list { padding-left: 28px; }
+  .track-list li::before { left: -28px; }
+}
+.ratio button, .toc__btn, .has-toc .meta .back { white-space: nowrap; }
+@media (max-width: 359px) {
+  .ratio p { display: none; }
+  .has-toc .meta .wrap { gap: 14px; }
+  .toc__btn { gap: 7px; font-size: 11px; }
+  .has-toc .meta .back svg { margin-right: 4px; }
+}

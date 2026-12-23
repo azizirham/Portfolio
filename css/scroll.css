@@ -1,0 +1,22 @@
+/* Scroll answers in the header, hero and toolkit strip. Driven by js/scroll.js. */
+
+/* How far down the page you are: a thin line along the foot of the glass pill */
+.nav__progress { position: absolute; left: 26px; right: 26px; bottom: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+/* The marker under the current link. 100px wide, scaled to each link by the script */
+.nav__links { position: relative; }
+.nav__mark { position: absolute; left: 0; bottom: 8px; width: 100px; height: 2px; background: var(--accent); transform-origin: 0 50%; opacity: 0; pointer-events: none; transition: transform .45s var(--ease), opacity .25s; }
+.has-mark .nav__links a[aria-current] { text-decoration: none; }
+@media (max-width: 700px) {
+  .nav__progress { left: 24px; right: 24px; }
+  .nav__mark { display: none; }
+  .has-mark .nav__links a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); }
+}
+
+/* Reading the toolkit strip: hold it still under the pointer */
+@media (hover: hover) { .tools:hover .tools__track { animation-play-state: paused; } }
+
+/* Words and pictures fade out before they reach the header, instead of being
+   sliced by the glass pill */
+.nav::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 74px; background: linear-gradient(var(--bg) 60%, transparent); opacity: 0; transition: opacity .35s var(--ease); pointer-events: none; }
+.nav.is-stuck::before { opacity: 1; }

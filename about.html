@@ -19,14 +19,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wght@300..400&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/scroll.css">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { var r = document.documentElement; r.classList.add("entering"); window.entryNet = setTimeout(function () { r.classList.add("entered"); }, 3000); }</script>
+<link rel="stylesheet" href="css/study.css">
+<noscript><style>.nav__toggle, .pause { display: none !important; } @media (max-width: 700px) { .nav { position: absolute; } .nav .nav__bar { flex-wrap: wrap; } .nav .nav__links { display: flex; position: static; flex-flow: row wrap; gap: 0 18px; padding: 0; background: none; } .nav .nav__links a { font-size: 13px; } .hero .hero__text { padding-top: 170px; } }</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="nav__bar">
-    <span class="nav__glass" aria-hidden="true"></span>
+    <span class="nav__glass" aria-hidden="true"><span class="nav__progress"></span></span>
     <a class="nav__logo" href="index.html">Aziz Irham</a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
     <nav class="nav__links" id="nav-links" aria-label="Main">
@@ -35,6 +38,7 @@
       <a href="index.html#research">Research</a>
       <a href="about.html" aria-current="page">About</a>
       <a class="nav__cta" href="mailto:azizirham04@gmail.com">Email Aziz</a>
+      <span class="nav__mark" aria-hidden="true"></span>
     </nav>
   </div>
 </header>
@@ -60,7 +64,7 @@
         <h2 id="leadership-h">Student Leadership Since 2023</h2>
         <p>Four roles, from a campus community to a faculty-wide orientation.</p>
       </div>
-      <ul class="rows">
+      <ul class="rows track-list">
         <li><h3 class="item">President, Keluarga Mahasiswa Bogor Gadjah Mada</h3><p>Led more than 50 activities in 2023&ndash;2024, started a teaching programme for 100+ children and ran GAMAFAIR across 15+ high schools.</p><span>300+ members</span></li>
         <li><h3 class="item">Steering Committee Coordinator, PIONIR Kesatria 2024</h3><p>Directed 180+ committee members running the Faculty of Engineering orientation and wrote the evaluation for the next edition.</p><span>1,500+ new students</span></li>
         <li><h3 class="item">Human Resource Department, SPE Student Chapter UGM</h3><p>Managed Petrobowl 2023 and ran the board recruitment programme from 2023 to 2025.</p><span>70+ applicants</span></li>
@@ -133,7 +137,9 @@
 <script src="js/fire.js"></script>
 <script src="js/glass.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/scroll.js"></script>
 <script src="js/shuffle.js"></script>
+<script src="js/study.js"></script>
 <script src="js/entry.js"></script>
 <script src="js/site.js"></script>
 </body>

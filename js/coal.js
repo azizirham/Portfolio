@@ -75,6 +75,40 @@
     buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.field); }); });
   }
 
+  // Results: pointing at one air ratio, or pressing its button, dims the other two
+  document.querySelectorAll("#results, #physics").forEach(function (sec) {
+    var held = "", keys = sec.querySelectorAll("[data-ratio]");
+    var light = function (a) { if (a) sec.setAttribute("data-hot", a); else sec.removeAttribute("data-hot"); };
+    sec.addEventListener("pointerover", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var el = e.target.closest("[data-a], [data-ratio]");
+      light(el ? el.dataset.a || el.dataset.ratio : held);
+    });
+    sec.addEventListener("pointerleave", function () { light(held); });
+    keys.forEach(function (b) {
+      b.parentNode.hidden = false;
+      b.addEventListener("click", function () {
+        held = held === b.dataset.ratio ? "" : b.dataset.ratio;
+        keys.forEach(function (k) { k.setAttribute("aria-pressed", String(k.dataset.ratio === held)); });
+        light(held);
+      });
+    });
+  });
+
+  // Results: the divider between the two temperature fields
+  var compare = document.getElementById("compare");
+  if (compare) {
+    var view = compare.querySelector(".compare__view"), range = compare.querySelector("input");
+    var split = function () {
+      view.style.setProperty("--x", range.value + "%");
+      range.setAttribute("aria-valuetext", range.value + "% α = 1.0, " + (100 - range.value) + "% α = 1.4");
+    };
+    range.addEventListener("input", split);
+    window.addEventListener("pageshow", split);
+    compare.hidden = false;
+    split();
+  }
+
   // Poster viewer
   var dlg = document.getElementById("viewer"), img = document.getElementById("viewer-img");
   if (dlg) {
